@@ -65,7 +65,7 @@ CI (GitHub Actions running unit and Testcontainers tests) is left out of this pl
 | ID | Decision | Options and effect | Recommendation |
 |---|---|---|---|
 | D1 | Start phase 2 now, before the course submission | Yes: revise ADR-004's timing, shares time with M3b–M4. No: keep this plan as a draft until after submission | Decided 2026-11-12: finish M3b–M4 first; consistent with ADR-004, no ADR change |
-| D2 | JDK for the decision service | Only JDK 18 (end of life) is installed. Install JDK 25 (current LTS; Spring Boot 4.0 supports it), for example with Homebrew `temurin@25` | JDK 25; the owner installs it |
+| D2 | JDK for the decision service | Only JDK 18 (end of life) is installed. JDK 21 LTS (widest tool support; Temurin 21 supported to at least 2029) or JDK 25 LTS (newer; needs Gradle 9.1+, some tools still catching up) | Decided 2026-11-12: JDK 21 LTS, for stability and broad support; the owner installs it (for example Homebrew `temurin@21`); support dates rechecked at adoptium.net/support before install |
 | D3 | Service authentication | Defer (scope allows) or include with Spring Authorization Server in a later slice | Defer until slices 1–9 pass |
 
 ## Risks
