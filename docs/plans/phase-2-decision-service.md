@@ -1,6 +1,6 @@
 # Plan: Phase 2, synchronous decision service
 
-Status: draft for owner review (2026-11-12). Implements scope [phase 2](../product/scope.md#phase-2--synchronous-decision-service-s-2-to-s-5-s-10) (S-2 to S-5, S-10). Nothing here changes scope; the start date conflicts with [ADR-004](../decisions/ADR-004-course-first-priority.md) (see decision D1).
+Status: draft, on hold until M4 is complete (owner decision D1, 2026-11-12). Implements scope [phase 2](../product/scope.md#phase-2--synchronous-decision-service-s-2-to-s-5-s-10) (S-2 to S-5, S-10). Nothing here changes scope; the start date conflicts with [ADR-004](../decisions/ADR-004-course-first-priority.md) (see decision D1).
 
 ## Goal
 
@@ -64,7 +64,7 @@ CI (GitHub Actions running unit and Testcontainers tests) is left out of this pl
 
 | ID | Decision | Options and effect | Recommendation |
 |---|---|---|---|
-| D1 | Start phase 2 now, before the course submission | Yes: revise ADR-004's timing, shares time with M3b–M4. No: keep this plan as a draft until after submission | Plan now, implement after M4 or in parallel only if the deadline allows; record the choice in an ADR-004 update |
+| D1 | Start phase 2 now, before the course submission | Yes: revise ADR-004's timing, shares time with M3b–M4. No: keep this plan as a draft until after submission | Decided 2026-11-12: finish M3b–M4 first; consistent with ADR-004, no ADR change |
 | D2 | JDK for the decision service | Only JDK 18 (end of life) is installed. Install JDK 25 (current LTS; Spring Boot 4.0 supports it), for example with Homebrew `temurin@25` | JDK 25; the owner installs it |
 | D3 | Service authentication | Defer (scope allows) or include with Spring Authorization Server in a later slice | Defer until slices 1–9 pass |
 
