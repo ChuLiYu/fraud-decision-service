@@ -7,6 +7,7 @@ Pick the document for your task; do not load everything.
 | What the project does and does not do; priorities; phase milestones and acceptance | [product/scope.md](product/scope.md) |
 | Why a decision was made | [decisions/](decisions/) (ADRs) |
 | Dataset terms, time semantics, splits, leakage rules | [data/dataset-card.md](data/dataset-card.md) |
+| Phase 2 decision service: slices, owners, open decisions (draft) | [plans/phase-2-decision-service.md](plans/phase-2-decision-service.md) |
 | What each pipeline parameter does and how to tune it | [ml/tuning-guide.md](ml/tuning-guide.md) |
 | Latest model evaluation (generated; do not edit) | [../ml/reports/evaluation.md](../ml/reports/evaluation.md) |
 
