@@ -553,12 +553,22 @@ def ablation(reports: Path, out: Path) -> Path | None:
         return None
     data = {r: json.loads((reports / "runs" / r / "metrics.json").read_text()) for r in runs}
     labels, valid, test = [], [], []
+    suffix = {
+        "lightgbm": "",
+        "xgboost": "\nXGBoost",
+        "gbdt_mean": "\ntree mean",
+        "gbdt_mean_pp": "\ntree mean\n+client avg",
+    }
     for run in runs:
         models = data[run]["ranges"]["valid"]["models"]
-        names = ["lightgbm"] + [n for n in ("gbdt_mean", "gbdt_mean_pp") if n in models]
+        # Once XGBoost exists, show it and the blends instead of repeating LightGBM.
+        names = [n for n in ("xgboost", "gbdt_mean", "gbdt_mean_pp") if n in models] or ["lightgbm"]
         for name in names:
-            suffix = {"lightgbm": "", "gbdt_mean": "\ntree mean", "gbdt_mean_pp": "\n+client avg"}
-            labels.append(ABLATION_RUNS[run] + suffix[name])
+            labels.append(
+                ABLATION_RUNS[run].split("\n")[0] + suffix[name]
+                if name != "lightgbm"
+                else ABLATION_RUNS[run]
+            )
             valid.append(models[name]["pr_auc"])
             test.append(data[run]["ranges"]["test"]["models"][name]["pr_auc"])
     x = range(len(labels))
@@ -570,11 +580,12 @@ def ablation(reports: Path, out: Path) -> Path | None:
     ):
         bars = ax.bar([i + offset for i in x], values, width=width, color=color, label=name)
         _bar_labels(ax, bars, "{:.3f}")
+    ax.axhline(test[0], color=REFERENCE, linestyle="--", linewidth=1.2, label=f"{runs[0]} test")
     ax.set_xticks(list(x), labels, fontsize=8)
     ax.set_ylim(0, max(valid + test) * 1.2)
     ax.set_ylabel("PR-AUC")
     ax.set_title("What each 1st-place step adds (LightGBM unless named)")
-    ax.legend(loc="upper left", ncols=2)
+    ax.legend(loc="upper left", ncols=3)
     return _save(fig, out, "ablation", "Source: reports/runs/m5-client, m6*/metrics.json")
 
 
