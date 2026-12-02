@@ -11,6 +11,10 @@ policy yellow), one y-axis per chart, thin marks, recessive grid, and the
 values that carry the message labelled directly. Yellow and aqua sit below
 3:1 contrast on the light surface, so bars carry value labels as well.
 
+Figures listed in ``OPTIONAL_FIGURES`` come from stages that may not have
+run yet (``make eda``, ``make explain``, ``make ablation``); each is drawn
+only when its report exists and skipped otherwise.
+
 Run with ``make figures``; outputs go to ``reports/figures/*.png``.
 """
 
@@ -25,6 +29,7 @@ import matplotlib
 matplotlib.use("Agg")  # files only; no display needed
 
 import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.ticker  # noqa: E402
 
 from fraud_ml.config import load_params  # noqa: E402
 
@@ -38,6 +43,9 @@ COLORS = {
     "mlp": "#eb6834",
     "baseline": "#1baf7a",
     "lightgbm_expected_cost": "#eda100",
+    "xgboost": "#7a4fd0",
+    "catboost": "#c2417a",
+    "gbdt_mean": "#16324f",
 }
 LIGHT_BLUE = "#86b6ef"  # same hue as LightGBM: its validation-range variant
 LABELS = {
@@ -45,6 +53,9 @@ LABELS = {
     "mlp": "MLP",
     "baseline": "Logistic regression",
     "lightgbm_expected_cost": "LightGBM, expected cost",
+    "xgboost": "XGBoost",
+    "catboost": "CatBoost",
+    "gbdt_mean": "Tree mean",
 }
 RUN_LABELS = {
     "m2": "M2\nfirst model",
@@ -398,6 +409,224 @@ def review_drift(reports: Path, out: Path) -> Path:
     return _save(fig, out, "review_drift", "Source: reports/decision/decision.json, base scenario")
 
 
+def eda_volume(reports: Path, out: Path) -> Path | None:
+    """Transactions per week, colored by the range each week falls in."""
+    path = reports / "eda" / "eda.json"
+    if not path.exists():
+        return None
+    weeks = json.loads(path.read_text())["weekly"]
+    colors = {"train": COLORS["lightgbm"], "valid": LIGHT_BLUE, "test": REFERENCE}
+    fig, ax = plt.subplots(figsize=(8, 3.8))
+    for name, label in (("train", "Training"), ("valid", "Validation"), ("test", "Test")):
+        rows = [w for w in weeks if w["range"] == name]
+        ax.bar(
+            [w["week"] for w in rows],
+            [w["rows"] for w in rows],
+            color=colors[name],
+            label=label,
+            width=0.85,
+        )
+    ax.set_xlabel("Week since the start of the data")
+    ax.set_ylabel("Transactions")
+    ax.set_ylim(0, max(w["rows"] for w in weeks) * 1.18)
+    ax.set_title("Split by time: train on the past, judge on the future")
+    ax.legend(loc="upper right", ncols=3, fontsize=8.5)
+    return _save(fig, out, "eda_volume", "Source: reports/eda/eda.json")
+
+
+def eda_fraud_rate(reports: Path, out: Path) -> Path | None:
+    """Weekly fraud rate in the training range."""
+    path = reports / "eda" / "eda.json"
+    if not path.exists():
+        return None
+    weeks = [w for w in json.loads(path.read_text())["weekly"] if w["fraud_rate"] is not None]
+    if not weeks:
+        return None
+    fig, ax = plt.subplots(figsize=(7, 3.6))
+    ax.plot(
+        [w["week"] for w in weeks],
+        [100 * w["fraud_rate"] for w in weeks],
+        color=COLORS["lightgbm"],
+        marker="o",
+    )
+    ax.set_ylim(0, max(100 * w["fraud_rate"] for w in weeks) * 1.3)
+    ax.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True))
+    ax.set_xlabel("Week (training range)")
+    ax.set_ylabel("Fraud rate (%)")
+    ax.set_title("Fraud is rare: accuracy is the wrong metric")
+    return _save(fig, out, "eda_fraud_rate", "Source: reports/eda/eda.json, training range")
+
+
+def eda_amount(reports: Path, out: Path) -> Path | None:
+    """Amount distribution, fraud vs legitimate, on a log scale."""
+    path = reports / "eda" / "eda.json"
+    if not path.exists():
+        return None
+    a = json.loads(path.read_text())["amount"]
+    edges = a["bin_edges_log10"]
+    centers = [10 ** ((lo + hi) / 2) for lo, hi in zip(edges, edges[1:], strict=False)]
+    fig, ax = plt.subplots(figsize=(7, 3.8))
+    for name, color, label in (
+        ("legitimate", COLORS["baseline"], "Legitimate"),
+        ("fraud", COLORS["mlp"], "Fraud"),
+    ):
+        ax.plot(centers, [100 * v for v in a[name]["histogram_share"]], color=color, label=label)
+    ax.set_xscale("log")
+    ax.set_xlabel("Transaction amount ($, log scale)")
+    ax.set_ylabel("Share of transactions (%)")
+    ax.set_title("Transaction amount: fraud vs legitimate")
+    ax.legend()
+    return _save(fig, out, "eda_amount", "Source: reports/eda/eda.json, training range")
+
+
+def eda_clients(reports: Path, out: Path) -> Path | None:
+    """Label purity of client keys: the 1st-place insight."""
+    path = reports / "eda" / "eda.json"
+    if not path.exists():
+        return None
+    c = json.loads(path.read_text())["clients"]
+    if not c or not c["keys_with_two_or_more"]:
+        return None
+    names = ["Always legitimate", "Always fraud", "Mixed"]
+    values = [100 * c["always_legitimate"], 100 * c["always_fraud"], 100 * c["mixed"]]
+    fig, ax = plt.subplots(figsize=(7, 3.2))
+    bars = ax.barh(names, values, color=[COLORS["baseline"], COLORS["mlp"], REFERENCE])
+    for bar, value in zip(bars, values, strict=True):
+        ax.text(
+            bar.get_width() + 1,
+            bar.get_y() + bar.get_height() / 2,
+            f"{value:.1f}%",
+            va="center",
+            fontsize=9,
+            color=INK,
+        )
+    ax.set_xlim(0, 110)
+    ax.invert_yaxis()
+    ax.set_xlabel(f"Share of {c['keys_with_two_or_more']:,} client keys with 2+ transactions (%)")
+    ax.set_title("Do labels belong to cards? Label purity per client key")
+    return _save(fig, out, "eda_clients", "Source: reports/eda/eda.json, training range")
+
+
+def explain_families(reports: Path, out: Path) -> Path | None:
+    """Share of SHAP contribution per feature family."""
+    path = reports / "explain" / "explain.json"
+    if not path.exists():
+        return None
+    families = json.loads(path.read_text())["families"]
+    families = sorted(families, key=lambda f: f["shap_share"])
+    fig, ax = plt.subplots(figsize=(7.5, 4.2))
+    values = [100 * f["shap_share"] for f in families]
+    colors = [
+        COLORS["lightgbm"]
+        if f["family"].startswith(("client", "history", "engineered"))
+        else REFERENCE
+        for f in families
+    ]
+    bars = ax.barh([f["family"] for f in families], values, color=colors)
+    for bar, value in zip(bars, values, strict=True):
+        ax.text(
+            bar.get_width() + 0.5,
+            bar.get_y() + bar.get_height() / 2,
+            f"{value:.1f}%",
+            va="center",
+            fontsize=8.5,
+            color=INK,
+        )
+    ax.set_xlim(0, max(values) * 1.2)
+    ax.set_xlabel("Share of mean |SHAP| on validation (%); blue = engineered here")
+    ax.set_title("What drives the LightGBM score")
+    return _save(fig, out, "explain_families", "Source: reports/explain/explain.json")
+
+
+ABLATION_RUNS = {
+    "m5-client": "M5\nclient key",
+    "m6a-features": "M6a\n+features",
+    "m6b-selection": "M6b\n+selection",
+    "m6c-models": "M6c\n+XGB, Cat",
+}
+
+
+def ablation(reports: Path, out: Path) -> Path | None:
+    """Validation and test PR-AUC per ablation step; best tree score for the last step."""
+    runs = [r for r in ABLATION_RUNS if (reports / "runs" / r / "metrics.json").exists()]
+    if len(runs) < 2 or not any(r.startswith("m6") for r in runs):
+        return None
+    data = {r: json.loads((reports / "runs" / r / "metrics.json").read_text()) for r in runs}
+    labels, valid, test = [], [], []
+    for run in runs:
+        models = data[run]["ranges"]["valid"]["models"]
+        names = ["lightgbm"] + [n for n in ("gbdt_mean", "gbdt_mean_pp") if n in models]
+        for name in names:
+            suffix = {"lightgbm": "", "gbdt_mean": "\ntree mean", "gbdt_mean_pp": "\n+client avg"}
+            labels.append(ABLATION_RUNS[run] + suffix[name])
+            valid.append(models[name]["pr_auc"])
+            test.append(data[run]["ranges"]["test"]["models"][name]["pr_auc"])
+    x = range(len(labels))
+    width = 0.38
+    fig, ax = plt.subplots(figsize=(max(7, 1.3 * len(labels)), 4.4))
+    for offset, values, color, name in (
+        (-width / 2, valid, LIGHT_BLUE, "Validation"),
+        (width / 2, test, COLORS["lightgbm"], "Test"),
+    ):
+        bars = ax.bar([i + offset for i in x], values, width=width, color=color, label=name)
+        _bar_labels(ax, bars, "{:.3f}")
+    ax.set_xticks(list(x), labels, fontsize=8)
+    ax.set_ylim(0, max(valid + test) * 1.2)
+    ax.set_ylabel("PR-AUC")
+    ax.set_title("What each 1st-place step adds (LightGBM unless named)")
+    ax.legend(loc="upper left", ncols=2)
+    return _save(fig, out, "ablation", "Source: reports/runs/m5-client, m6*/metrics.json")
+
+
+def client_segments(reports: Path, out: Path) -> Path | None:
+    """Test PR-AUC on known vs new clients for the newest run that has segments."""
+    for run in ("m6-first-place", "m6c-models", "m6b-selection", "m6a-features"):
+        path = reports / "runs" / run / "metrics.json"
+        if path.exists() and "segments" in json.loads(path.read_text())["ranges"]["test"]:
+            break
+    else:
+        return None
+    test = json.loads(path.read_text())["ranges"]["test"]
+    segments = [s for s in ("known", "new") if s in test["segments"]]
+    names = [n for n in ("lightgbm", "xgboost", "catboost", "gbdt_mean") if n in test["models"]]
+    width = 0.8 / len(names)
+    fig, ax = plt.subplots(figsize=(7.5, 4.2))
+    for i, name in enumerate(names):
+        xs = [s + (i - (len(names) - 1) / 2) * width for s in range(len(segments))]
+        bars = ax.bar(
+            xs,
+            [test["models"][name]["segments"][s]["pr_auc"] for s in segments],
+            width=width,
+            color=COLORS[name],
+            label=LABELS[name],
+        )
+        _bar_labels(ax, bars, "{:.3f}")
+    ax.set_xticks(
+        range(len(segments)),
+        [
+            f"{s} clients\n{test['segments'][s]['rows']:,} rows, "
+            f"{test['segments'][s]['fraud_rate']:.1%} fraud"
+            for s in segments
+        ],
+    )
+    ax.set_ylim(0, 1.3)
+    ax.set_ylabel("Test PR-AUC")
+    ax.set_title("PR-AUC on clients seen in training vs new clients")
+    ax.legend(loc="upper center", ncols=len(names), fontsize=8.5)
+    return _save(fig, out, "client_segments", f"Source: reports/runs/{run}/metrics.json")
+
+
+OPTIONAL_FIGURES = (
+    eda_volume,
+    eda_fraud_rate,
+    eda_amount,
+    eda_clients,
+    explain_families,
+    ablation,
+    client_segments,
+)
+
+
 FIGURES = (
     progress,
     seed_noise,
@@ -415,7 +644,8 @@ def figures(reports: Path) -> list[Path]:
     _style()
     out = reports / "figures"
     out.mkdir(parents=True, exist_ok=True)
-    return [draw(reports, out) for draw in FIGURES]
+    drawn = [draw(reports, out) for draw in FIGURES]
+    return drawn + [p for draw in OPTIONAL_FIGURES if (p := draw(reports, out)) is not None]
 
 
 def main() -> None:

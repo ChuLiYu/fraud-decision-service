@@ -53,7 +53,7 @@ On Apple Silicon (M-series Macs) keep `device: cpu`: neither library trains on t
 
 ## Suggested ablation runs (for the report)
 
-Change one thing per run, rerun `make prepare train` and `make evaluate RUN=<name>`, and judge each step on **validation** columns of `reports/comparison.md` (test once at the end):
+`make ablation` runs `m6a`-`m6c` in one command (each in its own `data/ablation/<run>/` directory) and updates `reports/comparison.md`; `m6d` is a manual step. Judge each step on **validation** columns (test once at the end); `make figures` then draws `ablation.png` and `client_segments.png`:
 
 | Run | Change from the previous run |
 |---|---|

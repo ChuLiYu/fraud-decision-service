@@ -85,6 +85,9 @@ From `ml/`:
 | `make compare` | Table of all runs | `ml/reports/comparison.md` |
 | `make tune` | Validation-only grid and seed-noise study | `ml/reports/tuning/` |
 | `make consistency` | Time-consistency check of single features, training range only | `ml/reports/consistency/` |
+| `make eda` | Exploratory data analysis: volume, fraud rate, missing values, amounts, client label purity (aggregates only) | `ml/reports/eda/` |
+| `make explain` | SHAP (built into LightGBM) and gain importance by feature and family, validation sample | `ml/reports/explain/` |
+| `make ablation` | Runs `m6a`-`m6c`, one 1st-place step each, then compare (slow) | `ml/reports/runs/m6*/` |
 | `make fuse` | Offline fusion ablation | `ml/reports/fusion/` |
 | `make decide` | Approve / review / decline policies and their cost | `ml/reports/decision/` |
 | `make errors` | Error analysis by segment | `ml/reports/errors/` |

@@ -56,7 +56,7 @@ Apple Silicon（M 系列 Mac）請維持 `device: cpu`：兩個函式庫都無�
 
 ## 建議的消融實驗（給報告用）
 
-每次只改一件事，重跑 `make prepare train` 與 `make evaluate RUN=<名稱>`，並以 `reports/comparison.md` 的**驗證**欄判斷每一步（最後才看一次測試）：
+`make ablation` 一個指令跑完 `m6a`-`m6c`（各自放在 `data/ablation/<run>/`）並更新 `reports/comparison.md`；`m6d` 需手動。以**驗證**欄判斷每一步（最後才看一次測試）；之後 `make figures` 會畫出 `ablation.png` 與 `client_segments.png`：
 
 | Run | 相對上一個 run 的改動 |
 |---|---|

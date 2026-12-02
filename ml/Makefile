@@ -1,5 +1,5 @@
 # Entry points for the ml/ component. Run from this directory.
-.PHONY: setup lint test check fetch prepare data train evaluate compare tune consistency fuse decide errors figures all serve-model demo-model
+.PHONY: setup lint test check fetch prepare data train evaluate compare tune consistency eda explain ablation fuse decide errors figures all serve-model demo-model
 
 setup:  ## Create the virtual environment from uv.lock (with XGBoost and CatBoost)
 	uv sync --locked --extra boosting
@@ -32,10 +32,19 @@ evaluate:  ## Score validation and test ranges into reports/runs/$(RUN); e.g. ma
 compare:  ## Tabulate all runs into reports/comparison.md
 	uv run python -m fraud_ml.compare
 
-all: data train evaluate compare fuse decide errors figures  ## Reproduce everything from download to report
+all: data eda train evaluate compare explain fuse decide errors figures  ## Reproduce everything from download to report
 
 tune:  ## Validation-only LightGBM grid and seed-noise study into reports/tuning
 	uv run python -m fraud_ml.tune
+
+eda:  ## Exploratory data analysis (aggregates only; label statistics on the training range) into reports/eda
+	uv run python -m fraud_ml.eda
+
+explain:  ## SHAP and gain importance of LightGBM on a validation sample into reports/explain
+	uv run python -m fraud_ml.explain
+
+ablation:  ## Runs m6a-m6c (one 1st-place step each) into reports/runs, then compare (slow: three full trainings)
+	uv run python -m fraud_ml.ablation
 
 consistency:  ## Time-consistency check of single features on the training range into reports/consistency
 	uv run python -m fraud_ml.consistency
