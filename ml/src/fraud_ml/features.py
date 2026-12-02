@@ -31,7 +31,24 @@ Feature groups:
   key's earlier transactions, and how many distinct values of each
   ``client_nunique`` column the key has shown before. The 1st-place solution
   aggregated over all rows, including later ones, and averaged predictions
-  per key afterwards; both look ahead and are not used here.
+  per key afterwards; both look ahead and are not used here. Past-only
+  versions of both are: these features, and the per-client score averaging
+  in :mod:`fraud_ml.postprocess`.
+
+Added with the 1st-place adaptation (``docs/ml/first-place-adaptation.md``):
+
+* **Binary flags** (``binary_flags``): ``T``/``F`` match columns
+  (``M1``-``M9``) as 1/0 numbers (``fe_<col>_flag``), so they can be
+  averaged per client like the 1st-place ``M`` aggregates.
+* **Count encoding** (``count_keys``): how many earlier transactions share
+  the key, for example ``card1`` or ``P_emaildomain``. The 1st-place
+  frequency encoding counted over all rows; counting earlier rows only keeps
+  it time-safe, and the count still separates common values from rare ones.
+* **Client spread** (``client_stds``): the standard deviation of a column
+  over the client key's earlier transactions. Zero means the key has always
+  shown one value (for example ``C14``), so it most likely is one card; a
+  non-zero spread suggests the key mixes several cards. This is the
+  ``groupby(uid).C14.std()`` idea from the 1st-place discussion, past-only.
 
 Group keys are combinations of masked card and address fields. They are
 not verified customer identity (dataset card): a group is "transactions
@@ -87,8 +104,22 @@ def add_features(df: pd.DataFrame, params: FeatureParams) -> pd.DataFrame:
     day = ordered[TIME] // 86400
     for column in params.day_offsets:
         new[f"fe_{column}_start"] = day - ordered[column]
-    # Engineered columns may serve as group keys, so expose them for grouping.
-    keyed = ordered.assign(**{k: v for k, v in new.items() if k.endswith("_start")})
+    for column in params.binary_flags:
+        if column not in ordered.columns:
+            raise KeyError(f"binary flag column not found: {column}")
+        text = ordered[column].astype("string")
+        new[f"fe_{column}_flag"] = text.map({"T": 1.0, "F": 0.0}).astype("float64")
+    # Engineered row columns may serve as keys or client columns, so expose them.
+    # One concat instead of assign: request frames in the service are wide and fragmented.
+    keyed = pd.concat([ordered, pd.DataFrame(new, index=ordered.index)], axis=1)
+
+    for keys in params.count_keys:
+        missing = [k for k in keys if k not in keyed.columns]
+        if missing:
+            raise KeyError(f"count key columns not found: {missing}")
+        has_key = keyed[keys].notna().all(axis=1)
+        prior = keyed.loc[has_key].groupby(keys, sort=False).cumcount()
+        new[f"fe_{_group_name(keys)}_prior_count"] = prior.reindex(ordered.index)
 
     for keys in params.group_keys:
         missing = [k for k in keys if k not in keyed.columns]
@@ -119,7 +150,7 @@ def add_features(df: pd.DataFrame, params: FeatureParams) -> pd.DataFrame:
 def _client_features(keyed: pd.DataFrame, params: FeatureParams) -> dict[str, pd.Series]:
     """Past-only means and distinct counts per client key (see module docstring)."""
     keys = params.client_key
-    wanted = [*keys, *params.client_means, *params.client_nunique]
+    wanted = [*keys, *params.client_means, *params.client_nunique, *params.client_stds]
     missing = [c for c in wanted if c not in keyed.columns]
     if missing:
         raise KeyError(f"client feature columns not found: {missing}")
@@ -139,4 +170,17 @@ def _client_features(keyed: pd.DataFrame, params: FeatureParams) -> dict[str, pd
         first_seen = (~frame.duplicated([*keys, column]) & frame[column].notna()).astype("int64")
         seen = first_seen.groupby(by_key, sort=False).cumsum() - first_seen
         out[f"fe_client_{column}_prior_nunique"] = seen
+    for column in params.client_stds:
+        # Population standard deviation from running sums; needs two earlier values.
+        value = frame[column].astype("float64")
+        present = value.notna().astype("float64")
+        filled = value.fillna(0.0)
+        prior_n = present.groupby(by_key, sort=False).cumsum() - present
+        prior_sum = filled.groupby(by_key, sort=False).cumsum() - filled
+        prior_sq = (filled**2).groupby(by_key, sort=False).cumsum() - filled**2
+        mean = prior_sum / prior_n
+        variance = (prior_sq / prior_n - mean**2).clip(lower=0.0)
+        # Running sums leave rounding noise where all values are equal; snap it to zero.
+        variance = variance.where(variance > 1e-9 * (1.0 + mean**2), 0.0)
+        out[f"fe_client_{column}_prior_std"] = np.sqrt(variance).where(prior_n >= 2)
     return {name: series.reindex(keyed.index) for name, series in out.items()}

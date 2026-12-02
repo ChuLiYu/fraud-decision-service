@@ -25,6 +25,13 @@ Rubric mapping (ADR-004): creativity (slides 7–10), presentation (one message 
 - Figure: `progress.png`.
 - Notes: per-card history added test PR-AUC +0.009 (within seed noise); the client key added +0.018 (0.562 → 0.580, run `m5-client`), mostly fewer false alarms and better ranking on product W.
 
+## 3b. Learning from the competition winners (pending real-data run)
+
+- The 1st-place insight: labels are per card, so predict clients, not transactions; describe a client by aggregates over `card1 + addr1 + D1n`, never by the key itself.
+- What a live system can and cannot copy: table in [first-place-adaptation.md](../ml/first-place-adaptation.md) (kept / adapted to past-only / left out).
+- Figures to add after the run: ablation `m5-client` → `m6a` … `m6d` (validation PR-AUC), and known vs new client PR-AUC from the evaluation report.
+- Notes: this is a creativity point: the same idea, re-engineered for a system that decides at arrival time.
+
 ## 4. Tuning, and how big noise is
 
 - Grid on validation only; three seeds per candidate to measure noise.
@@ -33,7 +40,7 @@ Rubric mapping (ADR-004): creativity (slides 7–10), presentation (one message 
 
 ## 5. Models compared
 
-- Logistic regression (baseline), MLP (comparison), LightGBM (main).
+- Logistic regression (baseline), MLP (comparison), LightGBM (main); XGBoost, CatBoost and their mean after the 1st-place ensemble (pending real-data run).
 - Figure: `review_tradeoff.png`.
 - Notes: trees win on hundreds of anonymous numeric columns; the MLP beats the linear baseline but not LightGBM ([comparison](../../ml/reports/comparison.md)).
 

@@ -1,8 +1,8 @@
 # Entry points for the ml/ component. Run from this directory.
-.PHONY: setup lint test check fetch prepare data train evaluate compare tune fuse decide errors figures all serve-model demo-model
+.PHONY: setup lint test check fetch prepare data train evaluate compare tune consistency fuse decide errors figures all serve-model demo-model
 
-setup:  ## Create the virtual environment from uv.lock
-	uv sync --locked
+setup:  ## Create the virtual environment from uv.lock (with XGBoost and CatBoost)
+	uv sync --locked --extra boosting
 
 lint:  ## Lint and check formatting
 	uv run ruff check .
@@ -22,7 +22,7 @@ prepare:  ## Validate, split by time, fit preprocessing on train, write artifact
 
 data: fetch prepare  ## Raw download through processed artifacts
 
-train:  ## Train baseline, LightGBM and MLP from prepared artifacts (verifies the manifest first)
+train:  ## Train baseline, LightGBM, MLP (+ XGBoost, CatBoost if enabled) from prepared artifacts
 	uv run python -m fraud_ml.train
 
 RUN ?= latest
@@ -36,6 +36,9 @@ all: data train evaluate compare fuse decide errors figures  ## Reproduce everyt
 
 tune:  ## Validation-only LightGBM grid and seed-noise study into reports/tuning
 	uv run python -m fraud_ml.tune
+
+consistency:  ## Time-consistency check of single features on the training range into reports/consistency
+	uv run python -m fraud_ml.consistency
 
 fuse:  ## Offline fusion ablation (fit on early validation, choose on late validation, report on test)
 	uv run python -m fraud_ml.fusion

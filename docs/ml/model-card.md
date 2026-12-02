@@ -1,6 +1,6 @@
 # Model card: LightGBM fraud score
 
-Status: current as of code `47642fa` (models, run `m5-client`) and the decision, fusion, and error reports regenerated from those models. Numbers below are copied from the linked generated reports for reading convenience; the reports are authoritative, and this card must be updated when they are regenerated. Structure follows Mitchell et al., "Model Cards for Model Reporting" (2019).
+Status: current as of code `47642fa` (models, run `m5-client`) and the decision, fusion, and error reports regenerated from those models. Numbers below are copied from the linked generated reports for reading convenience; the reports are authoritative, and this card must be updated when they are regenerated. A newer pipeline ([ADR-007](../decisions/ADR-007-first-place-adaptation.md): more 1st-place features, XGBoost, CatBoost, ensemble) exists in code but has no real-data run yet; this card describes `m5-client` until it does. Structure follows Mitchell et al., "Model Cards for Model Reporting" (2019).
 
 ## Model details
 

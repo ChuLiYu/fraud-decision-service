@@ -77,13 +77,14 @@ From `ml/`:
 
 | Command | Stage | Writes |
 |---|---|---|
-| `make setup` | Create the environment from the lock file | `ml/.venv` |
+| `make setup` | Create the environment from the lock file (includes XGBoost and CatBoost) | `ml/.venv` |
 | `make check` | Lint and unit tests (synthetic data only) | — |
 | `make prepare` | Validate, add time-safe features, split by time, fit preprocessing on train | `data/processed/` + manifest |
-| `make train` | Logistic regression, LightGBM, MLP | `data/models/` + manifest (local only) |
+| `make train` | Logistic regression, LightGBM, MLP, and XGBoost and CatBoost when enabled | `data/models/` + manifest (local only) |
 | `make evaluate RUN=<name>` | Validation and test metrics | `ml/reports/runs/<name>/` |
 | `make compare` | Table of all runs | `ml/reports/comparison.md` |
 | `make tune` | Validation-only grid and seed-noise study | `ml/reports/tuning/` |
+| `make consistency` | Time-consistency check of single features, training range only | `ml/reports/consistency/` |
 | `make fuse` | Offline fusion ablation | `ml/reports/fusion/` |
 | `make decide` | Approve / review / decline policies and their cost | `ml/reports/decision/` |
 | `make errors` | Error analysis by segment | `ml/reports/errors/` |
@@ -120,6 +121,8 @@ Uses the IEEE-CIS Fraud Detection dataset from Kaggle, replayed as simulated tra
 - Performance figures, when published, are lab measurements on stated hardware.
 
 ## Results (phase 1)
+
+> The pipeline now follows more of the IEEE-CIS 1st-place solution (past-only client aggregates, V-column reduction, XGBoost and CatBoost, per-client score averaging; [mapping](docs/ml/first-place-adaptation.md), [ADR-007](docs/decisions/ADR-007-first-place-adaptation.md)). The numbers below are from run `m5-client`, before that change; they are replaced once the new run is generated on the real data.
 
 Test range, 88,581 transactions after the training and validation periods; hardware, versions, and settings are in each report.
 
