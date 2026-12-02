@@ -584,7 +584,7 @@ def ablation(reports: Path, out: Path) -> Path | None:
     ax.set_xticks(list(x), labels, fontsize=8)
     ax.set_ylim(0, max(valid + test) * 1.2)
     ax.set_ylabel("PR-AUC")
-    ax.set_title("What each 1st-place step adds (LightGBM unless named)")
+    ax.set_title("What each added step changes (LightGBM unless named)")
     ax.legend(loc="upper left", ncols=3)
     return _save(fig, out, "ablation", "Source: reports/runs/m5-client, m6*/metrics.json")
 
