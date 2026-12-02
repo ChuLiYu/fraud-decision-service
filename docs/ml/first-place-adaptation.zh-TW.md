@@ -5,7 +5,7 @@
 來源版本：與英文同一次提交，docs/ml/first-place-adaptation.md
 同步狀態：已核對
 
-狀態：程式完成並以合成資料測試；**尚無真實資料的結果**。只有在 IEEE-CIS 資料上跑完 `make all` 並提交產生的報告後，這裡才會出現數字（AGENTS.md：目標不是結果）。
+狀態：已在真實資料上執行（`m6-first-place` 與消融 `m6a`-`m6c`，2026-12-02）；結果見下。
 
 來源：Chris Deotte〈1st Place Solution – Part 1〉（Kaggle 討論 111284，2019）；Konstantin Yakovlev 與 Chris Deotte〈1st Place Solution – Part 2〉（Kaggle writeup，2019）。決策紀錄：[ADR-007](../decisions/ADR-007-first-place-adaptation.md)。
 
@@ -40,6 +40,27 @@
 
 1. **只看過去的聚合在客戶最初幾筆交易上較弱。** 第一名對客戶全部列的平均在第一筆就已有資訊；這裡每個客戶的第一筆都沒有歷史。因此結果會低於排行榜數字（排行榜用的是競賽測試集上的 ROC-AUC，與本專案自己的測試區間 PR-AUC 不可比）。
 2. **後處理用的是分數而非標籤，且從不混入訓練區間的分數。** 訓練分數是樣本內分數，會把訓練標籤帶進平均。
+
+## 真實資料上的結果
+
+在 Apple M5 Pro（18 CPU、48 GB）上執行，單一 seed；報告：[comparison](../../ml/reports/comparison.md)、[m6-first-place](../../ml/reports/runs/m6-first-place/evaluation.md)、[EDA](../../ml/reports/eda/eda.md)、[模型解釋](../../ml/reports/explain/explain.md)。PR-AUC，未註明者為 LightGBM：
+
+| Run | 步驟 | 驗證 | 測試 |
+|---|---|---|---|
+| `m5-client` | 之前（只有客戶鍵） | 0.676 | 0.580 |
+| `m6a-features` | + 只看過去的第一名特徵 | 0.673 | 0.573 |
+| `m6b-selection` | + V 縮減與刪除清單 | 0.670 | 0.565 |
+| `m6c-models` | + XGBoost | 0.671 | 0.573 |
+| | 樹模型平均（LightGBM、XGBoost、CatBoost） | 0.664 | 0.567 |
+| | 樹模型平均 + 每客戶平均分數 | 0.664 | 0.562 |
+
+結論：
+
+- **第一名的洞察在這份資料上成立：** 訓練區間內有兩筆以上交易的 62,024 個客戶鍵中，96.7% 全部正常、1.8% 全部詐欺、1.5% 混合。
+- **改寫成只看過去後，這些技巧沒有幫助。** 每一步讓驗證 PR-AUC 變動約一個 seed 標準差（0.003），多半向下。V 縮減（339 欄刪 203 欄）在測試上損失最多；每客戶平均分數讓新卡的 PR-AUC 下降，因為新卡沒有更早的分數可平均。第一名的增益依賴看到同一張卡之後的交易。
+- **新卡才是難點。** 測試 PR-AUC：客戶鍵在訓練區間出現過的交易 0.740，新的 0.361（LightGBM）；57% 的測試交易屬於新鍵。
+- **自建特徵有用：** 歷史、列與客戶特徵合計占平均絕對 SHAP 的 44%，其中客戶特徵 8.5%。
+- **決策結果不變：** 2% 審核容量下，期望成本策略每 1,000 筆 $2,073（`m5-client`：$2,083）；XGBoost 與樹模型平均並未顯著比 LightGBM 便宜。
 
 ## 執行方式
 

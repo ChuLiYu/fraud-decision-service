@@ -1,6 +1,6 @@
 # Adapting the IEEE-CIS 1st-place solution
 
-Status: code complete and tested on synthetic data; **no results on the real data yet**. Numbers appear here only after `make all` has been run on the IEEE-CIS tables and the generated reports are committed (AGENTS.md: targets are not results).
+Status: run on the real data (`m6-first-place` and ablation `m6a`-`m6c`, 2026-12-02); results below.
 
 Reading version (zh-TW): [first-place-adaptation.zh-TW.md](first-place-adaptation.zh-TW.md)
 
@@ -37,6 +37,27 @@ Two consequences are worth saying out loud:
 
 1. **Past-only aggregates are weaker for a client's first transactions.** The winners' mean over all of a client's rows is already informative on the first row; here the first row of every client has no history. Results will therefore be below the leaderboard numbers (which also used a different metric, ROC-AUC on the competition test set, and are not comparable to this project's PR-AUC on its own test range).
 2. **Post-processing uses scores, not labels, and never mixes in training-range scores.** Training scores are in-sample and would carry training labels into the average.
+
+## Results on the real data
+
+Run on an Apple M5 Pro (18 CPUs, 48 GB), single seed; reports: [comparison](../../ml/reports/comparison.md), [m6-first-place](../../ml/reports/runs/m6-first-place/evaluation.md), [EDA](../../ml/reports/eda/eda.md), [explanation](../../ml/reports/explain/explain.md). PR-AUC, LightGBM unless named:
+
+| Run | Step | Validation | Test |
+|---|---|---|---|
+| `m5-client` | Before (client key only) | 0.676 | 0.580 |
+| `m6a-features` | + past-only 1st-place features | 0.673 | 0.573 |
+| `m6b-selection` | + V reduction and drop list | 0.670 | 0.565 |
+| `m6c-models` | + XGBoost | 0.671 | 0.573 |
+| | tree mean (LightGBM, XGBoost, CatBoost) | 0.664 | 0.567 |
+| | tree mean + per-client averaging | 0.664 | 0.562 |
+
+What this shows:
+
+- **The winners' insight holds on this data:** of 62,024 client keys with two or more training transactions, 96.7% are always legitimate, 1.8% always fraud, and 1.5% mixed ([EDA](../../ml/reports/eda/eda.md)).
+- **Rebuilt to look only backward, the techniques did not help.** Every step moved validation PR-AUC by about one seed standard deviation (0.003), mostly downward. The V reduction (203 of 339 columns removed) lost the most on test; per-client score averaging lowered PR-AUC on new cards, which have no earlier scores to average. The gains the winners reported depended on seeing each card's later transactions.
+- **New cards are the hard part.** Test PR-AUC is 0.740 on transactions whose client key appears in the training range and 0.361 on new ones (LightGBM); 57% of test transactions belong to new keys.
+- **Engineered features matter:** history, row and client features together carry 44% of the mean absolute SHAP value; the client features alone 8.5%.
+- **Decisions did not change:** at a 2% review capacity the expected-cost policy costs $2,073 per 1,000 transactions (`m5-client`: $2,083); XGBoost and the tree mean are not significantly cheaper than LightGBM ([decision report](../../ml/reports/decision/decision.md)).
 
 ## How to run
 

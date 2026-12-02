@@ -28,4 +28,4 @@ The model work so far took one idea from the IEEE-CIS 1st-place solution (the cl
 
 - `make all` takes longer: two more models (much faster with `device: cuda`) and the decision stage evaluates more score columns.
 - `params.yaml` has new sections (`selection`, `xgboost`, `catboost`, `postprocess`, `consistency`); configurations without them keep the old behaviour, because each section defaults to off.
-- All reported numbers must be regenerated on the real data; the model card stays on run `m5-client` until then.
+- Outcome (2026-12-02): on the real data the adapted techniques did not improve on `m5-client` (validation PR-AUC 0.670 vs 0.676); the pipeline keeps them because they are time-safe and documented, and the ablation is reported as a negative result ([results](../ml/first-place-adaptation.md#results-on-the-real-data)).

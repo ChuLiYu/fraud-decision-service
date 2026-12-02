@@ -1,0 +1,415 @@
+{
+  "code": {
+    "commit": "6ed61097613a98f41c68f79c686a78006440208a",
+    "dirty": false
+  },
+  "environment": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cpu_count": 18,
+    "memory_gb": 48.0,
+    "python": "3.14.6",
+    "libraries": {
+      "lightgbm": "4.7.0",
+      "scikit-learn": "1.9.1",
+      "pandas": "3.1.1",
+      "xgboost": "3.4.1",
+      "catboost": "1.2.10"
+    }
+  },
+  "overview": {
+    "rows": 590540,
+    "columns": 431,
+    "days": 182.0,
+    "identity_coverage": 0.2442391709283029,
+    "train_fraud_rate": 0.03516878014795175,
+    "train_rows": 413378,
+    "valid_start_day": 120.8,
+    "test_start_day": 152.2
+  },
+  "weekly": [
+    {
+      "week": 0,
+      "rows": 23810,
+      "range": "train",
+      "fraud_rate": 0.028055438891222174
+    },
+    {
+      "week": 1,
+      "rows": 27803,
+      "range": "train",
+      "fraud_rate": 0.026148257382296876
+    },
+    {
+      "week": 2,
+      "rows": 34470,
+      "range": "train",
+      "fraud_rate": 0.025500435161009572
+    },
+    {
+      "week": 3,
+      "rows": 37251,
+      "range": "train",
+      "fraud_rate": 0.018522992671337682
+    },
+    {
+      "week": 4,
+      "rows": 24041,
+      "range": "train",
+      "fraud_rate": 0.03822636329603594
+    },
+    {
+      "week": 5,
+      "rows": 21868,
+      "range": "train",
+      "fraud_rate": 0.03832083409548198
+    },
+    {
+      "week": 6,
+      "rows": 20392,
+      "range": "train",
+      "fraud_rate": 0.038593566104354646
+    },
+    {
+      "week": 7,
+      "rows": 20025,
+      "range": "train",
+      "fraud_rate": 0.04119850187265917
+    },
+    {
+      "week": 8,
+      "rows": 20246,
+      "range": "train",
+      "fraud_rate": 0.04553985972537785
+    },
+    {
+      "week": 9,
+      "rows": 23596,
+      "range": "train",
+      "fraud_rate": 0.042973385319545684
+    },
+    {
+      "week": 10,
+      "rows": 20860,
+      "range": "train",
+      "fraud_rate": 0.04314477468839885
+    },
+    {
+      "week": 11,
+      "rows": 19831,
+      "range": "train",
+      "fraud_rate": 0.03454187887650648
+    },
+    {
+      "week": 12,
+      "rows": 21734,
+      "range": "train",
+      "fraud_rate": 0.03901720806110242
+    },
+    {
+      "week": 13,
+      "rows": 27770,
+      "range": "train",
+      "fraud_rate": 0.03366942743968311
+    },
+    {
+      "week": 14,
+      "rows": 21901,
+      "range": "train",
+      "fraud_rate": 0.03264691109994977
+    },
+    {
+      "week": 15,
+      "rows": 20700,
+      "range": "train",
+      "fraud_rate": 0.0414975845410628
+    },
+    {
+      "week": 16,
+      "rows": 21003,
+      "range": "train",
+      "fraud_rate": 0.05061181735942485
+    },
+    {
+      "week": 17,
+      "rows": 23824,
+      "range": "valid",
+      "fraud_rate": null
+    },
+    {
+      "week": 18,
+      "rows": 19622,
+      "range": "valid",
+      "fraud_rate": null
+    },
+    {
+      "week": 19,
+      "rows": 18630,
+      "range": "valid",
+      "fraud_rate": null
+    },
+    {
+      "week": 20,
+      "rows": 18460,
+      "range": "valid",
+      "fraud_rate": null
+    },
+    {
+      "week": 21,
+      "rows": 20378,
+      "range": "valid",
+      "fraud_rate": null
+    },
+    {
+      "week": 22,
+      "rows": 20740,
+      "range": "test",
+      "fraud_rate": null
+    },
+    {
+      "week": 23,
+      "rows": 20944,
+      "range": "test",
+      "fraud_rate": null
+    },
+    {
+      "week": 24,
+      "rows": 20206,
+      "range": "test",
+      "fraud_rate": null
+    },
+    {
+      "week": 25,
+      "rows": 17681,
+      "range": "test",
+      "fraud_rate": null
+    },
+    {
+      "week": 26,
+      "rows": 2754,
+      "range": "test",
+      "fraud_rate": null
+    }
+  ],
+  "missing": {
+    "families": {
+      "card": {
+        "columns": 6,
+        "missing_share": 0.005053284564409975
+      },
+      "address and distance": {
+        "columns": 4,
+        "missing_share": 0.43883394858942665
+      },
+      "email domain": {
+        "columns": 2,
+        "missing_share": 0.4637323466657635
+      },
+      "counts (C)": {
+        "columns": 14,
+        "missing_share": 0.0
+      },
+      "time deltas (D)": {
+        "columns": 15,
+        "missing_share": 0.5815126268612908
+      },
+      "match flags (M)": {
+        "columns": 9,
+        "missing_share": 0.49923328177976467
+      },
+      "Vesta features (V)": {
+        "columns": 339,
+        "missing_share": 0.4303846896590721
+      },
+      "identity (id, device)": {
+        "columns": 40,
+        "missing_share": 0.8448363785687676
+      }
+    },
+    "v_missing_groups": 15
+  },
+  "amount": {
+    "bin_edges_log10": [
+      -1.0,
+      -0.75,
+      -0.5,
+      -0.25,
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5,
+      1.75,
+      2.0,
+      2.25,
+      2.5,
+      2.75,
+      3.0,
+      3.25,
+      3.5,
+      3.75,
+      4.0,
+      4.25,
+      4.5
+    ],
+    "legitimate": {
+      "rows": 398840,
+      "quantiles": {
+        "0.1": 25.95,
+        "0.25": 43.95,
+        "0.5": 68.95,
+        "0.75": 125.0,
+        "0.9": 270.0,
+        "0.99": 1104.0
+      },
+      "histogram_share": [
+        0.0,
+        5e-06,
+        5e-06,
+        3.5e-05,
+        5.5e-05,
+        0.000321,
+        0.002124,
+        0.007537,
+        0.027435,
+        0.121455,
+        0.215759,
+        0.213528,
+        0.235843,
+        0.096744,
+        0.050459,
+        0.016114,
+        0.008309,
+        0.003866,
+        0.000401,
+        5e-06,
+        0.0,
+        0.0
+      ]
+    },
+    "fraud": {
+      "rows": 14538,
+      "quantiles": {
+        "0.1": 19.2023,
+        "0.25": 34.747,
+        "0.5": 75.0,
+        "0.75": 171.0,
+        "0.9": 335.0,
+        "0.99": 994.0
+      },
+      "histogram_share": [
+        0.0,
+        0.000344,
+        0.000825,
+        0.000344,
+        0.000206,
+        6.9e-05,
+        0.004127,
+        0.019054,
+        0.062663,
+        0.131036,
+        0.186408,
+        0.174921,
+        0.187371,
+        0.124776,
+        0.074838,
+        0.025382,
+        0.005434,
+        0.001788,
+        0.000413,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "categories": {
+    "ProductCD": [
+      {
+        "value": "C",
+        "rows": 50006,
+        "fraud_rate": 0.1117465904091509
+      },
+      {
+        "value": "S",
+        "rows": 7205,
+        "fraud_rate": 0.06037473976405274
+      },
+      {
+        "value": "H",
+        "rows": 28112,
+        "fraud_rate": 0.04517643710870802
+      },
+      {
+        "value": "R",
+        "rows": 30144,
+        "fraud_rate": 0.034965498938428874
+      },
+      {
+        "value": "W",
+        "rows": 297911,
+        "fraud_rate": 0.020781374303063666
+      }
+    ],
+    "card4": [
+      {
+        "value": "discover",
+        "rows": 4763,
+        "fraud_rate": 0.06571488557631745
+      },
+      {
+        "value": "mastercard",
+        "rows": 130967,
+        "fraud_rate": 0.035634930936800875
+      },
+      {
+        "value": "visa",
+        "rows": 270078,
+        "fraud_rate": 0.034593709965269295
+      },
+      {
+        "value": "american express",
+        "rows": 6741,
+        "fraud_rate": 0.028037383177570093
+      }
+    ],
+    "card6": [
+      {
+        "value": "credit",
+        "rows": 109361,
+        "fraud_rate": 0.06591015078501476
+      },
+      {
+        "value": "debit",
+        "rows": 303147,
+        "fraud_rate": 0.024100518890175393
+      }
+    ],
+    "DeviceType": [
+      {
+        "value": "mobile",
+        "rows": 41434,
+        "fraud_rate": 0.0986146642853695
+      },
+      {
+        "value": "desktop",
+        "rows": 65963,
+        "fraud_rate": 0.059260494519654955
+      },
+      {
+        "value": "(missing)",
+        "rows": 305981,
+        "fraud_rate": 0.02138368068605567
+      }
+    ]
+  },
+  "clients": {
+    "keys_with_two_or_more": 62024,
+    "always_legitimate": 0.9673997162388753,
+    "always_fraud": 0.017606087965948664,
+    "mixed": 0.01499419579517606,
+    "transactions_with_key": 0.8844665173279662
+  }
+}
