@@ -230,8 +230,9 @@ def render(result: dict) -> str:
             "",
             f"Of {c['keys_with_two_or_more']:,} client keys (card1, addr1, card start day) with "
             f"two or more transactions, {c['always_legitimate']:.1%} are always legitimate, "
-            f"{c['always_fraud']:.1%} always fraud and {c['mixed']:.1%} mixed. This is why "
-            "client-level features and per-client score averaging help "
+            f"{c['always_fraud']:.1%} always fraud and {c['mixed']:.1%} mixed. This motivates "
+            "client-level features and per-client score averaging; whether they help is "
+            "measured in the evaluation and ablation reports "
             "([first-place adaptation](../../../docs/ml/first-place-adaptation.md)).",
         ]
     return "\n".join(lines) + "\n"
