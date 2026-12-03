@@ -1,0 +1,2520 @@
+{
+  "code": {
+    "commit": "6ed61097613a98f41c68f79c686a78006440208a",
+    "dirty": false
+  },
+  "models_params_hash": "9f34a00656560146880f6010ec1242d9f2302d350b6d872373f97f706b0b2763",
+  "environment": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cpu_count": 18,
+    "memory_gb": 48.0,
+    "python": "3.14.6",
+    "libraries": {
+      "lightgbm": "4.7.0",
+      "scikit-learn": "1.9.1",
+      "pandas": "3.1.1",
+      "xgboost": "3.4.1",
+      "catboost": "1.2.10"
+    }
+  },
+  "rows": 20000,
+  "features": [
+    {
+      "feature": "C13",
+      "mean_abs_shap": 0.510787,
+      "gain": 22329.383096,
+      "family": "counts (C)",
+      "shap_share": 0.04751,
+      "gain_share": 0.019872
+    },
+    {
+      "feature": "C1",
+      "mean_abs_shap": 0.277505,
+      "gain": 31565.447718,
+      "family": "counts (C)",
+      "shap_share": 0.025812,
+      "gain_share": 0.028092
+    },
+    {
+      "feature": "P_emaildomain",
+      "mean_abs_shap": 0.223521,
+      "gain": 12073.328922,
+      "family": "transaction fields",
+      "shap_share": 0.02079,
+      "gain_share": 0.010745
+    },
+    {
+      "feature": "C14",
+      "mean_abs_shap": 0.209512,
+      "gain": 31213.529588,
+      "family": "counts (C)",
+      "shap_share": 0.019487,
+      "gain_share": 0.027779
+    },
+    {
+      "feature": "fe_D1_start",
+      "mean_abs_shap": 0.201515,
+      "gain": 20211.289683,
+      "family": "engineered row features",
+      "shap_share": 0.018744,
+      "gain_share": 0.017987
+    },
+    {
+      "feature": "fe_D4_start",
+      "mean_abs_shap": 0.194372,
+      "gain": 12778.729489,
+      "family": "engineered row features",
+      "shap_share": 0.018079,
+      "gain_share": 0.011373
+    },
+    {
+      "feature": "fe_card1_prior_amount_mean",
+      "mean_abs_shap": 0.182167,
+      "gain": 20039.47149,
+      "family": "history per group key",
+      "shap_share": 0.016944,
+      "gain_share": 0.017834
+    },
+    {
+      "feature": "C2",
+      "mean_abs_shap": 0.174679,
+      "gain": 6904.65814,
+      "family": "counts (C)",
+      "shap_share": 0.016248,
+      "gain_share": 0.006145
+    },
+    {
+      "feature": "card6",
+      "mean_abs_shap": 0.171284,
+      "gain": 5691.056328,
+      "family": "transaction fields",
+      "shap_share": 0.015932,
+      "gain_share": 0.005065
+    },
+    {
+      "feature": "card1",
+      "mean_abs_shap": 0.165996,
+      "gain": 20891.486723,
+      "family": "transaction fields",
+      "shap_share": 0.01544,
+      "gain_share": 0.018593
+    },
+    {
+      "feature": "TransactionAmt",
+      "mean_abs_shap": 0.162729,
+      "gain": 14978.620164,
+      "family": "transaction fields",
+      "shap_share": 0.015136,
+      "gain_share": 0.01333
+    },
+    {
+      "feature": "C11",
+      "mean_abs_shap": 0.158523,
+      "gain": 12732.498275,
+      "family": "counts (C)",
+      "shap_share": 0.014745,
+      "gain_share": 0.011331
+    },
+    {
+      "feature": "card2",
+      "mean_abs_shap": 0.15741,
+      "gain": 19715.647202,
+      "family": "transaction fields",
+      "shap_share": 0.014641,
+      "gain_share": 0.017546
+    },
+    {
+      "feature": "C5",
+      "mean_abs_shap": 0.150981,
+      "gain": 6558.534759,
+      "family": "counts (C)",
+      "shap_share": 0.014043,
+      "gain_share": 0.005837
+    },
+    {
+      "feature": "fe_card2_prior_count",
+      "mean_abs_shap": 0.140459,
+      "gain": 18526.083684,
+      "family": "history per group key",
+      "shap_share": 0.013065,
+      "gain_share": 0.016488
+    },
+    {
+      "feature": "fe_addr2_prior_count",
+      "mean_abs_shap": 0.139432,
+      "gain": 10013.872494,
+      "family": "history per group key",
+      "shap_share": 0.012969,
+      "gain_share": 0.008912
+    },
+    {
+      "feature": "fe_addr1_prior_count",
+      "mean_abs_shap": 0.138657,
+      "gain": 13501.102957,
+      "family": "history per group key",
+      "shap_share": 0.012897,
+      "gain_share": 0.012015
+    },
+    {
+      "feature": "V70",
+      "mean_abs_shap": 0.137897,
+      "gain": 7101.227522,
+      "family": "Vesta features (V)",
+      "shap_share": 0.012826,
+      "gain_share": 0.00632
+    },
+    {
+      "feature": "fe_card5_prior_count",
+      "mean_abs_shap": 0.128624,
+      "gain": 14910.795744,
+      "family": "history per group key",
+      "shap_share": 0.011964,
+      "gain_share": 0.01327
+    },
+    {
+      "feature": "fe_hour",
+      "mean_abs_shap": 0.127541,
+      "gain": 6163.509729,
+      "family": "engineered row features",
+      "shap_share": 0.011863,
+      "gain_share": 0.005485
+    },
+    {
+      "feature": "fe_card1_addr1_prior_count",
+      "mean_abs_shap": 0.127092,
+      "gain": 9811.333035,
+      "family": "history per group key",
+      "shap_share": 0.011821,
+      "gain_share": 0.008732
+    },
+    {
+      "feature": "fe_amount_cents",
+      "mean_abs_shap": 0.122623,
+      "gain": 7073.612287,
+      "family": "engineered row features",
+      "shap_share": 0.011406,
+      "gain_share": 0.006295
+    },
+    {
+      "feature": "addr1",
+      "mean_abs_shap": 0.121356,
+      "gain": 17268.815537,
+      "family": "transaction fields",
+      "shap_share": 0.011288,
+      "gain_share": 0.015369
+    },
+    {
+      "feature": "fe_card1_prior_count",
+      "mean_abs_shap": 0.118551,
+      "gain": 14127.970219,
+      "family": "history per group key",
+      "shap_share": 0.011027,
+      "gain_share": 0.012573
+    },
+    {
+      "feature": "fe_card1_addr1_P_emaildomain_prior_count",
+      "mean_abs_shap": 0.118257,
+      "gain": 6562.340859,
+      "family": "history per group key",
+      "shap_share": 0.011,
+      "gain_share": 0.00584
+    },
+    {
+      "feature": "fe_D15_start",
+      "mean_abs_shap": 0.117775,
+      "gain": 18492.254324,
+      "family": "engineered row features",
+      "shap_share": 0.010955,
+      "gain_share": 0.016457
+    },
+    {
+      "feature": "fe_card3_prior_count",
+      "mean_abs_shap": 0.113825,
+      "gain": 13877.751456,
+      "family": "history per group key",
+      "shap_share": 0.010587,
+      "gain_share": 0.012351
+    },
+    {
+      "feature": "fe_D10_start",
+      "mean_abs_shap": 0.109069,
+      "gain": 14394.109837,
+      "family": "engineered row features",
+      "shap_share": 0.010145,
+      "gain_share": 0.01281
+    },
+    {
+      "feature": "card5",
+      "mean_abs_shap": 0.102111,
+      "gain": 7050.621818,
+      "family": "transaction fields",
+      "shap_share": 0.009498,
+      "gain_share": 0.006275
+    },
+    {
+      "feature": "fe_card1_addr1_prior_amount_mean",
+      "mean_abs_shap": 0.09942,
+      "gain": 11681.571009,
+      "family": "history per group key",
+      "shap_share": 0.009247,
+      "gain_share": 0.010396
+    },
+    {
+      "feature": "fe_P_emaildomain_prior_count",
+      "mean_abs_shap": 0.096647,
+      "gain": 17386.294384,
+      "family": "history per group key",
+      "shap_share": 0.008989,
+      "gain_share": 0.015473
+    },
+    {
+      "feature": "id_31",
+      "mean_abs_shap": 0.09366,
+      "gain": 12495.486556,
+      "family": "identity (id, device)",
+      "shap_share": 0.008712,
+      "gain_share": 0.011121
+    },
+    {
+      "feature": "C6",
+      "mean_abs_shap": 0.091289,
+      "gain": 5848.446534,
+      "family": "counts (C)",
+      "shap_share": 0.008491,
+      "gain_share": 0.005205
+    },
+    {
+      "feature": "fe_amount_log",
+      "mean_abs_shap": 0.090994,
+      "gain": 9800.824001,
+      "family": "engineered row features",
+      "shap_share": 0.008464,
+      "gain_share": 0.008722
+    },
+    {
+      "feature": "dist1",
+      "mean_abs_shap": 0.088885,
+      "gain": 6448.435303,
+      "family": "transaction fields",
+      "shap_share": 0.008267,
+      "gain_share": 0.005739
+    },
+    {
+      "feature": "fe_card1_amount_ratio",
+      "mean_abs_shap": 0.088076,
+      "gain": 11346.995012,
+      "family": "history per group key",
+      "shap_share": 0.008192,
+      "gain_share": 0.010098
+    },
+    {
+      "feature": "fe_D2_start",
+      "mean_abs_shap": 0.086431,
+      "gain": 14406.152208,
+      "family": "engineered row features",
+      "shap_share": 0.008039,
+      "gain_share": 0.012821
+    },
+    {
+      "feature": "fe_D11_start",
+      "mean_abs_shap": 0.084527,
+      "gain": 7190.930084,
+      "family": "engineered row features",
+      "shap_share": 0.007862,
+      "gain_share": 0.0064
+    },
+    {
+      "feature": "fe_client_C13_prior_std",
+      "mean_abs_shap": 0.084367,
+      "gain": 2386.70214,
+      "family": "client features (1st place)",
+      "shap_share": 0.007847,
+      "gain_share": 0.002124
+    },
+    {
+      "feature": "fe_M6_flag",
+      "mean_abs_shap": 0.083459,
+      "gain": 2137.861092,
+      "family": "engineered row features",
+      "shap_share": 0.007763,
+      "gain_share": 0.001903
+    },
+    {
+      "feature": "D3",
+      "mean_abs_shap": 0.079801,
+      "gain": 10059.330911,
+      "family": "time deltas (D)",
+      "shap_share": 0.007423,
+      "gain_share": 0.008952
+    },
+    {
+      "feature": "fe_card1_seconds_since_previous",
+      "mean_abs_shap": 0.079311,
+      "gain": 8277.280861,
+      "family": "history per group key",
+      "shap_share": 0.007377,
+      "gain_share": 0.007366
+    },
+    {
+      "feature": "V91",
+      "mean_abs_shap": 0.078861,
+      "gain": 3407.205262,
+      "family": "Vesta features (V)",
+      "shap_share": 0.007335,
+      "gain_share": 0.003032
+    },
+    {
+      "feature": "fe_client_fe_D4_start_prior_mean",
+      "mean_abs_shap": 0.076702,
+      "gain": 6166.059364,
+      "family": "client features (1st place)",
+      "shap_share": 0.007134,
+      "gain_share": 0.005488
+    },
+    {
+      "feature": "fe_card1_addr1_amount_ratio",
+      "mean_abs_shap": 0.074136,
+      "gain": 8188.396898,
+      "family": "history per group key",
+      "shap_share": 0.006896,
+      "gain_share": 0.007287
+    },
+    {
+      "feature": "fe_client_dist1_prior_mean",
+      "mean_abs_shap": 0.074013,
+      "gain": 7675.177941,
+      "family": "client features (1st place)",
+      "shap_share": 0.006884,
+      "gain_share": 0.006831
+    },
+    {
+      "feature": "fe_M5_flag",
+      "mean_abs_shap": 0.073254,
+      "gain": 4331.072016,
+      "family": "engineered row features",
+      "shap_share": 0.006814,
+      "gain_share": 0.003854
+    },
+    {
+      "feature": "R_emaildomain",
+      "mean_abs_shap": 0.070973,
+      "gain": 14180.665007,
+      "family": "transaction fields",
+      "shap_share": 0.006601,
+      "gain_share": 0.01262
+    },
+    {
+      "feature": "C9",
+      "mean_abs_shap": 0.068698,
+      "gain": 3303.78616,
+      "family": "counts (C)",
+      "shap_share": 0.00639,
+      "gain_share": 0.00294
+    },
+    {
+      "feature": "DeviceInfo",
+      "mean_abs_shap": 0.067513,
+      "gain": 26169.541665,
+      "family": "identity (id, device)",
+      "shap_share": 0.00628,
+      "gain_share": 0.02329
+    },
+    {
+      "feature": "D10",
+      "mean_abs_shap": 0.067303,
+      "gain": 5225.047856,
+      "family": "time deltas (D)",
+      "shap_share": 0.00626,
+      "gain_share": 0.00465
+    },
+    {
+      "feature": "D15",
+      "mean_abs_shap": 0.067127,
+      "gain": 8103.305563,
+      "family": "time deltas (D)",
+      "shap_share": 0.006244,
+      "gain_share": 0.007212
+    },
+    {
+      "feature": "fe_card1_addr1_P_emaildomain_seconds_since_previous",
+      "mean_abs_shap": 0.066469,
+      "gain": 4599.005175,
+      "family": "history per group key",
+      "shap_share": 0.006182,
+      "gain_share": 0.004093
+    },
+    {
+      "feature": "D2",
+      "mean_abs_shap": 0.065901,
+      "gain": 15660.250867,
+      "family": "time deltas (D)",
+      "shap_share": 0.00613,
+      "gain_share": 0.013937
+    },
+    {
+      "feature": "ProductCD",
+      "mean_abs_shap": 0.065524,
+      "gain": 2288.431958,
+      "family": "transaction fields",
+      "shap_share": 0.006095,
+      "gain_share": 0.002037
+    },
+    {
+      "feature": "fe_client_V309_prior_mean",
+      "mean_abs_shap": 0.064225,
+      "gain": 2307.242891,
+      "family": "client features (1st place)",
+      "shap_share": 0.005974,
+      "gain_share": 0.002053
+    },
+    {
+      "feature": "V30",
+      "mean_abs_shap": 0.06194,
+      "gain": 3452.169829,
+      "family": "Vesta features (V)",
+      "shap_share": 0.005761,
+      "gain_share": 0.003072
+    },
+    {
+      "feature": "fe_DeviceInfo_prior_count",
+      "mean_abs_shap": 0.060352,
+      "gain": 7960.347536,
+      "family": "history per group key",
+      "shap_share": 0.005614,
+      "gain_share": 0.007084
+    },
+    {
+      "feature": "fe_client_fe_D10_start_prior_mean",
+      "mean_abs_shap": 0.059931,
+      "gain": 7332.872355,
+      "family": "client features (1st place)",
+      "shap_share": 0.005574,
+      "gain_share": 0.006526
+    },
+    {
+      "feature": "D1",
+      "mean_abs_shap": 0.059724,
+      "gain": 4166.180584,
+      "family": "time deltas (D)",
+      "shap_share": 0.005555,
+      "gain_share": 0.003708
+    },
+    {
+      "feature": "D4",
+      "mean_abs_shap": 0.05902,
+      "gain": 5251.623389,
+      "family": "time deltas (D)",
+      "shap_share": 0.00549,
+      "gain_share": 0.004674
+    },
+    {
+      "feature": "fe_card1_addr1_P_emaildomain_amount_ratio",
+      "mean_abs_shap": 0.058989,
+      "gain": 5201.889396,
+      "family": "history per group key",
+      "shap_share": 0.005487,
+      "gain_share": 0.004629
+    },
+    {
+      "feature": "fe_card1_addr1_seconds_since_previous",
+      "mean_abs_shap": 0.05889,
+      "gain": 5147.793788,
+      "family": "history per group key",
+      "shap_share": 0.005478,
+      "gain_share": 0.004581
+    },
+    {
+      "feature": "fe_missing_count",
+      "mean_abs_shap": 0.058437,
+      "gain": 3696.016603,
+      "family": "engineered row features",
+      "shap_share": 0.005435,
+      "gain_share": 0.003289
+    },
+    {
+      "feature": "fe_card1_addr1_P_emaildomain_prior_amount_mean",
+      "mean_abs_shap": 0.057572,
+      "gain": 6792.242598,
+      "family": "history per group key",
+      "shap_share": 0.005355,
+      "gain_share": 0.006045
+    },
+    {
+      "feature": "fe_client_fe_D15_start_prior_std",
+      "mean_abs_shap": 0.055013,
+      "gain": 2993.644817,
+      "family": "client features (1st place)",
+      "shap_share": 0.005117,
+      "gain_share": 0.002664
+    },
+    {
+      "feature": "fe_client_C1_prior_mean",
+      "mean_abs_shap": 0.054795,
+      "gain": 3151.956301,
+      "family": "client features (1st place)",
+      "shap_share": 0.005097,
+      "gain_share": 0.002805
+    },
+    {
+      "feature": "V307",
+      "mean_abs_shap": 0.054612,
+      "gain": 4209.076255,
+      "family": "Vesta features (V)",
+      "shap_share": 0.00508,
+      "gain_share": 0.003746
+    },
+    {
+      "feature": "id_17",
+      "mean_abs_shap": 0.053539,
+      "gain": 1872.732281,
+      "family": "identity (id, device)",
+      "shap_share": 0.00498,
+      "gain_share": 0.001667
+    },
+    {
+      "feature": "fe_D3_start",
+      "mean_abs_shap": 0.048176,
+      "gain": 4326.303841,
+      "family": "engineered row features",
+      "shap_share": 0.004481,
+      "gain_share": 0.00385
+    },
+    {
+      "feature": "fe_client_fe_D15_start_prior_mean",
+      "mean_abs_shap": 0.045838,
+      "gain": 6695.874414,
+      "family": "client features (1st place)",
+      "shap_share": 0.004264,
+      "gain_share": 0.005959
+    },
+    {
+      "feature": "fe_card1_addr1_fe_D1_start_ProductCD_amount_ratio",
+      "mean_abs_shap": 0.045713,
+      "gain": 2309.252225,
+      "family": "history per group key",
+      "shap_share": 0.004252,
+      "gain_share": 0.002055
+    },
+    {
+      "feature": "fe_M3_flag",
+      "mean_abs_shap": 0.045628,
+      "gain": 1032.317217,
+      "family": "engineered row features",
+      "shap_share": 0.004244,
+      "gain_share": 0.000919
+    },
+    {
+      "feature": "fe_client_TransactionAmt_prior_std",
+      "mean_abs_shap": 0.045381,
+      "gain": 3840.502102,
+      "family": "client features (1st place)",
+      "shap_share": 0.004221,
+      "gain_share": 0.003418
+    },
+    {
+      "feature": "M4",
+      "mean_abs_shap": 0.044358,
+      "gain": 3389.636871,
+      "family": "match flags (M)",
+      "shap_share": 0.004126,
+      "gain_share": 0.003017
+    },
+    {
+      "feature": "fe_card1_addr1_fe_D1_start_prior_amount_mean",
+      "mean_abs_shap": 0.04421,
+      "gain": 5456.510243,
+      "family": "history per group key",
+      "shap_share": 0.004112,
+      "gain_share": 0.004856
+    },
+    {
+      "feature": "V62",
+      "mean_abs_shap": 0.043961,
+      "gain": 3827.331678,
+      "family": "Vesta features (V)",
+      "shap_share": 0.004089,
+      "gain_share": 0.003406
+    },
+    {
+      "feature": "fe_client_C13_prior_mean",
+      "mean_abs_shap": 0.042543,
+      "gain": 4611.637077,
+      "family": "client features (1st place)",
+      "shap_share": 0.003957,
+      "gain_share": 0.004104
+    },
+    {
+      "feature": "fe_weekday",
+      "mean_abs_shap": 0.041597,
+      "gain": 3489.71474,
+      "family": "engineered row features",
+      "shap_share": 0.003869,
+      "gain_share": 0.003106
+    },
+    {
+      "feature": "fe_R_emaildomain_prior_count",
+      "mean_abs_shap": 0.040813,
+      "gain": 11127.112314,
+      "family": "history per group key",
+      "shap_share": 0.003796,
+      "gain_share": 0.009903
+    },
+    {
+      "feature": "D8",
+      "mean_abs_shap": 0.040649,
+      "gain": 7280.15045,
+      "family": "time deltas (D)",
+      "shap_share": 0.003781,
+      "gain_share": 0.006479
+    },
+    {
+      "feature": "id_01",
+      "mean_abs_shap": 0.040478,
+      "gain": 2619.56619,
+      "family": "identity (id, device)",
+      "shap_share": 0.003765,
+      "gain_share": 0.002331
+    },
+    {
+      "feature": "V67",
+      "mean_abs_shap": 0.039522,
+      "gain": 3281.904433,
+      "family": "Vesta features (V)",
+      "shap_share": 0.003676,
+      "gain_share": 0.002921
+    },
+    {
+      "feature": "id_20",
+      "mean_abs_shap": 0.03932,
+      "gain": 5313.064595,
+      "family": "identity (id, device)",
+      "shap_share": 0.003657,
+      "gain_share": 0.004728
+    },
+    {
+      "feature": "V246",
+      "mean_abs_shap": 0.039299,
+      "gain": 63627.404128,
+      "family": "Vesta features (V)",
+      "shap_share": 0.003655,
+      "gain_share": 0.056626
+    },
+    {
+      "feature": "D14",
+      "mean_abs_shap": 0.038732,
+      "gain": 1946.355155,
+      "family": "time deltas (D)",
+      "shap_share": 0.003603,
+      "gain_share": 0.001732
+    },
+    {
+      "feature": "id_30",
+      "mean_abs_shap": 0.038709,
+      "gain": 4677.924372,
+      "family": "identity (id, device)",
+      "shap_share": 0.0036,
+      "gain_share": 0.004163
+    },
+    {
+      "feature": "C10",
+      "mean_abs_shap": 0.038408,
+      "gain": 8110.084768,
+      "family": "counts (C)",
+      "shap_share": 0.003572,
+      "gain_share": 0.007218
+    },
+    {
+      "feature": "id_02",
+      "mean_abs_shap": 0.038217,
+      "gain": 5488.564394,
+      "family": "identity (id, device)",
+      "shap_share": 0.003555,
+      "gain_share": 0.004885
+    },
+    {
+      "feature": "V314",
+      "mean_abs_shap": 0.037676,
+      "gain": 4271.557529,
+      "family": "Vesta features (V)",
+      "shap_share": 0.003504,
+      "gain_share": 0.003802
+    },
+    {
+      "feature": "V127",
+      "mean_abs_shap": 0.037147,
+      "gain": 868.955726,
+      "family": "Vesta features (V)",
+      "shap_share": 0.003455,
+      "gain_share": 0.000773
+    },
+    {
+      "feature": "D13",
+      "mean_abs_shap": 0.036785,
+      "gain": 2140.531634,
+      "family": "time deltas (D)",
+      "shap_share": 0.003421,
+      "gain_share": 0.001905
+    },
+    {
+      "feature": "fe_M9_flag",
+      "mean_abs_shap": 0.036429,
+      "gain": 686.150234,
+      "family": "engineered row features",
+      "shap_share": 0.003388,
+      "gain_share": 0.000611
+    },
+    {
+      "feature": "C4",
+      "mean_abs_shap": 0.035038,
+      "gain": 28539.97843,
+      "family": "counts (C)",
+      "shap_share": 0.003259,
+      "gain_share": 0.025399
+    },
+    {
+      "feature": "M6",
+      "mean_abs_shap": 0.034005,
+      "gain": 1497.795788,
+      "family": "match flags (M)",
+      "shap_share": 0.003163,
+      "gain_share": 0.001333
+    },
+    {
+      "feature": "fe_card1_addr1_fe_D1_start_ProductCD_prior_amount_mean",
+      "mean_abs_shap": 0.032299,
+      "gain": 3393.823809,
+      "family": "history per group key",
+      "shap_share": 0.003004,
+      "gain_share": 0.00302
+    },
+    {
+      "feature": "fe_client_V307_prior_mean",
+      "mean_abs_shap": 0.032029,
+      "gain": 4275.659138,
+      "family": "client features (1st place)",
+      "shap_share": 0.002979,
+      "gain_share": 0.003805
+    },
+    {
+      "feature": "id_33",
+      "mean_abs_shap": 0.031854,
+      "gain": 4970.355408,
+      "family": "identity (id, device)",
+      "shap_share": 0.002963,
+      "gain_share": 0.004423
+    },
+    {
+      "feature": "C8",
+      "mean_abs_shap": 0.031849,
+      "gain": 7822.052669,
+      "family": "counts (C)",
+      "shap_share": 0.002962,
+      "gain_share": 0.006961
+    },
+    {
+      "feature": "V285",
+      "mean_abs_shap": 0.031229,
+      "gain": 637.774318,
+      "family": "Vesta features (V)",
+      "shap_share": 0.002905,
+      "gain_share": 0.000568
+    },
+    {
+      "feature": "id_19",
+      "mean_abs_shap": 0.030821,
+      "gain": 3655.889231,
+      "family": "identity (id, device)",
+      "shap_share": 0.002867,
+      "gain_share": 0.003254
+    },
+    {
+      "feature": "fe_client_fe_M6_flag_prior_mean",
+      "mean_abs_shap": 0.030415,
+      "gain": 4355.115374,
+      "family": "client features (1st place)",
+      "shap_share": 0.002829,
+      "gain_share": 0.003876
+    },
+    {
+      "feature": "fe_card1_addr1_fe_D1_start_amount_ratio",
+      "mean_abs_shap": 0.029914,
+      "gain": 2170.373007,
+      "family": "history per group key",
+      "shap_share": 0.002782,
+      "gain_share": 0.001932
+    },
+    {
+      "feature": "V310",
+      "mean_abs_shap": 0.029658,
+      "gain": 2609.191006,
+      "family": "Vesta features (V)",
+      "shap_share": 0.002759,
+      "gain_share": 0.002322
+    },
+    {
+      "feature": "fe_client_C14_prior_mean",
+      "mean_abs_shap": 0.029546,
+      "gain": 3324.030834,
+      "family": "client features (1st place)",
+      "shap_share": 0.002748,
+      "gain_share": 0.002958
+    },
+    {
+      "feature": "fe_client_fe_M5_flag_prior_mean",
+      "mean_abs_shap": 0.029533,
+      "gain": 2917.648341,
+      "family": "client features (1st place)",
+      "shap_share": 0.002747,
+      "gain_share": 0.002597
+    },
+    {
+      "feature": "fe_D5_start",
+      "mean_abs_shap": 0.02953,
+      "gain": 2952.594502,
+      "family": "engineered row features",
+      "shap_share": 0.002747,
+      "gain_share": 0.002628
+    },
+    {
+      "feature": "D11",
+      "mean_abs_shap": 0.029511,
+      "gain": 2645.91583,
+      "family": "time deltas (D)",
+      "shap_share": 0.002745,
+      "gain_share": 0.002355
+    },
+    {
+      "feature": "fe_client_V127_prior_mean",
+      "mean_abs_shap": 0.029494,
+      "gain": 1803.378669,
+      "family": "client features (1st place)",
+      "shap_share": 0.002743,
+      "gain_share": 0.001605
+    },
+    {
+      "feature": "fe_client_fe_D10_start_prior_std",
+      "mean_abs_shap": 0.029376,
+      "gain": 2833.092403,
+      "family": "client features (1st place)",
+      "shap_share": 0.002732,
+      "gain_share": 0.002521
+    },
+    {
+      "feature": "M5",
+      "mean_abs_shap": 0.028526,
+      "gain": 1600.094445,
+      "family": "match flags (M)",
+      "shap_share": 0.002653,
+      "gain_share": 0.001424
+    },
+    {
+      "feature": "fe_client_C14_prior_std",
+      "mean_abs_shap": 0.028337,
+      "gain": 1705.323751,
+      "family": "client features (1st place)",
+      "shap_share": 0.002636,
+      "gain_share": 0.001518
+    },
+    {
+      "feature": "V83",
+      "mean_abs_shap": 0.028096,
+      "gain": 3293.066814,
+      "family": "Vesta features (V)",
+      "shap_share": 0.002613,
+      "gain_share": 0.002931
+    },
+    {
+      "feature": "id_05",
+      "mean_abs_shap": 0.02796,
+      "gain": 2602.98382,
+      "family": "identity (id, device)",
+      "shap_share": 0.002601,
+      "gain_share": 0.002317
+    },
+    {
+      "feature": "D5",
+      "mean_abs_shap": 0.027549,
+      "gain": 2407.853114,
+      "family": "time deltas (D)",
+      "shap_share": 0.002562,
+      "gain_share": 0.002143
+    },
+    {
+      "feature": "V48",
+      "mean_abs_shap": 0.026542,
+      "gain": 1125.865641,
+      "family": "Vesta features (V)",
+      "shap_share": 0.002469,
+      "gain_share": 0.001002
+    },
+    {
+      "feature": "fe_M7_flag",
+      "mean_abs_shap": 0.026466,
+      "gain": 554.658657,
+      "family": "engineered row features",
+      "shap_share": 0.002462,
+      "gain_share": 0.000494
+    },
+    {
+      "feature": "V54",
+      "mean_abs_shap": 0.026395,
+      "gain": 3314.384795,
+      "family": "Vesta features (V)",
+      "shap_share": 0.002455,
+      "gain_share": 0.00295
+    },
+    {
+      "feature": "card3",
+      "mean_abs_shap": 0.026171,
+      "gain": 2279.08987,
+      "family": "transaction fields",
+      "shap_share": 0.002434,
+      "gain_share": 0.002028
+    },
+    {
+      "feature": "id_13",
+      "mean_abs_shap": 0.025498,
+      "gain": 1740.612146,
+      "family": "identity (id, device)",
+      "shap_share": 0.002372,
+      "gain_share": 0.001549
+    },
+    {
+      "feature": "V38",
+      "mean_abs_shap": 0.025016,
+      "gain": 1963.291503,
+      "family": "Vesta features (V)",
+      "shap_share": 0.002327,
+      "gain_share": 0.001747
+    },
+    {
+      "feature": "fe_card1_addr1_fe_D1_start_ProductCD_seconds_since_previous",
+      "mean_abs_shap": 0.024991,
+      "gain": 2194.397507,
+      "family": "history per group key",
+      "shap_share": 0.002325,
+      "gain_share": 0.001953
+    },
+    {
+      "feature": "V283",
+      "mean_abs_shap": 0.024739,
+      "gain": 3744.768478,
+      "family": "Vesta features (V)",
+      "shap_share": 0.002301,
+      "gain_share": 0.003333
+    },
+    {
+      "feature": "M3",
+      "mean_abs_shap": 0.024472,
+      "gain": 624.453695,
+      "family": "match flags (M)",
+      "shap_share": 0.002276,
+      "gain_share": 0.000556
+    },
+    {
+      "feature": "V103",
+      "mean_abs_shap": 0.024302,
+      "gain": 8199.595564,
+      "family": "Vesta features (V)",
+      "shap_share": 0.00226,
+      "gain_share": 0.007297
+    },
+    {
+      "feature": "V130",
+      "mean_abs_shap": 0.023866,
+      "gain": 925.563842,
+      "family": "Vesta features (V)",
+      "shap_share": 0.00222,
+      "gain_share": 0.000824
+    },
+    {
+      "feature": "V160",
+      "mean_abs_shap": 0.02386,
+      "gain": 1060.634787,
+      "family": "Vesta features (V)",
+      "shap_share": 0.002219,
+      "gain_share": 0.000944
+    },
+    {
+      "feature": "fe_card1_addr1_fe_D1_start_seconds_since_previous",
+      "mean_abs_shap": 0.023658,
+      "gain": 2464.940966,
+      "family": "history per group key",
+      "shap_share": 0.0022,
+      "gain_share": 0.002194
+    },
+    {
+      "feature": "V281",
+      "mean_abs_shap": 0.023453,
+      "gain": 2503.981549,
+      "family": "Vesta features (V)",
+      "shap_share": 0.002181,
+      "gain_share": 0.002228
+    },
+    {
+      "feature": "V13",
+      "mean_abs_shap": 0.02331,
+      "gain": 2076.693455,
+      "family": "Vesta features (V)",
+      "shap_share": 0.002168,
+      "gain_share": 0.001848
+    },
+    {
+      "feature": "fe_id_31_prior_count",
+      "mean_abs_shap": 0.022934,
+      "gain": 6149.434626,
+      "family": "history per group key",
+      "shap_share": 0.002133,
+      "gain_share": 0.005473
+    },
+    {
+      "feature": "fe_client_C1_prior_std",
+      "mean_abs_shap": 0.022676,
+      "gain": 1566.747973,
+      "family": "client features (1st place)",
+      "shap_share": 0.002109,
+      "gain_share": 0.001394
+    },
+    {
+      "feature": "V10",
+      "mean_abs_shap": 0.022364,
+      "gain": 390.613467,
+      "family": "Vesta features (V)",
+      "shap_share": 0.00208,
+      "gain_share": 0.000348
+    },
+    {
+      "feature": "V313",
+      "mean_abs_shap": 0.022048,
+      "gain": 2789.942695,
+      "family": "Vesta features (V)",
+      "shap_share": 0.002051,
+      "gain_share": 0.002483
+    },
+    {
+      "feature": "C12",
+      "mean_abs_shap": 0.021881,
+      "gain": 4262.16784,
+      "family": "counts (C)",
+      "shap_share": 0.002035,
+      "gain_share": 0.003793
+    },
+    {
+      "feature": "D9",
+      "mean_abs_shap": 0.020854,
+      "gain": 1562.053719,
+      "family": "time deltas (D)",
+      "shap_share": 0.00194,
+      "gain_share": 0.00139
+    },
+    {
+      "feature": "id_06",
+      "mean_abs_shap": 0.019534,
+      "gain": 2356.407835,
+      "family": "identity (id, device)",
+      "shap_share": 0.001817,
+      "gain_share": 0.002097
+    },
+    {
+      "feature": "V44",
+      "mean_abs_shap": 0.019258,
+      "gain": 2684.955375,
+      "family": "Vesta features (V)",
+      "shap_share": 0.001791,
+      "gain_share": 0.00239
+    },
+    {
+      "feature": "fe_client_TransactionAmt_prior_mean",
+      "mean_abs_shap": 0.019064,
+      "gain": 1771.019501,
+      "family": "client features (1st place)",
+      "shap_share": 0.001773,
+      "gain_share": 0.001576
+    },
+    {
+      "feature": "card4",
+      "mean_abs_shap": 0.018439,
+      "gain": 607.46259,
+      "family": "transaction fields",
+      "shap_share": 0.001715,
+      "gain_share": 0.000541
+    },
+    {
+      "feature": "fe_M8_flag",
+      "mean_abs_shap": 0.017231,
+      "gain": 497.589599,
+      "family": "engineered row features",
+      "shap_share": 0.001603,
+      "gain_share": 0.000443
+    },
+    {
+      "feature": "V2",
+      "mean_abs_shap": 0.016987,
+      "gain": 184.705572,
+      "family": "Vesta features (V)",
+      "shap_share": 0.00158,
+      "gain_share": 0.000164
+    },
+    {
+      "feature": "V134",
+      "mean_abs_shap": 0.016697,
+      "gain": 4418.490772,
+      "family": "Vesta features (V)",
+      "shap_share": 0.001553,
+      "gain_share": 0.003932
+    },
+    {
+      "feature": "V188",
+      "mean_abs_shap": 0.016021,
+      "gain": 9609.945032,
+      "family": "Vesta features (V)",
+      "shap_share": 0.00149,
+      "gain_share": 0.008552
+    },
+    {
+      "feature": "id_18",
+      "mean_abs_shap": 0.015581,
+      "gain": 1030.262964,
+      "family": "identity (id, device)",
+      "shap_share": 0.001449,
+      "gain_share": 0.000917
+    },
+    {
+      "feature": "fe_card1_addr1_fe_D1_start_ProductCD_prior_count",
+      "mean_abs_shap": 0.014611,
+      "gain": 621.300722,
+      "family": "history per group key",
+      "shap_share": 0.001359,
+      "gain_share": 0.000553
+    },
+    {
+      "feature": "V86",
+      "mean_abs_shap": 0.014518,
+      "gain": 1565.212205,
+      "family": "Vesta features (V)",
+      "shap_share": 0.00135,
+      "gain_share": 0.001393
+    },
+    {
+      "feature": "V96",
+      "mean_abs_shap": 0.014009,
+      "gain": 1074.103429,
+      "family": "Vesta features (V)",
+      "shap_share": 0.001303,
+      "gain_share": 0.000956
+    },
+    {
+      "feature": "V5",
+      "mean_abs_shap": 0.013548,
+      "gain": 613.723709,
+      "family": "Vesta features (V)",
+      "shap_share": 0.00126,
+      "gain_share": 0.000546
+    },
+    {
+      "feature": "V20",
+      "mean_abs_shap": 0.013462,
+      "gain": 1327.897089,
+      "family": "Vesta features (V)",
+      "shap_share": 0.001252,
+      "gain_share": 0.001182
+    },
+    {
+      "feature": "id_38",
+      "mean_abs_shap": 0.013336,
+      "gain": 663.612426,
+      "family": "identity (id, device)",
+      "shap_share": 0.00124,
+      "gain_share": 0.000591
+    },
+    {
+      "feature": "V56",
+      "mean_abs_shap": 0.013193,
+      "gain": 1507.329481,
+      "family": "Vesta features (V)",
+      "shap_share": 0.001227,
+      "gain_share": 0.001341
+    },
+    {
+      "feature": "fe_client_V136_prior_mean",
+      "mean_abs_shap": 0.012902,
+      "gain": 1791.188508,
+      "family": "client features (1st place)",
+      "shap_share": 0.0012,
+      "gain_share": 0.001594
+    },
+    {
+      "feature": "V76",
+      "mean_abs_shap": 0.012682,
+      "gain": 1640.309564,
+      "family": "Vesta features (V)",
+      "shap_share": 0.00118,
+      "gain_share": 0.00146
+    },
+    {
+      "feature": "V264",
+      "mean_abs_shap": 0.012346,
+      "gain": 828.063591,
+      "family": "Vesta features (V)",
+      "shap_share": 0.001148,
+      "gain_share": 0.000737
+    },
+    {
+      "feature": "V78",
+      "mean_abs_shap": 0.012165,
+      "gain": 1701.919636,
+      "family": "Vesta features (V)",
+      "shap_share": 0.001132,
+      "gain_share": 0.001515
+    },
+    {
+      "feature": "V36",
+      "mean_abs_shap": 0.011939,
+      "gain": 860.738012,
+      "family": "Vesta features (V)",
+      "shap_share": 0.00111,
+      "gain_share": 0.000766
+    },
+    {
+      "feature": "V309",
+      "mean_abs_shap": 0.011834,
+      "gain": 868.899044,
+      "family": "Vesta features (V)",
+      "shap_share": 0.001101,
+      "gain_share": 0.000773
+    },
+    {
+      "feature": "V7",
+      "mean_abs_shap": 0.01154,
+      "gain": 271.518137,
+      "family": "Vesta features (V)",
+      "shap_share": 0.001073,
+      "gain_share": 0.000242
+    },
+    {
+      "feature": "V162",
+      "mean_abs_shap": 0.011123,
+      "gain": 704.983729,
+      "family": "Vesta features (V)",
+      "shap_share": 0.001035,
+      "gain_share": 0.000627
+    },
+    {
+      "feature": "V136",
+      "mean_abs_shap": 0.010983,
+      "gain": 730.850064,
+      "family": "Vesta features (V)",
+      "shap_share": 0.001022,
+      "gain_share": 0.00065
+    },
+    {
+      "feature": "fe_client_V320_prior_mean",
+      "mean_abs_shap": 0.010805,
+      "gain": 1008.475458,
+      "family": "client features (1st place)",
+      "shap_share": 0.001005,
+      "gain_share": 0.000898
+    },
+    {
+      "feature": "V251",
+      "mean_abs_shap": 0.01033,
+      "gain": 1012.59416,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000961,
+      "gain_share": 0.000901
+    },
+    {
+      "feature": "M8",
+      "mean_abs_shap": 0.010009,
+      "gain": 358.671801,
+      "family": "match flags (M)",
+      "shap_share": 0.000931,
+      "gain_share": 0.000319
+    },
+    {
+      "feature": "D6",
+      "mean_abs_shap": 0.009968,
+      "gain": 2270.170605,
+      "family": "time deltas (D)",
+      "shap_share": 0.000927,
+      "gain_share": 0.00202
+    },
+    {
+      "feature": "M7",
+      "mean_abs_shap": 0.009796,
+      "gain": 212.804872,
+      "family": "match flags (M)",
+      "shap_share": 0.000911,
+      "gain_share": 0.000189
+    },
+    {
+      "feature": "dist2",
+      "mean_abs_shap": 0.009739,
+      "gain": 2885.630184,
+      "family": "transaction fields",
+      "shap_share": 0.000906,
+      "gain_share": 0.002568
+    },
+    {
+      "feature": "C3",
+      "mean_abs_shap": 0.009543,
+      "gain": 244.939271,
+      "family": "counts (C)",
+      "shap_share": 0.000888,
+      "gain_share": 0.000218
+    },
+    {
+      "feature": "V222",
+      "mean_abs_shap": 0.009297,
+      "gain": 706.206778,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000865,
+      "gain_share": 0.000628
+    },
+    {
+      "feature": "fe_client_P_emaildomain_prior_nunique",
+      "mean_abs_shap": 0.009285,
+      "gain": 812.928877,
+      "family": "client features (1st place)",
+      "shap_share": 0.000864,
+      "gain_share": 0.000723
+    },
+    {
+      "feature": "V140",
+      "mean_abs_shap": 0.009181,
+      "gain": 516.899787,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000854,
+      "gain_share": 0.00046
+    },
+    {
+      "feature": "V47",
+      "mean_abs_shap": 0.00899,
+      "gain": 628.882282,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000836,
+      "gain_share": 0.00056
+    },
+    {
+      "feature": "fe_M2_flag",
+      "mean_abs_shap": 0.008823,
+      "gain": 467.376568,
+      "family": "engineered row features",
+      "shap_share": 0.000821,
+      "gain_share": 0.000416
+    },
+    {
+      "feature": "V24",
+      "mean_abs_shap": 0.008645,
+      "gain": 1659.276967,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000804,
+      "gain_share": 0.001477
+    },
+    {
+      "feature": "V60",
+      "mean_abs_shap": 0.008532,
+      "gain": 467.024439,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000794,
+      "gain_share": 0.000416
+    },
+    {
+      "feature": "V100",
+      "mean_abs_shap": 0.008525,
+      "gain": 257.705552,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000793,
+      "gain_share": 0.000229
+    },
+    {
+      "feature": "V52",
+      "mean_abs_shap": 0.008327,
+      "gain": 535.568133,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000775,
+      "gain_share": 0.000477
+    },
+    {
+      "feature": "V166",
+      "mean_abs_shap": 0.008268,
+      "gain": 331.767499,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000769,
+      "gain_share": 0.000295
+    },
+    {
+      "feature": "fe_client_R_emaildomain_prior_nunique",
+      "mean_abs_shap": 0.008232,
+      "gain": 315.72037,
+      "family": "client features (1st place)",
+      "shap_share": 0.000766,
+      "gain_share": 0.000281
+    },
+    {
+      "feature": "M9",
+      "mean_abs_shap": 0.008017,
+      "gain": 376.850864,
+      "family": "match flags (M)",
+      "shap_share": 0.000746,
+      "gain_share": 0.000335
+    },
+    {
+      "feature": "id_09",
+      "mean_abs_shap": 0.007936,
+      "gain": 1469.715621,
+      "family": "identity (id, device)",
+      "shap_share": 0.000738,
+      "gain_share": 0.001308
+    },
+    {
+      "feature": "V94",
+      "mean_abs_shap": 0.007762,
+      "gain": 416.439479,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000722,
+      "gain_share": 0.000371
+    },
+    {
+      "feature": "fe_card1_addr1_fe_D1_start_prior_count",
+      "mean_abs_shap": 0.007652,
+      "gain": 805.710717,
+      "family": "history per group key",
+      "shap_share": 0.000712,
+      "gain_share": 0.000717
+    },
+    {
+      "feature": "V124",
+      "mean_abs_shap": 0.007611,
+      "gain": 1513.688794,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000708,
+      "gain_share": 0.001347
+    },
+    {
+      "feature": "V263",
+      "mean_abs_shap": 0.007423,
+      "gain": 397.493105,
+      "family": "Vesta features (V)",
+      "shap_share": 0.00069,
+      "gain_share": 0.000354
+    },
+    {
+      "feature": "V306",
+      "mean_abs_shap": 0.007316,
+      "gain": 1665.332783,
+      "family": "Vesta features (V)",
+      "shap_share": 0.00068,
+      "gain_share": 0.001482
+    },
+    {
+      "feature": "V129",
+      "mean_abs_shap": 0.007173,
+      "gain": 604.258867,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000667,
+      "gain_share": 0.000538
+    },
+    {
+      "feature": "V293",
+      "mean_abs_shap": 0.006623,
+      "gain": 807.052103,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000616,
+      "gain_share": 0.000718
+    },
+    {
+      "feature": "V239",
+      "mean_abs_shap": 0.006575,
+      "gain": 285.981535,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000612,
+      "gain_share": 0.000255
+    },
+    {
+      "feature": "V156",
+      "mean_abs_shap": 0.006575,
+      "gain": 5948.261096,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000612,
+      "gain_share": 0.005294
+    },
+    {
+      "feature": "id_11",
+      "mean_abs_shap": 0.006516,
+      "gain": 374.108465,
+      "family": "identity (id, device)",
+      "shap_share": 0.000606,
+      "gain_share": 0.000333
+    },
+    {
+      "feature": "id_14",
+      "mean_abs_shap": 0.006376,
+      "gain": 897.484844,
+      "family": "identity (id, device)",
+      "shap_share": 0.000593,
+      "gain_share": 0.000799
+    },
+    {
+      "feature": "V275",
+      "mean_abs_shap": 0.006168,
+      "gain": 663.587964,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000574,
+      "gain_share": 0.000591
+    },
+    {
+      "feature": "V142",
+      "mean_abs_shap": 0.006092,
+      "gain": 401.689794,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000567,
+      "gain_share": 0.000357
+    },
+    {
+      "feature": "V282",
+      "mean_abs_shap": 0.006079,
+      "gain": 1624.498579,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000565,
+      "gain_share": 0.001446
+    },
+    {
+      "feature": "V277",
+      "mean_abs_shap": 0.006015,
+      "gain": 736.703892,
+      "family": "Vesta features (V)",
+      "shap_share": 0.00056,
+      "gain_share": 0.000656
+    },
+    {
+      "feature": "V271",
+      "mean_abs_shap": 0.006,
+      "gain": 995.564242,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000558,
+      "gain_share": 0.000886
+    },
+    {
+      "feature": "V262",
+      "mean_abs_shap": 0.005933,
+      "gain": 1325.009737,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000552,
+      "gain_share": 0.001179
+    },
+    {
+      "feature": "V320",
+      "mean_abs_shap": 0.00593,
+      "gain": 1326.959695,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000552,
+      "gain_share": 0.001181
+    },
+    {
+      "feature": "V235",
+      "mean_abs_shap": 0.005788,
+      "gain": 132.445032,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000538,
+      "gain_share": 0.000118
+    },
+    {
+      "feature": "id_15",
+      "mean_abs_shap": 0.005764,
+      "gain": 305.567128,
+      "family": "identity (id, device)",
+      "shap_share": 0.000536,
+      "gain_share": 0.000272
+    },
+    {
+      "feature": "V126",
+      "mean_abs_shap": 0.0057,
+      "gain": 428.278144,
+      "family": "Vesta features (V)",
+      "shap_share": 0.00053,
+      "gain_share": 0.000381
+    },
+    {
+      "feature": "D12",
+      "mean_abs_shap": 0.005667,
+      "gain": 1555.023393,
+      "family": "time deltas (D)",
+      "shap_share": 0.000527,
+      "gain_share": 0.001384
+    },
+    {
+      "feature": "V46",
+      "mean_abs_shap": 0.005608,
+      "gain": 231.870015,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000522,
+      "gain_share": 0.000206
+    },
+    {
+      "feature": "V234",
+      "mean_abs_shap": 0.005555,
+      "gain": 323.346889,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000517,
+      "gain_share": 0.000288
+    },
+    {
+      "feature": "V303",
+      "mean_abs_shap": 0.005345,
+      "gain": 221.209419,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000497,
+      "gain_share": 0.000197
+    },
+    {
+      "feature": "V223",
+      "mean_abs_shap": 0.005243,
+      "gain": 4223.626474,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000488,
+      "gain_share": 0.003759
+    },
+    {
+      "feature": "V214",
+      "mean_abs_shap": 0.00508,
+      "gain": 308.071622,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000472,
+      "gain_share": 0.000274
+    },
+    {
+      "feature": "V147",
+      "mean_abs_shap": 0.005044,
+      "gain": 476.438344,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000469,
+      "gain_share": 0.000424
+    },
+    {
+      "feature": "fe_client_DeviceInfo_prior_nunique",
+      "mean_abs_shap": 0.004958,
+      "gain": 537.784066,
+      "family": "client features (1st place)",
+      "shap_share": 0.000461,
+      "gain_share": 0.000479
+    },
+    {
+      "feature": "V209",
+      "mean_abs_shap": 0.004818,
+      "gain": 555.741591,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000448,
+      "gain_share": 0.000495
+    },
+    {
+      "feature": "V26",
+      "mean_abs_shap": 0.004748,
+      "gain": 244.511079,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000442,
+      "gain_share": 0.000218
+    },
+    {
+      "feature": "D7",
+      "mean_abs_shap": 0.00472,
+      "gain": 706.251699,
+      "family": "time deltas (D)",
+      "shap_share": 0.000439,
+      "gain_share": 0.000629
+    },
+    {
+      "feature": "V203",
+      "mean_abs_shap": 0.004479,
+      "gain": 561.907124,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000417,
+      "gain_share": 0.0005
+    },
+    {
+      "feature": "M2",
+      "mean_abs_shap": 0.004479,
+      "gain": 282.865615,
+      "family": "match flags (M)",
+      "shap_share": 0.000417,
+      "gain_share": 0.000252
+    },
+    {
+      "feature": "id_03",
+      "mean_abs_shap": 0.004433,
+      "gain": 896.371431,
+      "family": "identity (id, device)",
+      "shap_share": 0.000412,
+      "gain_share": 0.000798
+    },
+    {
+      "feature": "V316",
+      "mean_abs_shap": 0.004412,
+      "gain": 1252.525384,
+      "family": "Vesta features (V)",
+      "shap_share": 0.00041,
+      "gain_share": 0.001115
+    },
+    {
+      "feature": "V39",
+      "mean_abs_shap": 0.004338,
+      "gain": 516.085864,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000403,
+      "gain_share": 0.000459
+    },
+    {
+      "feature": "V296",
+      "mean_abs_shap": 0.004269,
+      "gain": 915.425831,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000397,
+      "gain_share": 0.000815
+    },
+    {
+      "feature": "fe_client_id_20_prior_nunique",
+      "mean_abs_shap": 0.004254,
+      "gain": 219.611332,
+      "family": "client features (1st place)",
+      "shap_share": 0.000396,
+      "gain_share": 0.000195
+    },
+    {
+      "feature": "DeviceType",
+      "mean_abs_shap": 0.004045,
+      "gain": 428.722432,
+      "family": "identity (id, device)",
+      "shap_share": 0.000376,
+      "gain_share": 0.000382
+    },
+    {
+      "feature": "V289",
+      "mean_abs_shap": 0.004044,
+      "gain": 523.510978,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000376,
+      "gain_share": 0.000466
+    },
+    {
+      "feature": "V273",
+      "mean_abs_shap": 0.004031,
+      "gain": 246.93645,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000375,
+      "gain_share": 0.00022
+    },
+    {
+      "feature": "V105",
+      "mean_abs_shap": 0.003942,
+      "gain": 83.175929,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000367,
+      "gain_share": 7.4e-05
+    },
+    {
+      "feature": "V219",
+      "mean_abs_shap": 0.003915,
+      "gain": 948.376787,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000364,
+      "gain_share": 0.000844
+    },
+    {
+      "feature": "V81",
+      "mean_abs_shap": 0.003864,
+      "gain": 451.32138,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000359,
+      "gain_share": 0.000402
+    },
+    {
+      "feature": "addr2",
+      "mean_abs_shap": 0.003715,
+      "gain": 2104.467872,
+      "family": "transaction fields",
+      "shap_share": 0.000346,
+      "gain_share": 0.001873
+    },
+    {
+      "feature": "V8",
+      "mean_abs_shap": 0.003693,
+      "gain": 71.294326,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000343,
+      "gain_share": 6.3e-05
+    },
+    {
+      "feature": "V210",
+      "mean_abs_shap": 0.003628,
+      "gain": 734.108237,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000337,
+      "gain_share": 0.000653
+    },
+    {
+      "feature": "V180",
+      "mean_abs_shap": 0.003484,
+      "gain": 112.099965,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000324,
+      "gain_share": 0.0001
+    },
+    {
+      "feature": "V3",
+      "mean_abs_shap": 0.003387,
+      "gain": 259.919865,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000315,
+      "gain_share": 0.000231
+    },
+    {
+      "feature": "V205",
+      "mean_abs_shap": 0.003374,
+      "gain": 2168.484818,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000314,
+      "gain_share": 0.00193
+    },
+    {
+      "feature": "V220",
+      "mean_abs_shap": 0.003365,
+      "gain": 232.835497,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000313,
+      "gain_share": 0.000207
+    },
+    {
+      "feature": "fe_client_id_19_prior_nunique",
+      "mean_abs_shap": 0.003276,
+      "gain": 507.086496,
+      "family": "client features (1st place)",
+      "shap_share": 0.000305,
+      "gain_share": 0.000451
+    },
+    {
+      "feature": "V299",
+      "mean_abs_shap": 0.002993,
+      "gain": 158.583665,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000278,
+      "gain_share": 0.000141
+    },
+    {
+      "feature": "V170",
+      "mean_abs_shap": 0.002955,
+      "gain": 199.312117,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000275,
+      "gain_share": 0.000177
+    },
+    {
+      "feature": "id_07",
+      "mean_abs_shap": 0.002837,
+      "gain": 178.792204,
+      "family": "identity (id, device)",
+      "shap_share": 0.000264,
+      "gain_share": 0.000159
+    },
+    {
+      "feature": "id_37",
+      "mean_abs_shap": 0.00282,
+      "gain": 185.714778,
+      "family": "identity (id, device)",
+      "shap_share": 0.000262,
+      "gain_share": 0.000165
+    },
+    {
+      "feature": "V202",
+      "mean_abs_shap": 0.002756,
+      "gain": 166.399409,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000256,
+      "gain_share": 0.000148
+    },
+    {
+      "feature": "V268",
+      "mean_abs_shap": 0.002722,
+      "gain": 919.229954,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000253,
+      "gain_share": 0.000818
+    },
+    {
+      "feature": "id_04",
+      "mean_abs_shap": 0.002608,
+      "gain": 225.714937,
+      "family": "identity (id, device)",
+      "shap_share": 0.000243,
+      "gain_share": 0.000201
+    },
+    {
+      "feature": "fe_client_id_31_prior_nunique",
+      "mean_abs_shap": 0.002558,
+      "gain": 260.042959,
+      "family": "client features (1st place)",
+      "shap_share": 0.000238,
+      "gain_share": 0.000231
+    },
+    {
+      "feature": "V198",
+      "mean_abs_shap": 0.002521,
+      "gain": 299.451921,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000234,
+      "gain_share": 0.000267
+    },
+    {
+      "feature": "V169",
+      "mean_abs_shap": 0.002376,
+      "gain": 257.238036,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000221,
+      "gain_share": 0.000229
+    },
+    {
+      "feature": "id_16",
+      "mean_abs_shap": 0.002194,
+      "gain": 112.212207,
+      "family": "identity (id, device)",
+      "shap_share": 0.000204,
+      "gain_share": 0.0001
+    },
+    {
+      "feature": "V211",
+      "mean_abs_shap": 0.002155,
+      "gain": 118.501417,
+      "family": "Vesta features (V)",
+      "shap_share": 0.0002,
+      "gain_share": 0.000105
+    },
+    {
+      "feature": "V185",
+      "mean_abs_shap": 0.002143,
+      "gain": 52.91718,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000199,
+      "gain_share": 4.7e-05
+    },
+    {
+      "feature": "id_10",
+      "mean_abs_shap": 0.002136,
+      "gain": 242.199822,
+      "family": "identity (id, device)",
+      "shap_share": 0.000199,
+      "gain_share": 0.000216
+    },
+    {
+      "feature": "V197",
+      "mean_abs_shap": 0.002083,
+      "gain": 796.390567,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000194,
+      "gain_share": 0.000709
+    },
+    {
+      "feature": "V109",
+      "mean_abs_shap": 0.002007,
+      "gain": 210.119537,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000187,
+      "gain_share": 0.000187
+    },
+    {
+      "feature": "V252",
+      "mean_abs_shap": 0.001974,
+      "gain": 29.803945,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000184,
+      "gain_share": 2.7e-05
+    },
+    {
+      "feature": "V286",
+      "mean_abs_shap": 0.001968,
+      "gain": 365.076913,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000183,
+      "gain_share": 0.000325
+    },
+    {
+      "feature": "V231",
+      "mean_abs_shap": 0.001887,
+      "gain": 324.750581,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000175,
+      "gain_share": 0.000289
+    },
+    {
+      "feature": "V167",
+      "mean_abs_shap": 0.001839,
+      "gain": 129.540867,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000171,
+      "gain_share": 0.000115
+    },
+    {
+      "feature": "V16",
+      "mean_abs_shap": 0.001794,
+      "gain": 223.938935,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000167,
+      "gain_share": 0.000199
+    },
+    {
+      "feature": "V260",
+      "mean_abs_shap": 0.001684,
+      "gain": 148.352297,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000157,
+      "gain_share": 0.000132
+    },
+    {
+      "feature": "V115",
+      "mean_abs_shap": 0.001639,
+      "gain": 114.291589,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000152,
+      "gain_share": 0.000102
+    },
+    {
+      "feature": "V298",
+      "mean_abs_shap": 0.001518,
+      "gain": 339.105387,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000141,
+      "gain_share": 0.000302
+    },
+    {
+      "feature": "V301",
+      "mean_abs_shap": 0.001487,
+      "gain": 274.380778,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000138,
+      "gain_share": 0.000244
+    },
+    {
+      "feature": "V123",
+      "mean_abs_shap": 0.001478,
+      "gain": 262.264157,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000138,
+      "gain_share": 0.000233
+    },
+    {
+      "feature": "V95",
+      "mean_abs_shap": 0.001474,
+      "gain": 48.366504,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000137,
+      "gain_share": 4.3e-05
+    },
+    {
+      "feature": "id_32",
+      "mean_abs_shap": 0.001422,
+      "gain": 227.4376,
+      "family": "identity (id, device)",
+      "shap_share": 0.000132,
+      "gain_share": 0.000202
+    },
+    {
+      "feature": "C7",
+      "mean_abs_shap": 0.001413,
+      "gain": 674.824759,
+      "family": "counts (C)",
+      "shap_share": 0.000131,
+      "gain_share": 0.000601
+    },
+    {
+      "feature": "V173",
+      "mean_abs_shap": 0.001354,
+      "gain": 48.916291,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000126,
+      "gain_share": 4.4e-05
+    },
+    {
+      "feature": "V236",
+      "mean_abs_shap": 0.001301,
+      "gain": 103.327042,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000121,
+      "gain_share": 9.2e-05
+    },
+    {
+      "feature": "V175",
+      "mean_abs_shap": 0.00124,
+      "gain": 896.657428,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000115,
+      "gain_share": 0.000798
+    },
+    {
+      "feature": "id_08",
+      "mean_abs_shap": 0.001189,
+      "gain": 202.986005,
+      "family": "identity (id, device)",
+      "shap_share": 0.000111,
+      "gain_share": 0.000181
+    },
+    {
+      "feature": "V284",
+      "mean_abs_shap": 0.00114,
+      "gain": 21.573357,
+      "family": "Vesta features (V)",
+      "shap_share": 0.000106,
+      "gain_share": 1.9e-05
+    },
+    {
+      "feature": "id_21",
+      "mean_abs_shap": 0.001105,
+      "gain": 161.334683,
+      "family": "identity (id, device)",
+      "shap_share": 0.000103,
+      "gain_share": 0.000144
+    },
+    {
+      "feature": "id_24",
+      "mean_abs_shap": 0.001071,
+      "gain": 133.749714,
+      "family": "identity (id, device)",
+      "shap_share": 0.0001,
+      "gain_share": 0.000119
+    },
+    {
+      "feature": "V181",
+      "mean_abs_shap": 0.001069,
+      "gain": 45.002653,
+      "family": "Vesta features (V)",
+      "shap_share": 9.9e-05,
+      "gain_share": 4e-05
+    },
+    {
+      "feature": "id_34",
+      "mean_abs_shap": 0.001053,
+      "gain": 187.212656,
+      "family": "identity (id, device)",
+      "shap_share": 9.8e-05,
+      "gain_share": 0.000167
+    },
+    {
+      "feature": "id_28",
+      "mean_abs_shap": 0.000934,
+      "gain": 39.535925,
+      "family": "identity (id, device)",
+      "shap_share": 8.7e-05,
+      "gain_share": 3.5e-05
+    },
+    {
+      "feature": "id_35",
+      "mean_abs_shap": 0.000916,
+      "gain": 6.370964,
+      "family": "identity (id, device)",
+      "shap_share": 8.5e-05,
+      "gain_share": 6e-06
+    },
+    {
+      "feature": "V65",
+      "mean_abs_shap": 0.000814,
+      "gain": 1.680964,
+      "family": "Vesta features (V)",
+      "shap_share": 7.6e-05,
+      "gain_share": 1e-06
+    },
+    {
+      "feature": "id_29",
+      "mean_abs_shap": 0.000779,
+      "gain": 20.342385,
+      "family": "identity (id, device)",
+      "shap_share": 7.2e-05,
+      "gain_share": 1.8e-05
+    },
+    {
+      "feature": "id_36",
+      "mean_abs_shap": 0.000776,
+      "gain": 30.142018,
+      "family": "identity (id, device)",
+      "shap_share": 7.2e-05,
+      "gain_share": 2.7e-05
+    },
+    {
+      "feature": "V114",
+      "mean_abs_shap": 0.000725,
+      "gain": 13.298151,
+      "family": "Vesta features (V)",
+      "shap_share": 6.7e-05,
+      "gain_share": 1.2e-05
+    },
+    {
+      "feature": "V98",
+      "mean_abs_shap": 0.000719,
+      "gain": 16.152519,
+      "family": "Vesta features (V)",
+      "shap_share": 6.7e-05,
+      "gain_share": 1.4e-05
+    },
+    {
+      "feature": "V118",
+      "mean_abs_shap": 0.000716,
+      "gain": 13.639085,
+      "family": "Vesta features (V)",
+      "shap_share": 6.7e-05,
+      "gain_share": 1.2e-05
+    },
+    {
+      "feature": "id_12",
+      "mean_abs_shap": 0.000644,
+      "gain": 18.395295,
+      "family": "identity (id, device)",
+      "shap_share": 6e-05,
+      "gain_share": 1.6e-05
+    },
+    {
+      "feature": "id_25",
+      "mean_abs_shap": 0.000538,
+      "gain": 71.933978,
+      "family": "identity (id, device)",
+      "shap_share": 5e-05,
+      "gain_share": 6.4e-05
+    },
+    {
+      "feature": "V108",
+      "mean_abs_shap": 0.000533,
+      "gain": 5.971094,
+      "family": "Vesta features (V)",
+      "shap_share": 5e-05,
+      "gain_share": 5e-06
+    },
+    {
+      "feature": "id_26",
+      "mean_abs_shap": 0.000499,
+      "gain": 44.587998,
+      "family": "identity (id, device)",
+      "shap_share": 4.6e-05,
+      "gain_share": 4e-05
+    },
+    {
+      "feature": "V68",
+      "mean_abs_shap": 0.000413,
+      "gain": 18.1593,
+      "family": "Vesta features (V)",
+      "shap_share": 3.8e-05,
+      "gain_share": 1.6e-05
+    },
+    {
+      "feature": "V104",
+      "mean_abs_shap": 0.000388,
+      "gain": 24.407161,
+      "family": "Vesta features (V)",
+      "shap_share": 3.6e-05,
+      "gain_share": 2.2e-05
+    },
+    {
+      "feature": "V138",
+      "mean_abs_shap": 0.000356,
+      "gain": 58.946833,
+      "family": "Vesta features (V)",
+      "shap_share": 3.3e-05,
+      "gain_share": 5.2e-05
+    },
+    {
+      "feature": "V240",
+      "mean_abs_shap": 0.000294,
+      "gain": 11.976721,
+      "family": "Vesta features (V)",
+      "shap_share": 2.7e-05,
+      "gain_share": 1.1e-05
+    },
+    {
+      "feature": "V27",
+      "mean_abs_shap": 0.000275,
+      "gain": 0.035435,
+      "family": "Vesta features (V)",
+      "shap_share": 2.6e-05,
+      "gain_share": 0.0
+    },
+    {
+      "feature": "M1",
+      "mean_abs_shap": 0.00026,
+      "gain": 11.616898,
+      "family": "match flags (M)",
+      "shap_share": 2.4e-05,
+      "gain_share": 1e-05
+    },
+    {
+      "feature": "fe_M1_flag",
+      "mean_abs_shap": 0.000257,
+      "gain": 11.580514,
+      "family": "engineered row features",
+      "shap_share": 2.4e-05,
+      "gain_share": 1e-05
+    },
+    {
+      "feature": "id_23",
+      "mean_abs_shap": 0.000218,
+      "gain": 44.033653,
+      "family": "identity (id, device)",
+      "shap_share": 2e-05,
+      "gain_share": 3.9e-05
+    },
+    {
+      "feature": "V88",
+      "mean_abs_shap": 0.000154,
+      "gain": 2.77294,
+      "family": "Vesta features (V)",
+      "shap_share": 1.4e-05,
+      "gain_share": 2e-06
+    },
+    {
+      "feature": "V120",
+      "mean_abs_shap": 9.7e-05,
+      "gain": 3.09768,
+      "family": "Vesta features (V)",
+      "shap_share": 9e-06,
+      "gain_share": 3e-06
+    },
+    {
+      "feature": "id_22",
+      "mean_abs_shap": 4.1e-05,
+      "gain": 15.06077,
+      "family": "identity (id, device)",
+      "shap_share": 4e-06,
+      "gain_share": 1.3e-05
+    },
+    {
+      "feature": "V1",
+      "mean_abs_shap": 0.0,
+      "gain": 0.0,
+      "family": "Vesta features (V)",
+      "shap_share": 0.0,
+      "gain_share": 0.0
+    },
+    {
+      "feature": "V107",
+      "mean_abs_shap": 0.0,
+      "gain": 0.0,
+      "family": "Vesta features (V)",
+      "shap_share": 0.0,
+      "gain_share": 0.0
+    },
+    {
+      "feature": "V111",
+      "mean_abs_shap": 0.0,
+      "gain": 0.0,
+      "family": "Vesta features (V)",
+      "shap_share": 0.0,
+      "gain_share": 0.0
+    },
+    {
+      "feature": "V117",
+      "mean_abs_shap": 0.0,
+      "gain": 0.0,
+      "family": "Vesta features (V)",
+      "shap_share": 0.0,
+      "gain_share": 0.0
+    },
+    {
+      "feature": "V121",
+      "mean_abs_shap": 0.0,
+      "gain": 0.0,
+      "family": "Vesta features (V)",
+      "shap_share": 0.0,
+      "gain_share": 0.0
+    },
+    {
+      "feature": "V14",
+      "mean_abs_shap": 0.0,
+      "gain": 0.0,
+      "family": "Vesta features (V)",
+      "shap_share": 0.0,
+      "gain_share": 0.0
+    },
+    {
+      "feature": "V305",
+      "mean_abs_shap": 0.0,
+      "gain": 0.0,
+      "family": "Vesta features (V)",
+      "shap_share": 0.0,
+      "gain_share": 0.0
+    },
+    {
+      "feature": "V41",
+      "mean_abs_shap": 0.0,
+      "gain": 0.0,
+      "family": "Vesta features (V)",
+      "shap_share": 0.0,
+      "gain_share": 0.0
+    },
+    {
+      "feature": "V89",
+      "mean_abs_shap": 0.0,
+      "gain": 0.0,
+      "family": "Vesta features (V)",
+      "shap_share": 0.0,
+      "gain_share": 0.0
+    },
+    {
+      "feature": "id_27",
+      "mean_abs_shap": 0.0,
+      "gain": 0.0,
+      "family": "identity (id, device)",
+      "shap_share": 0.0,
+      "gain_share": 0.0
+    }
+  ],
+  "families": [
+    {
+      "family": "history per group key",
+      "features": 29,
+      "shap_share": 0.207766,
+      "gain_share": 0.217725
+    },
+    {
+      "family": "counts (C)",
+      "features": 14,
+      "shap_share": 0.165574,
+      "gain_share": 0.151392
+    },
+    {
+      "family": "engineered row features",
+      "features": 21,
+      "shap_share": 0.149206,
+      "gain_share": 0.119873
+    },
+    {
+      "family": "Vesta features (V)",
+      "features": 136,
+      "shap_share": 0.13614,
+      "gain_share": 0.184268
+    },
+    {
+      "family": "transaction fields",
+      "features": 14,
+      "shap_share": 0.129089,
+      "gain_share": 0.114328
+    },
+    {
+      "family": "client features (1st place)",
+      "features": 27,
+      "shap_share": 0.0846,
+      "gain_share": 0.068675
+    },
+    {
+      "family": "time deltas (D)",
+      "features": 15,
+      "shap_share": 0.057046,
+      "gain_share": 0.06317
+    },
+    {
+      "family": "identity (id, device)",
+      "features": 40,
+      "shap_share": 0.055331,
+      "gain_share": 0.073134
+    },
+    {
+      "family": "match flags (M)",
+      "features": 9,
+      "shap_share": 0.015247,
+      "gain_share": 0.007435
+    }
+  ]
+}

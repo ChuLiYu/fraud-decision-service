@@ -44,6 +44,7 @@ from fraud_ml.decide import BASE, amount_cents, fit_thresholds
 from fraud_ml.evaluate import environment
 from fraud_ml.features import add_features
 from fraud_ml.preprocess import Preprocessor
+from fraud_ml.select import apply_selection, fit_selection
 from fraud_ml.split import time_split
 from fraud_ml.train import fit_lightgbm
 
@@ -58,7 +59,13 @@ BUNDLE_FILE = "bundle.json"
 def serving_params(params: Params) -> Params:
     """``params`` with history features switched off (they need past rows)."""
     features = dataclasses.replace(
-        params.features, group_keys=[], client_key=[], client_means=[], client_nunique=[]
+        params.features,
+        group_keys=[],
+        count_keys=[],
+        client_key=[],
+        client_means=[],
+        client_nunique=[],
+        client_stds=[],
     )
     return dataclasses.replace(params, features=features)
 
@@ -69,11 +76,12 @@ def demo_params(params: Params) -> Params:
     The real settings (127 leaves) overfit 20,000 synthetic rows and give
     erratic scores for hand-written requests.
     """
-    features = dataclasses.replace(params.features, day_offsets=["D1"])
+    features = dataclasses.replace(params.features, day_offsets=["D1"], binary_flags=[])
+    selection = dataclasses.replace(params.selection, drop_columns=[], v_reduce=False)
     lightgbm = dataclasses.replace(
         params.lightgbm, num_leaves=7, min_child_samples=200, learning_rate=0.05
     )
-    return dataclasses.replace(params, features=features, lightgbm=lightgbm)
+    return dataclasses.replace(params, features=features, selection=selection, lightgbm=lightgbm)
 
 
 def synthetic_transactions(n: int = 20_000, seed: int = 0) -> pd.DataFrame:
@@ -124,8 +132,10 @@ def build(raw: pd.DataFrame, params: Params, out: Path, kind: str) -> Path:
     raw_fields = [c for c in raw.columns if c not in (ID, LABEL)]
     df = add_features(raw, params.features)
     split = time_split(df, params.split)
-    pre = Preprocessor(params.preprocess.min_category_count).fit(split.train)
-    train, valid, test = (pre.transform(f) for f in (split.train, split.valid, split.test))
+    selection = fit_selection(split.train, params.selection, params.seed)
+    kept = [apply_selection(f, selection) for f in (split.train, split.valid, split.test)]
+    pre = Preprocessor(params.preprocess.min_category_count).fit(kept[0])
+    train, valid, test = (pre.transform(f) for f in kept)
     booster = fit_lightgbm(train, valid, pre, params)
 
     def scores(frame: pd.DataFrame) -> np.ndarray:

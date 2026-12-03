@@ -146,3 +146,72 @@ def test_client_features_never_depend_on_later_rows(raw_tables):
     pd.testing.assert_frame_equal(
         cols(add_features(df.assign(isFraud=1 - df["isFraud"]), CLIENT)), full
     )
+
+
+FIRST_PLACE = FeatureParams(
+    enabled=True,
+    group_keys=[["card4", "fe_D1_start"]],
+    day_offsets=["D1"],
+    client_key=["card4", "fe_D1_start"],
+    client_means=["C1", "fe_M4_flag"],
+    client_nunique=["ProductCD"],
+    binary_flags=["M4"],
+    count_keys=[["ProductCD"], ["card4"]],
+    client_stds=["C1", "TransactionAmt"],
+)
+
+
+def test_first_place_features_known_values():
+    df = pd.DataFrame(
+        {
+            "TransactionID": [1, 2, 3, 4, 5],
+            "TransactionDT": [86_400, 2 * 86_400, 3 * 86_400, 3 * 86_400 + 5, 4 * 86_400],
+            "isFraud": [0, 0, 0, 0, 0],
+            "TransactionAmt": [10.0, 20.0, 30.0, 40.0, 50.0],
+            "card4": ["visa"] * 5,
+            "ProductCD": ["W", "C", "W", "R", "W"],
+            "D1": [0, 1, 2, 0, 3],  # rows 1, 2, 3, 5 share start day 1
+            "C1": [2.0, 2.0, np.nan, 9.0, 4.0],
+            "M4": ["T", "F", None, "T", "T"],
+        }
+    )
+    out = add_features(df, FIRST_PLACE).set_index("TransactionID")
+    assert out["fe_M4_flag"].tolist()[:2] == [1.0, 0.0] and np.isnan(out.loc[3, "fe_M4_flag"])
+    assert out["fe_ProductCD_prior_count"].tolist() == [0, 0, 1, 0, 2]
+    assert out["fe_card4_prior_count"].tolist() == [0, 1, 2, 3, 4]
+    assert "fe_card4_prior_amount_mean" not in out  # count-only key
+    std = out["fe_client_C1_prior_std"]
+    assert np.isnan(std[1]) and np.isnan(std[2])  # fewer than two earlier values
+    assert std[3] == 0.0 and std[5] == 0.0  # C1 always 2.0 before: one card
+    assert out.loc[5, "fe_client_TransactionAmt_prior_std"] == pytest.approx(np.std([10, 20, 30]))
+    assert out.loc[3, "fe_client_fe_M4_flag_prior_mean"] == pytest.approx(0.5)
+
+
+def test_first_place_features_never_depend_on_later_rows(raw_tables):
+    rng = np.random.default_rng(5)
+    df = with_client_columns(raw_tables[0]).assign(
+        M4=rng.choice(["T", "F", None], size=len(raw_tables[0]))
+    )
+    cols = lambda o: o[[c for c in o.columns if c.startswith("fe_")]]  # noqa: E731
+    full = cols(add_features(df, FIRST_PLACE))
+    cut = df["TransactionDT"].quantile(0.6)
+    later = df["TransactionDT"] > cut
+    past_only = cols(add_features(df[~later], FIRST_PLACE))
+    altered = cols(
+        add_features(
+            df.assign(
+                C1=np.where(later, 99.0, df["C1"]),
+                TransactionAmt=np.where(later, 1e6, df["TransactionAmt"]),
+                M4=np.where(later, "F", df["M4"]),
+            ),
+            FIRST_PLACE,
+        )
+    )
+    n = len(past_only)
+    pd.testing.assert_frame_equal(full.iloc[:n], past_only)
+    pd.testing.assert_frame_equal(altered.iloc[:n], past_only)
+
+
+def test_key_in_both_group_and_count_keys_is_rejected():
+    with pytest.raises(ValueError, match="both"):
+        FeatureParams(enabled=True, group_keys=[["card1"]], count_keys=[["card1"]])

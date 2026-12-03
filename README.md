@@ -77,13 +77,17 @@ From `ml/`:
 
 | Command | Stage | Writes |
 |---|---|---|
-| `make setup` | Create the environment from the lock file | `ml/.venv` |
+| `make setup` | Create the environment from the lock file (includes XGBoost and CatBoost) | `ml/.venv` |
 | `make check` | Lint and unit tests (synthetic data only) | — |
 | `make prepare` | Validate, add time-safe features, split by time, fit preprocessing on train | `data/processed/` + manifest |
-| `make train` | Logistic regression, LightGBM, MLP | `data/models/` + manifest (local only) |
+| `make train` | Logistic regression, LightGBM, MLP, and XGBoost and CatBoost when enabled | `data/models/` + manifest (local only) |
 | `make evaluate RUN=<name>` | Validation and test metrics | `ml/reports/runs/<name>/` |
 | `make compare` | Table of all runs | `ml/reports/comparison.md` |
 | `make tune` | Validation-only grid and seed-noise study | `ml/reports/tuning/` |
+| `make consistency` | Time-consistency check of single features, training range only | `ml/reports/consistency/` |
+| `make eda` | Exploratory data analysis: volume, fraud rate, missing values, amounts, client label purity (aggregates only) | `ml/reports/eda/` |
+| `make explain` | SHAP (built into LightGBM) and gain importance by feature and family, validation sample | `ml/reports/explain/` |
+| `make ablation` | Runs `m6a`-`m6c`, one 1st-place step each, then compare (slow) | `ml/reports/runs/m6*/` |
 | `make fuse` | Offline fusion ablation | `ml/reports/fusion/` |
 | `make decide` | Approve / review / decline policies and their cost | `ml/reports/decision/` |
 | `make errors` | Error analysis by segment | `ml/reports/errors/` |
@@ -121,10 +125,12 @@ Uses the IEEE-CIS Fraud Detection dataset from Kaggle, replayed as simulated tra
 
 ## Results (phase 1)
 
-Test range, 88,581 transactions after the training and validation periods; hardware, versions, and settings are in each report.
+Test range, 88,581 transactions after the training and validation periods; single seed; hardware (Apple M5 Pro, 18 CPUs, 48 GB), versions, and settings are in each report. Current pipeline: run `m6-first-place` ([evaluation](ml/reports/runs/m6-first-place/evaluation.md)).
 
-- LightGBM test PR-AUC 0.580, against 0.363 for logistic regression and 0.432 for an MLP ([comparison](ml/reports/comparison.md)).
-- Turning scores into decisions: a policy using calibrated probability × amount costs $2,083 per 1,000 transactions at a 2% review capacity, against $5,301 for approving everything and $2,744 for LightGBM score thresholds, under assumed costs; it is cheapest in all three cost scenarios tested ([decision report](ml/reports/decision/decision.md)).
+- LightGBM test PR-AUC 0.565 and XGBoost 0.573, against 0.407 for logistic regression and 0.427 for an MLP ([comparison](ml/reports/comparison.md)).
+- Following more of the IEEE-CIS 1st-place solution, rebuilt to use only past transactions ([mapping](docs/ml/first-place-adaptation.md)), did **not** improve on the earlier run `m5-client` (LightGBM validation PR-AUC 0.670 vs 0.676, test 0.565 vs 0.580); each ablation step moved validation PR-AUC by about one seed standard deviation ([ablation](docs/ml/first-place-adaptation.md#results-on-the-real-data)).
+- New cards are the hard part: test PR-AUC 0.740 on transactions whose card was seen in training, 0.361 on new cards (LightGBM).
+- Turning scores into decisions: a policy using calibrated probability × amount costs $2,073 per 1,000 transactions at a 2% review capacity, against $5,301 for approving everything and $2,719 for LightGBM score thresholds, under assumed costs (saving $646, 95% interval $476–$851); it is cheapest in all twelve combinations of three cost scenarios and four capacities ([decision report](ml/reports/decision/decision.md)).
 - Negative results are reported too: fusing LightGBM with the MLP did not pass the rule fixed before the run ([fusion report](ml/reports/fusion/fusion.md)).
 - Limits, drift, and intended use: [model card](docs/ml/model-card.md).
 

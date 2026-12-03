@@ -62,6 +62,33 @@ class FeatureParams:
     client_key: list[str] = field(default_factory=list)
     client_means: list[str] = field(default_factory=list)
     client_nunique: list[str] = field(default_factory=list)
+    # Added with the 1st-place adaptation (docs/ml/first-place-adaptation.md).
+    binary_flags: list[str] = field(default_factory=list)
+    count_keys: list[list[str]] = field(default_factory=list)
+    client_stds: list[str] = field(default_factory=list)
+
+    def __post_init__(self) -> None:
+        """Reject keys listed both as history groups and as count-only keys."""
+        overlap = {tuple(k) for k in self.group_keys} & {tuple(k) for k in self.count_keys}
+        if overlap:
+            raise ValueError(f"keys in both group_keys and count_keys: {sorted(overlap)}")
+
+
+@dataclass(frozen=True)
+class SelectionParams:
+    """Column selection fitted on the training range (see fraud_ml.select)."""
+
+    drop_columns: list[str] = field(default_factory=list)
+    v_reduce: bool = False
+    v_corr_threshold: float = 0.75
+    sample_rows: int = 200_000
+
+    def __post_init__(self) -> None:
+        """Reject a threshold outside (0, 1] and a non-positive sample size."""
+        if not 0 < self.v_corr_threshold <= 1:
+            raise ValueError("v_corr_threshold must be in (0, 1]")
+        if self.sample_rows < 2:
+            raise ValueError("sample_rows must be at least 2")
 
 
 @dataclass(frozen=True)
@@ -85,6 +112,72 @@ class LightGBMParams:
     lambda_l2: float
     max_rounds: int
     early_stopping_rounds: int
+
+
+@dataclass(frozen=True)
+class XGBoostParams:
+    """Optional XGBoost model (after the 1st-place XGB); off unless enabled."""
+
+    enabled: bool = False
+    learning_rate: float = 0.02
+    max_depth: int = 12
+    min_child_weight: float = 1.0
+    subsample: float = 0.8
+    colsample_bytree: float = 0.4
+    reg_lambda: float = 1.0
+    max_rounds: int = 10_000
+    early_stopping_rounds: int = 200
+    device: str = "cpu"  # "cuda" to train on an NVIDIA GPU
+
+    def __post_init__(self) -> None:
+        """Reject an unknown device."""
+        if self.device not in ("cpu", "cuda"):
+            raise ValueError("xgboost.device must be 'cpu' or 'cuda'")
+
+
+@dataclass(frozen=True)
+class CatBoostParams:
+    """Optional CatBoost model (the 1st-place team's best single model); off unless enabled."""
+
+    enabled: bool = False
+    learning_rate: float = 0.05
+    depth: int = 8
+    l2_leaf_reg: float = 3.0
+    positive_weight: float = 1.0  # class weight for fraud; the 1st-place team used 2.5
+    max_rounds: int = 10_000
+    early_stopping_rounds: int = 200
+    eval_metric: str = "PRAUC"
+    device: str = "cpu"  # "cuda" maps to CatBoost task_type GPU
+
+    def __post_init__(self) -> None:
+        """Reject an unknown device and a non-positive class weight."""
+        if self.device not in ("cpu", "cuda"):
+            raise ValueError("catboost.device must be 'cpu' or 'cuda'")
+        if self.positive_weight <= 0:
+            raise ValueError("catboost.positive_weight must be positive")
+
+
+@dataclass(frozen=True)
+class PostprocessParams:
+    """Past-only averaging of scores per client key (see fraud_ml.postprocess)."""
+
+    enabled: bool = False
+    models: list[str] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
+class ConsistencyParams:
+    """Time-consistency check on the training range (see fraud_ml.consistency)."""
+
+    window_days: int = 30
+    rounds: int = 50
+    num_leaves: int = 15
+    min_valid_auc: float = 0.48
+
+    def __post_init__(self) -> None:
+        """Reject non-positive sizes."""
+        if self.window_days < 1 or self.rounds < 1 or self.num_leaves < 2:
+            raise ValueError("window_days and rounds must be >= 1, num_leaves >= 2")
 
 
 @dataclass(frozen=True)
@@ -214,6 +307,11 @@ class Params:
     tuning: TuningParams
     fusion: FusionParams
     decision: DecisionParams
+    selection: SelectionParams = field(default_factory=SelectionParams)
+    xgboost: XGBoostParams = field(default_factory=XGBoostParams)
+    catboost: CatBoostParams = field(default_factory=CatBoostParams)
+    postprocess: PostprocessParams = field(default_factory=PostprocessParams)
+    consistency: ConsistencyParams = field(default_factory=ConsistencyParams)
 
     def stage_hash(self, *sections: str) -> str:
         """Return a stable SHA-256 of the named sections.
@@ -265,4 +363,10 @@ def load_params(path: Path) -> Params:
                 },
             }
         ),
+        # Sections added later are optional; missing means the defaults (all off).
+        selection=SelectionParams(**raw.get("selection", {})),
+        xgboost=XGBoostParams(**raw.get("xgboost", {})),
+        catboost=CatBoostParams(**raw.get("catboost", {})),
+        postprocess=PostprocessParams(**raw.get("postprocess", {})),
+        consistency=ConsistencyParams(**raw.get("consistency", {})),
     )

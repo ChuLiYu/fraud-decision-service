@@ -3,7 +3,7 @@
 英文權威來源：[tuning-guide.md](tuning-guide.md)
 類型：完整翻譯
 來源版本：與英文同一次提交（M4a 情境版），docs/ml/tuning-guide.md
-同步狀態：已核對
+同步狀態：待同步（英文版已加入第一名方案改編的參數：features 新欄位、selection、xgboost、catboost、postprocess、consistency；以英文版為準）
 
 說明 [`ml/params.yaml`](../../ml/params.yaml) 每個參數的作用、調整後的變化與要觀察的指標。數值只存在 `params.yaml`；本指南負責解釋，並隨里程碑擴充。
 
