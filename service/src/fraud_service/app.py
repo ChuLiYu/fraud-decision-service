@@ -82,7 +82,7 @@ class DecisionRequest(BaseModel):
     def finite_field_numbers(cls, fields: dict[str, str | int | float | None]) -> dict:
         """Keep JSONB events valid by rejecting NaN and infinities at the API boundary."""
         if any(
-            isinstance(value, Real) and not isinstance(value, bool) and not math.isfinite(value)
+            isinstance(value, Real) and not model.is_finite_number(value)
             for value in fields.values()
         ):
             raise ValueError("fields must not contain non-finite numbers")
@@ -150,26 +150,20 @@ def create_app(
     @app.get("/health")
     def health() -> dict | JSONResponse:
         """Liveness and database connectivity plus which model and policy are loaded."""
+        info = {
+            "model_kind": bundle.kind,
+            "model_version": bundle.model_version,
+            "policy_version": bundle.policy.version,
+        }
         try:
             store.ping()
         except Exception:
             log.warning("health check failed: database unavailable", exc_info=True)
             return JSONResponse(
                 status_code=503,
-                content={
-                    "status": "unhealthy",
-                    "database": "unavailable",
-                    "model_kind": bundle.kind,
-                    "model_version": bundle.model_version,
-                    "policy_version": bundle.policy.version,
-                },
+                content={"status": "unhealthy", "database": "unavailable", **info},
             )
-        return {
-            "status": "ok",
-            "model_kind": bundle.kind,
-            "model_version": bundle.model_version,
-            "policy_version": bundle.policy.version,
-        }
+        return {"status": "ok", **info}
 
     @app.post("/v1/decisions", response_model=DecisionResponse)
     async def decide(
@@ -179,12 +173,41 @@ def create_app(
         """Decide one transaction; replays the stored decision for a repeated key."""
         unknown = sorted(set(body.fields) - allowed)
         if unknown:
-            raise HTTPException(422, detail={"unknown_fields": unknown[:20]})
+            raise HTTPException(
+                422,
+                detail=[
+                    {
+                        "type": "unknown_field",
+                        "loc": ["body", "fields", name],
+                        "msg": "unknown field",
+                    }
+                    for name in unknown[:20]
+                ],
+            )
         invalid_types = bundle.invalid_field_types(body.fields)
         if invalid_types:
-            raise HTTPException(422, detail={"invalid_field_types": invalid_types[:20]})
+            raise HTTPException(
+                422,
+                detail=[
+                    {
+                        "type": "invalid_field_type",
+                        "loc": ["body", "fields", name],
+                        "msg": "invalid field type",
+                    }
+                    for name in invalid_types[:20]
+                ],
+            )
         if Decimal(body.amount) <= 0:
-            raise HTTPException(422, detail="amount must be positive")
+            raise HTTPException(
+                422,
+                detail=[
+                    {
+                        "type": "value_error",
+                        "loc": ["body", "amount"],
+                        "msg": "amount must be positive",
+                    }
+                ],
+            )
 
         request_hash = _hash(body)
         if idempotency_key is not None:

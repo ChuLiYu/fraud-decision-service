@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import math
 from dataclasses import dataclass
+from numbers import Real
 from pathlib import Path
 
 import lightgbm as lgb
@@ -22,6 +23,11 @@ from fraud_ml.features import AMOUNT, add_features
 from fraud_ml.preprocess import Preprocessor
 
 SUPPORTED_FORMAT = 1
+
+
+def is_finite_number(value: object) -> bool:
+    """Return True for finite numeric values excluding booleans."""
+    return isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
 
 
 @dataclass(frozen=True)
@@ -69,11 +75,7 @@ class Bundle:
             if name in categorical:
                 if not isinstance(value, str):
                     invalid.append(name)
-            elif (
-                not isinstance(value, (int, float))
-                or isinstance(value, bool)
-                or not math.isfinite(value)
-            ):
+            elif not is_finite_number(value):
                 invalid.append(name)
         return invalid
 

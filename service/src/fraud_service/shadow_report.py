@@ -51,20 +51,20 @@ def summary(conn: Connection) -> dict:
             outcome_rows += count
             if active_outcome == shadow_outcome:
                 matching += count
-        score_rows, mean_abs, max_abs = conn.execute(
-            "SELECT COUNT(*), AVG(ABS(shadow_score - active_score)), "
-            "MAX(ABS(shadow_score - active_score)) FROM shadow_scores "
-            "WHERE active_model_version = %s AND shadow_model_version = %s "
-            "AND active_score IS NOT NULL AND shadow_score IS NOT NULL",
-            (active_model, shadow_model),
-        ).fetchone()
-        latency_rows, p50_ms, p95_ms = conn.execute(
-            "SELECT COUNT(*), "
-            "percentile_cont(0.5) WITHIN GROUP (ORDER BY shadow_latency_ms), "
+        score_rows, mean_abs, max_abs, latency_rows, p50_ms, p95_ms = conn.execute(
+            "SELECT "
+            "COUNT(*) FILTER (WHERE active_score IS NOT NULL AND shadow_score IS NOT NULL), "
+            "AVG(ABS(shadow_score - active_score)) "
+            "FILTER (WHERE active_score IS NOT NULL AND shadow_score IS NOT NULL), "
+            "MAX(ABS(shadow_score - active_score)) "
+            "FILTER (WHERE active_score IS NOT NULL AND shadow_score IS NOT NULL), "
+            "COUNT(*) FILTER (WHERE status = 'scored'), "
+            "percentile_cont(0.5) WITHIN GROUP (ORDER BY shadow_latency_ms) "
+            "FILTER (WHERE status = 'scored'), "
             "percentile_cont(0.95) WITHIN GROUP (ORDER BY shadow_latency_ms) "
+            "FILTER (WHERE status = 'scored') "
             "FROM shadow_scores "
-            "WHERE active_model_version = %s AND shadow_model_version = %s "
-            "AND status = 'scored'",
+            "WHERE active_model_version = %s AND shadow_model_version = %s",
             (active_model, shadow_model),
         ).fetchone()
         report_pairs.append(
@@ -140,17 +140,14 @@ def markdown(report: dict) -> str:
             f"Mean / max |shadow score − active score|: {mean_abs} / {max_abs} "
             f"over {difference['rows']} rows"
         )
-        if "shadow_latency_ms" in pair:
-            latency = pair["shadow_latency_ms"]
-            if latency["rows"] and latency["p50_ms"] is not None and latency["p95_ms"] is not None:
-                lines.append(
-                    f"Shadow scoring latency (scored rows): p50 {latency['p50_ms']:.2f} ms, "
-                    f"p95 {latency['p95_ms']:.2f} ms over {latency['rows']} rows"
-                )
-            else:
-                lines.append(
-                    f"Shadow scoring latency (scored rows): n/a over {latency['rows']} rows"
-                )
+        latency = pair["shadow_latency_ms"]
+        if latency["rows"] and latency["p50_ms"] is not None and latency["p95_ms"] is not None:
+            lines.append(
+                f"Shadow scoring latency (scored rows): p50 {latency['p50_ms']:.2f} ms, "
+                f"p95 {latency['p95_ms']:.2f} ms over {latency['rows']} rows"
+            )
+        else:
+            lines.append(f"Shadow scoring latency (scored rows): n/a over {latency['rows']} rows")
     return "\n".join(lines) + "\n"
 
 

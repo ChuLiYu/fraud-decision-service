@@ -51,7 +51,7 @@ errors:  ## Error analysis: LightGBM misses and false alarms by segment on test
 	uv run python -m fraud_ml.errors
 
 serve-model:  ## Serving bundle from the real data, history features off (local only; never commit)
-	uv run python -m fraud_ml.bundle --out ../data/serving
+	uv run python -m fraud_ml.bundle --out ../data/serving --report-dir reports/serving
 
 demo-model:  ## Serving bundle trained on synthetic rows, so the service runs without the dataset
 	uv run python -m fraud_ml.bundle --demo --out ../data/demo

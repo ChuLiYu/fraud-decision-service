@@ -27,7 +27,7 @@ from typing import Protocol
 from confluent_kafka import Consumer, KafkaError, KafkaException, Message
 from psycopg import Connection
 
-from fraud_service.consumer import OUTCOMES, InvalidEvent, Record, parse, validate_uuid
+from fraud_service.consumer import OUTCOMES, InvalidEvent, Record, parse
 from fraud_service.model import Policy, load
 from fraud_service.store import create_schema
 
@@ -107,17 +107,13 @@ def _event(record: Record) -> dict:
     missing = _REQUIRED_FIELDS - event.keys()
     if missing:
         _invalid(f"missing fields: {sorted(missing)}")
-    validate_uuid(event, "event_id")
-    validate_uuid(event, "decision_id")
     if not isinstance(event["transaction_id"], int) or isinstance(event["transaction_id"], bool):
         _invalid("transaction_id is not an integer")
     if event["transaction_id"] < 0:
         _invalid("transaction_id is negative")
     _validate_amount(event["amount"], "amount")
-    if not isinstance(event["outcome"], str) or event["outcome"] not in OUTCOMES:
-        _invalid("outcome is unsupported")
-    if not isinstance(event["model_version"], str) or not isinstance(event["policy_version"], str):
-        _invalid("model and policy versions must be strings")
+    if not isinstance(event["policy_version"], str):
+        _invalid("policy_version must be a string")
     if not isinstance(event["reason"], str) or not isinstance(event["occurred_at"], str):
         _invalid("reason and occurred_at must be strings")
     if not _is_number(event["latency_ms"]) or not math.isfinite(event["latency_ms"]):

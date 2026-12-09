@@ -53,6 +53,14 @@ def test_policy_thresholds():
     assert Policy("p", "v", t_review=0.2, t_decline=None).outcome(0.99)[0] == "review"
 
 
+def _assert_422_shape(response) -> None:
+    assert response.status_code == 422
+    detail = response.json()["detail"]
+    assert isinstance(detail, list) and detail
+    for entry in detail:
+        assert set(entry) == {"type", "loc", "msg"}
+
+
 def test_invalid_requests_are_rejected(client):
     for bad in (
         {**LOW, "amount": 12.5},  # float, not a decimal string
@@ -62,8 +70,8 @@ def test_invalid_requests_are_rejected(client):
         {**LOW, "fields": {"not_a_field": 1}},
         {**LOW, "fields": {"isFraud": 1}},  # the label is never an input
     ):
-        assert client.post("/v1/decisions", json=bad).status_code == 422, bad
-    assert client.post("/v1/decisions", json={**LOW, "amount": "0"}).status_code == 422
+        _assert_422_shape(client.post("/v1/decisions", json=bad))
+    _assert_422_shape(client.post("/v1/decisions", json={**LOW, "amount": "0"}))
 
 
 def test_non_finite_numbers_are_rejected_without_storing_a_decision_or_event(client):
@@ -170,7 +178,7 @@ def test_field_type_mismatches_and_int64_bounds_return_422_without_storing(clien
         {**LOW, "timestamp_seconds": 2**63},
     ):
         response = client.post("/v1/decisions", json=bad)
-        assert response.status_code == 422, bad
+        _assert_422_shape(response)
     assert client.app.state.store.count("decisions") == 0
     assert client.app.state.store.count("outbox") == 0
 
@@ -217,3 +225,13 @@ def test_bundle_invalid_field_types_unit(bundle_dir):
 def test_create_app_rejects_non_positive_or_non_finite_timeout(bundle_dir, bad_timeout):
     with pytest.raises(ValueError, match="timeout_ms"):
         create_app(bundle_dir, "postgresql://unused", timeout_ms=bad_timeout)
+
+
+def test_is_finite_number():
+    assert model.is_finite_number(0)
+    assert model.is_finite_number(3.5)
+    assert not model.is_finite_number(True)
+    assert not model.is_finite_number(False)
+    assert not model.is_finite_number("1")
+    assert not model.is_finite_number(float("nan"))
+    assert not model.is_finite_number(float("inf"))

@@ -2,7 +2,7 @@
 
 英文權威來源：[README](README.md)
 類型：完整翻譯
-來源版本：5738bf3，README.md
+來源版本：與英文同一次提交（同步 README.md），README.md
 同步狀態：已核對
 
 把 ML 模型帶進正式環境的詐欺決策服務：版本化評分、依政策輸出放行／送審／拒絕、可稽核的決策紀錄，以及安全的模型上線流程。
@@ -19,9 +19,10 @@ scripts/demo.sh
 scripts/events-e2e.sh   # 決策事件的 kill test（約一分鐘）
 scripts/shadow-latency.sh   # 開啟與關閉 shadow scoring 時的請求延遲比較
 docker compose exec shadow python -m fraud_service.shadow_report
+docker compose exec shadow python -m fraud_service.shadow_report --json
 ```
 
-映像檔會在建置時以**合成資料列訓練小型 Demo 模型**，因為 IEEE-CIS 資料與基於其訓練的模型不得對外再散布。`/health` 會回報 `"model_kind": "demo"`。若要提供真實模型服務，請先下載資料（見下方），執行 `make -C ml serve-model`，再執行 `docker compose -f compose.yaml -f compose.real.yaml up`。
+映像檔會在建置時以**合成資料列訓練小型 Demo 模型**，因為 IEEE-CIS 資料與基於其訓練的模型不得對外再散布。`/health` 會檢查資料庫連線（不可用時回傳 503）並回報 `"model_kind": "demo"`。若要提供真實模型服務，請先下載資料（見下方），執行 `make -C ml serve-model`，再執行 `docker compose -f compose.yaml -f compose.real.yaml up`（若要對真實流量執行 shadow 評分，請另行建置未帶 `--report-dir` 的第二個真實模型包，並加上 `--profile real-shadow` 與 `SHADOW_BUNDLE_HOST_DIR` 啟動）。
 
 範例：
 
@@ -91,7 +92,7 @@ Postgres WAL ─> Debezium outbox router (Kafka Connect) ─> Kafka `fraud.decis
 | `make decide` | 放行／送審／拒絕政策與成本評估 | `ml/reports/decision/` |
 | `make errors` | 依區段拆解的誤差分析 | `ml/reports/errors/` |
 | `make figures` | 從報告產出簡報圖表 | `ml/reports/figures/` |
-| `make serve-model` | 供服務使用的模型包（關閉歷史特徵） | `data/serving/`（僅限本機）+ `ml/reports/serving/` |
+| `make serve-model` | 供服務使用的模型包（關閉歷史特徵；傳入 `--report-dir reports/serving`；`fraud_ml.bundle` 另支援 `--seed`、`--review-capacity`、`--scenario`） | `data/serving/`（僅限本機）+ `ml/reports/serving/` |
 | `make all` | 除 `tune` 外，從下載到產圖的完整流程 | 上述全部 |
 
 每個階段都會拒絕 manifest 與目前 `ml/params.yaml` 不符的輸入。各參數作用見 [調參指南](docs/ml/tuning-guide.zh-TW.md)（英文權威版：[tuning guide](docs/ml/tuning-guide.md)）。
