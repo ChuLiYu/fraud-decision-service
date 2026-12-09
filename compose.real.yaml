@@ -1,7 +1,18 @@
 # Real serving bundle from the local IEEE-CIS download (never committed or published).
+# `docker compose -f compose.yaml -f compose.real.yaml up` serves ./data/serving in `decision`
+# without starting `shadow` (so real traffic is never mixed with the synthetic demo model).
+# To run a real challenger shadow model, build a second bundle without --report-dir (e.g.
+# `uv run python -m fraud_ml.bundle --seed 7 --out ../data/serving-shadow`) and pass
+# `--profile real-shadow` (override SHADOW_BUNDLE_HOST_DIR if stored elsewhere).
 services:
   decision:
     environment:
       BUNDLE_DIR: /app/bundles/real
     volumes:
       - ./data/serving:/app/bundles/real:ro
+  shadow:
+    profiles: ["real-shadow"]
+    environment:
+      SHADOW_BUNDLE_DIR: /app/bundles/real-shadow
+    volumes:
+      - ${SHADOW_BUNDLE_HOST_DIR:-./data/serving-shadow}:/app/bundles/real-shadow:ro

@@ -2,11 +2,13 @@
 
 import json
 import uuid
+from contextlib import nullcontext
 from types import SimpleNamespace
 
 import psycopg
 import pytest
 
+from fraud_service import shadow_report
 from fraud_service.consumer import InvalidEvent, Record
 from fraud_service.model import load
 from fraud_service.shadow import SCHEMA, apply
@@ -221,6 +223,10 @@ def test_summary_counts_agreement_confusion_and_score_difference(conn):
         assert apply(conn, bundle, record(payload)) is True
 
     report = summary(conn)
+    latency = report["pairs"][0].pop("shadow_latency_ms")
+    assert latency["rows"] == 3
+    assert latency["p50_ms"] >= 0
+    assert latency["p95_ms"] >= latency["p50_ms"]
 
     assert report["pairs"] == [
         {
@@ -250,7 +256,67 @@ def test_summary_counts_agreement_confusion_and_score_difference(conn):
             },
         }
     ]
+    report["pairs"][0]["shadow_latency_ms"] = latency
+    rendered = markdown(report)
     assert (
         "Rows without an active score (excluded from agreement; may overlap shadow failures): 1"
-        in markdown(report)
+        in rendered
     )
+    assert "Shadow scoring latency (scored rows):" in rendered
+
+
+def test_markdown_empty_report():
+    rendered = markdown({"pairs": []})
+    assert rendered == "# Shadow scoring summary\n\nNo shadow scoring rows recorded yet.\n"
+
+
+def test_markdown_renders_shadow_latency():
+    base_pair = {
+        "active_model_version": "active-1",
+        "shadow_model_version": "shadow-1",
+        "status_counts": {"scored": 2, "shadow_error": 0, "invalid_score": 0, "no_request": 0},
+        "active_failures": 0,
+        "outcome_agreement": {"matching": 2, "rows": 2, "rate": 1.0},
+        "confusion_matrix": {"approve": {"approve": 2}},
+        "score_difference": {"rows": 2, "mean_abs": 0.01, "max_abs": 0.02},
+        "shadow_latency_ms": {"rows": 2, "p50_ms": 1.25, "p95_ms": 2.5},
+    }
+    rendered = markdown({"pairs": [base_pair]})
+    assert "Shadow scoring latency (scored rows): p50 1.25 ms, p95 2.50 ms over 2 rows" in rendered
+
+    empty_latency_pair = {
+        **base_pair,
+        "shadow_latency_ms": {"rows": 0, "p50_ms": None, "p95_ms": None},
+    }
+    rendered_empty = markdown({"pairs": [empty_latency_pair]})
+    assert "Shadow scoring latency (scored rows): n/a over 0 rows" in rendered_empty
+
+
+def test_main_json_output(monkeypatch, capsys):
+    sample = {
+        "pairs": [
+            {
+                "active_model_version": "a",
+                "shadow_model_version": "s",
+                "status_counts": {
+                    "scored": 1,
+                    "shadow_error": 0,
+                    "invalid_score": 0,
+                    "no_request": 0,
+                },
+                "active_failures": 0,
+                "outcome_agreement": {"matching": 1, "rows": 1, "rate": 1.0},
+                "confusion_matrix": {"approve": {"approve": 1}},
+                "score_difference": {"rows": 1, "mean_abs": 0.0, "max_abs": 0.0},
+                "shadow_latency_ms": {"rows": 1, "p50_ms": 0.5, "p95_ms": 0.5},
+            }
+        ]
+    }
+    monkeypatch.setenv("DATABASE_URL", "postgresql://unused")
+    monkeypatch.setattr(shadow_report.Connection, "connect", lambda *a, **kw: nullcontext(object()))
+    monkeypatch.setattr(shadow_report, "summary", lambda _conn: sample)
+
+    shadow_report.main(["--json"])
+
+    parsed = json.loads(capsys.readouterr().out)
+    assert parsed == sample

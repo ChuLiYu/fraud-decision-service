@@ -16,9 +16,10 @@ scripts/demo.sh
 scripts/events-e2e.sh   # kill test for decision events (about a minute)
 scripts/shadow-latency.sh   # request latency with and without shadow scoring
 docker compose exec shadow python -m fraud_service.shadow_report
+docker compose exec shadow python -m fraud_service.shadow_report --json
 ```
 
-The image trains a small **demo model on synthetic rows** at build time, because the IEEE-CIS data and models trained on it may not be redistributed. `/health` reports `"model_kind": "demo"`. To serve the real model, download the data (below), run `make -C ml serve-model`, then `docker compose -f compose.yaml -f compose.real.yaml up`.
+The image trains a small **demo model on synthetic rows** at build time, because the IEEE-CIS data and models trained on it may not be redistributed. `/health` checks database connectivity (returning 503 if unavailable) and reports `"model_kind": "demo"`. To serve the real model, download the data (below), run `make -C ml serve-model`, then `docker compose -f compose.yaml -f compose.real.yaml up` (add `--profile real-shadow` with `SHADOW_BUNDLE_HOST_DIR` pointing to a second real bundle built without `--report-dir` to run shadow scoring against real traffic).
 
 Example:
 
@@ -92,7 +93,7 @@ From `ml/`:
 | `make decide` | Approve / review / decline policies and their cost | `ml/reports/decision/` |
 | `make errors` | Error analysis by segment | `ml/reports/errors/` |
 | `make figures` | Presentation figures from the reports | `ml/reports/figures/` |
-| `make serve-model` | Serving bundle for the service (history features off) | `data/serving/` (local only) + `ml/reports/serving/` |
+| `make serve-model` | Serving bundle for the service (history features off; passes `--report-dir reports/serving`; `fraud_ml.bundle` also accepts `--seed`, `--review-capacity`, `--scenario`) | `data/serving/` (local only) + `ml/reports/serving/` |
 | `make all` | Everything above except `tune`, from download to figures | all of the above |
 
 Every stage refuses inputs whose manifest does not match the current `ml/params.yaml`. What each parameter does: [tuning guide](docs/ml/tuning-guide.md).

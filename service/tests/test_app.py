@@ -4,7 +4,13 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import jsonschema
+import pytest
+from fastapi.testclient import TestClient
+from pydantic import ValidationError
 
+from fraud_service import app as app_module
+from fraud_service import model
+from fraud_service.app import DecisionRequest, create_app
 from fraud_service.model import Policy
 
 SCHEMA_PATH = (
@@ -49,6 +55,14 @@ def test_policy_thresholds():
     assert Policy("p", "v", t_review=0.2, t_decline=None).outcome(0.99)[0] == "review"
 
 
+def _assert_422_shape(response) -> None:
+    assert response.status_code == 422
+    detail = response.json()["detail"]
+    assert isinstance(detail, list) and detail
+    for entry in detail:
+        assert set(entry) == {"type", "loc", "msg"}
+
+
 def test_invalid_requests_are_rejected(client):
     for bad in (
         {**LOW, "amount": 12.5},  # float, not a decimal string
@@ -58,8 +72,8 @@ def test_invalid_requests_are_rejected(client):
         {**LOW, "fields": {"not_a_field": 1}},
         {**LOW, "fields": {"isFraud": 1}},  # the label is never an input
     ):
-        assert client.post("/v1/decisions", json=bad).status_code == 422, bad
-    assert client.post("/v1/decisions", json={**LOW, "amount": "0"}).status_code == 422
+        _assert_422_shape(client.post("/v1/decisions", json=bad))
+    _assert_422_shape(client.post("/v1/decisions", json={**LOW, "amount": "0"}))
 
 
 def test_non_finite_numbers_are_rejected_without_storing_a_decision_or_event(client):
@@ -153,3 +167,101 @@ def test_scores_follow_the_synthetic_risk_pattern(bundle_dir):
     desktop = b.score(1, 90_000, 12.5, {**fields, "DeviceType": "desktop"})
     mobile = b.score(1, 90_000, 12.5, {**fields, "DeviceType": "mobile"})
     assert mobile > desktop
+
+
+def test_field_type_mismatches_and_int64_bounds_return_422_without_storing(client):
+    for bad in (
+        {**LOW, "fields": {**LOW["fields"], "D1": "abc"}},
+        {**LOW, "fields": {**LOW["fields"], "D1": "300"}},
+        {**LOW, "fields": {**LOW["fields"], "ProductCD": 123}},
+        {**LOW, "fields": {**LOW["fields"], "D1": True}},
+        {**LOW, "transaction_id": True},
+        {**LOW, "transaction_id": 2**63},
+        {**LOW, "timestamp_seconds": 2**63},
+    ):
+        response = client.post("/v1/decisions", json=bad)
+        _assert_422_shape(response)
+    assert client.app.state.store.count("decisions") == 0
+    assert client.app.state.store.count("outbox") == 0
+
+
+def test_health_returns_503_when_database_is_unavailable(client, monkeypatch):
+    def broken_ping():
+        raise RuntimeError("db down")
+
+    monkeypatch.setattr(client.app.state.store, "ping", broken_ping)
+    response = client.get("/health")
+    body = response.json()
+    assert response.status_code == 503
+    assert body["status"] == "unhealthy"
+    assert body["database"] == "unavailable"
+    assert body["model_kind"] == "demo"
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        {**LOW, "transaction_id": True},
+        {**LOW, "timestamp_seconds": False},
+        {**LOW, "transaction_id": 2**63},
+        {**LOW, "timestamp_seconds": 2**63},
+        {**LOW, "fields": {"D1": True}},
+    ],
+)
+def test_decision_request_rejects_booleans_and_int64_overflow(bad):
+    with pytest.raises(ValidationError):
+        DecisionRequest.model_validate(bad)
+
+
+def test_bundle_invalid_field_types_unit(bundle_dir):
+    loaded = model.load(bundle_dir)
+    assert loaded.invalid_field_types({"D1": 10, "ProductCD": "W", "DeviceType": None}) == []
+    assert loaded.invalid_field_types({"D1": "300", "ProductCD": 123, "C1": True}) == [
+        "C1",
+        "D1",
+        "ProductCD",
+    ]
+
+
+@pytest.mark.parametrize("bad_timeout", [0, 0.0, -5, float("nan"), float("inf")])
+def test_create_app_rejects_non_positive_or_non_finite_timeout(bundle_dir, bad_timeout):
+    with pytest.raises(ValueError, match="timeout_ms"):
+        create_app(bundle_dir, "postgresql://unused", timeout_ms=bad_timeout)
+
+
+def test_is_finite_number():
+    assert model.is_finite_number(0)
+    assert model.is_finite_number(3.5)
+    assert not model.is_finite_number(True)
+    assert not model.is_finite_number(False)
+    assert not model.is_finite_number("1")
+    assert not model.is_finite_number(float("nan"))
+    assert not model.is_finite_number(float("inf"))
+
+
+def test_create_app_registers_health_and_handles_ping_states(bundle_dir, monkeypatch):
+    class FakeStore:
+        def __init__(self, _: str) -> None:
+            self.healthy = True
+
+        def ping(self) -> None:
+            if not self.healthy:
+                raise RuntimeError("db down")
+
+        def close(self) -> None:
+            pass
+
+    monkeypatch.setattr(app_module, "Store", FakeStore)
+    app = create_app(bundle_dir, "postgresql://unused")
+
+    with TestClient(app) as client:
+        ok = client.get("/health")
+        assert ok.status_code == 200
+        assert ok.json()["status"] == "ok"
+        assert ok.json()["model_kind"] == "demo"
+
+        app.state.store.healthy = False
+        degraded = client.get("/health")
+        assert degraded.status_code == 503
+        assert degraded.json()["status"] == "unhealthy"
+        assert degraded.json()["database"] == "unavailable"

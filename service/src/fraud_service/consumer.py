@@ -18,6 +18,7 @@ import json
 import logging
 import os
 import signal
+import uuid
 from dataclasses import dataclass
 
 from confluent_kafka import Consumer, KafkaError, KafkaException, Message
@@ -29,6 +30,7 @@ log = logging.getLogger("fraud_service.consumer")
 
 DEFAULT_TOPIC = "fraud.decision-events"
 DEFAULT_GROUP = "decision-outcome-counts"
+OUTCOMES = frozenset({"approve", "review", "decline"})
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS consumed_events (
@@ -41,7 +43,7 @@ CREATE TABLE IF NOT EXISTS consumed_events (
 );
 CREATE TABLE IF NOT EXISTS outcome_counts (
     model_version TEXT NOT NULL,
-    outcome       TEXT NOT NULL,
+    outcome       TEXT NOT NULL CHECK (outcome IN ('approve', 'review', 'decline')),
     n             BIGINT NOT NULL,
     PRIMARY KEY (model_version, outcome)
 );
@@ -50,6 +52,17 @@ CREATE TABLE IF NOT EXISTS outcome_counts (
 
 class InvalidEvent(ValueError):
     """The message is not a ``decision.made`` v1 event."""
+
+
+def validate_uuid(event: dict, name: str) -> None:
+    """Ensure ``event[name]`` is a valid UUID string."""
+    value = event[name]
+    if not isinstance(value, str):
+        raise InvalidEvent(f"{name} is not a UUID")
+    try:
+        uuid.UUID(value)
+    except ValueError as exc:
+        raise InvalidEvent(f"{name} is not a UUID") from exc
 
 
 @dataclass(frozen=True)
@@ -76,13 +89,23 @@ def parse(value: bytes | None) -> dict:
         raise InvalidEvent(f"not JSON: {exc}") from exc
     if not isinstance(event, dict):
         raise InvalidEvent("payload is not an object")
-    if event.get("event_type") != EVENT_TYPE or event.get("schema_version") != EVENT_SCHEMA_VERSION:
+    if (
+        event.get("event_type") != EVENT_TYPE
+        or isinstance(event.get("schema_version"), bool)
+        or event.get("schema_version") != EVENT_SCHEMA_VERSION
+    ):
         raise InvalidEvent(
             f"unsupported event {event.get('event_type')!r} v{event.get('schema_version')!r}"
         )
     missing = {"event_id", "decision_id", "model_version", "outcome"} - event.keys()
     if missing:
         raise InvalidEvent(f"missing fields: {sorted(missing)}")
+    validate_uuid(event, "event_id")
+    validate_uuid(event, "decision_id")
+    if not isinstance(event["model_version"], str) or not event["model_version"].strip():
+        raise InvalidEvent("model_version must be a non-empty string")
+    if not isinstance(event["outcome"], str) or event["outcome"] not in OUTCOMES:
+        raise InvalidEvent("outcome is unsupported")
     return event
 
 

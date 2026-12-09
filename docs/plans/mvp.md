@@ -15,9 +15,9 @@ client ──HTTP──> service (FastAPI)
 
 | # | Slice | Acceptance (observable) |
 |---|---|---|
-| 1 | Serving model | `fraud_ml.bundle` turns history features off; `make serve-model` writes model, preprocessor, policy, and `bundle.json` to one directory, and an aggregate report to `ml/reports/serving/` |
+| 1 | Serving model | `fraud_ml.bundle` turns history features off; `make serve-model` writes model, preprocessor, policy, and `bundle.json` to one directory and passes `--report-dir reports/serving` to write the aggregate report (so ad-hoc challenger bundles built without `--report-dir` do not overwrite it) |
 | 2 | Demo model | `make demo-model` (`fraud_ml.bundle --demo`) generates synthetic rows and writes the same bundle; a test checks the bundle loads and scores |
-| 3 | Decision API | `POST /v1/decisions` and `GET /health`; request validation (decimal amount strings); response has outcome, score, model and policy versions, reason; tests for each outcome, invalid input (422), model error and timeout (review) |
+| 3 | Decision API | `POST /v1/decisions` and `GET /health` (checking database connectivity with 503 when unavailable); request validation (decimal amount strings, typed fields); response has outcome, score, model and policy versions, reason; tests for each outcome, invalid input (422), model error and timeout (review) |
 | 4 | Idempotency and log | `Idempotency-Key`: same key and body returns the stored decision, different body returns 409; every decision logged; tests |
 | 5 | Run and CI | `docker compose up` serves the demo model; `scripts/demo.sh` sends sample requests; GitHub Actions runs `ml` and `service` checks and the image build |
 | 6 | README | Architecture, one-command run, sample request and response, results with links to reports, limitations |

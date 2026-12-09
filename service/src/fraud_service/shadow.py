@@ -19,7 +19,6 @@ import os
 import re
 import signal
 import time
-import uuid
 from decimal import Decimal, InvalidOperation
 from numbers import Real
 from pathlib import Path
@@ -28,7 +27,7 @@ from typing import Protocol
 from confluent_kafka import Consumer, KafkaError, KafkaException, Message
 from psycopg import Connection
 
-from fraud_service.consumer import InvalidEvent, Record, parse
+from fraud_service.consumer import OUTCOMES, InvalidEvent, Record, parse
 from fraud_service.model import Policy, load
 from fraud_service.store import create_schema
 
@@ -37,7 +36,6 @@ log = logging.getLogger("fraud_service.shadow")
 DEFAULT_TOPIC = "fraud.decision-events"
 DEFAULT_GROUP = "shadow-scoring"
 _AMOUNT = re.compile(r"^\d{1,9}(?:\.\d{1,3})?$")
-_OUTCOMES = {"approve", "review", "decline"}
 _REQUIRED_FIELDS = {
     "event_id",
     "event_type",
@@ -94,16 +92,6 @@ def _is_number(value: object) -> bool:
     return isinstance(value, Real) and not isinstance(value, bool)
 
 
-def _validate_uuid(event: dict, name: str) -> None:
-    value = event[name]
-    if not isinstance(value, str):
-        _invalid(f"{name} is not a UUID")
-    try:
-        uuid.UUID(value)
-    except ValueError as exc:
-        raise InvalidEvent(f"{name} is not a UUID") from exc
-
-
 def _validate_amount(value: object, name: str) -> Decimal:
     if not isinstance(value, str) or _AMOUNT.fullmatch(value) is None:
         _invalid(f"{name} is not a decimal amount")
@@ -119,17 +107,13 @@ def _event(record: Record) -> dict:
     missing = _REQUIRED_FIELDS - event.keys()
     if missing:
         _invalid(f"missing fields: {sorted(missing)}")
-    _validate_uuid(event, "event_id")
-    _validate_uuid(event, "decision_id")
     if not isinstance(event["transaction_id"], int) or isinstance(event["transaction_id"], bool):
         _invalid("transaction_id is not an integer")
     if event["transaction_id"] < 0:
         _invalid("transaction_id is negative")
     _validate_amount(event["amount"], "amount")
-    if not isinstance(event["outcome"], str) or event["outcome"] not in _OUTCOMES:
-        _invalid("outcome is unsupported")
-    if not isinstance(event["model_version"], str) or not isinstance(event["policy_version"], str):
-        _invalid("model and policy versions must be strings")
+    if not isinstance(event["policy_version"], str):
+        _invalid("policy_version must be a string")
     if not isinstance(event["reason"], str) or not isinstance(event["occurred_at"], str):
         _invalid("reason and occurred_at must be strings")
     if not _is_number(event["latency_ms"]) or not math.isfinite(event["latency_ms"]):
@@ -195,7 +179,7 @@ def _score(
         if not _is_number(score) or not math.isfinite(score) or not 0.0 <= score <= 1.0:
             return None, None, "invalid_score", f"invalid score: {score!r}", latency_ms
         outcome, _ = bundle.policy.outcome(float(score))
-        if not isinstance(outcome, str) or outcome not in _OUTCOMES:
+        if not isinstance(outcome, str) or outcome not in OUTCOMES:
             return None, None, "invalid_score", f"invalid outcome: {outcome!r}", latency_ms
         return float(score), outcome, "scored", None, latency_ms
     except Exception as exc:  # ADR-003: failures are recorded, never sent to active serving.

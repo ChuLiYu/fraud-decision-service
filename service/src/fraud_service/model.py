@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import math
 from dataclasses import dataclass
+from numbers import Real
 from pathlib import Path
 
 import lightgbm as lgb
@@ -22,6 +23,11 @@ from fraud_ml.features import AMOUNT, add_features
 from fraud_ml.preprocess import Preprocessor
 
 SUPPORTED_FORMAT = 1
+
+
+def is_finite_number(value: object) -> bool:
+    """Return True for finite numeric values excluding booleans."""
+    return isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
 
 
 @dataclass(frozen=True)
@@ -58,6 +64,20 @@ class Bundle:
     def request_fields(self) -> list[str]:
         """Optional raw fields a request may carry (time and amount are separate)."""
         return [f for f in self.raw_fields if f not in (TIME, AMOUNT)]
+
+    def invalid_field_types(self, fields: dict[str, object]) -> list[str]:
+        """Return names of fields whose values do not match their expected type."""
+        categorical = self.preprocessor.categorical
+        invalid: list[str] = []
+        for name, value in sorted(fields.items()):
+            if value is None:
+                continue
+            if name in categorical:
+                if not isinstance(value, str):
+                    invalid.append(name)
+            elif not is_finite_number(value):
+                invalid.append(name)
+        return invalid
 
     def score(self, transaction_id: int, seconds: int, amount: float, fields: dict) -> float:
         """Fraud score in [0, 1] for one transaction.
