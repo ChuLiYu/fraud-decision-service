@@ -17,21 +17,52 @@ split:
 
 features:
   # Time-safe features from the transaction and earlier transactions only.
-  # Set enabled: false to reproduce the M2 feature set.
+  # Set enabled: false to reproduce the M2 feature set. Lists marked [1st]
+  # adapt the IEEE-CIS 1st-place solution (docs/ml/first-place-adaptation.md).
   enabled: true
   group_keys:                       # each list defines one group of transactions
     - [card1]
     - [card1, addr1]
     - [card1, addr1, P_emaildomain]
     - [card1, addr1, fe_D1_start]   # client key, see below
+    - [card1, addr1, fe_D1_start, ProductCD]  # [1st] amount relative to client and product
   # Days-since columns turned into fixed dates (transaction day - D):
   # fe_D1_start is the day the card was first seen (IEEE-CIS 1st place).
-  day_offsets: [D1, D4, D10, D15]
+  # [1st] they normalized most D columns this way, since raw D values drift daily.
+  day_offsets: [D1, D2, D3, D4, D5, D10, D11, D15]
+  # [1st] T/F match columns as 1/0, so they can be averaged per client (M4 is not T/F).
+  binary_flags: [M1, M2, M3, M5, M6, M7, M8, M9]
+  # [1st] frequency encoding, past-only: how many earlier rows share the value.
+  count_keys:
+    - [card2]
+    - [card3]
+    - [card5]
+    - [addr1]
+    - [addr2]
+    - [P_emaildomain]
+    - [R_emaildomain]
+    - [DeviceInfo]
+    - [id_31]
   # Client key: card + address + card start day, a closer account proxy
   # than card fields alone. Past-only per-key means and distinct counts.
   client_key: [card1, addr1, fe_D1_start]
-  client_means: [C1, C13, C14, dist1, fe_D4_start, fe_D10_start, fe_D15_start]
+  client_means: [C1, C13, C14, dist1, fe_D4_start, fe_D10_start, fe_D15_start,
+                 TransactionAmt, fe_M5_flag, fe_M6_flag,
+                 V127, V136, V307, V309, V320]   # [1st] columns named by the 1st-place team
   client_nunique: [P_emaildomain, R_emaildomain, DeviceInfo, id_19, id_20, id_31]
+  # [1st] past-only spread per client: 0 means the key always showed one value
+  # (one card); larger means the key probably mixes several cards.
+  client_stds: [C1, C13, C14, TransactionAmt, fe_D10_start, fe_D15_start]
+
+selection:
+  # Columns removed before preprocessing, learned from the training range only.
+  # V322-V339 failed the 1st-place time-consistency test; `make consistency`
+  # lists further candidates on this project's own training range.
+  drop_columns: [V322, V323, V324, V325, V326, V327, V328, V329, V330, V331,
+                 V332, V333, V334, V335, V336, V337, V338, V339]
+  v_reduce: true                    # [1st] keep an uncorrelated subset of each V group
+  v_corr_threshold: 0.75            # largest |correlation| allowed between kept V columns
+  sample_rows: 200000               # training rows sampled to measure correlations
 
 preprocess:
   # A category value seen fewer times than this in the training range is
@@ -67,6 +98,50 @@ mlp:
   batch_size: 1024                  # rows per gradient step
   max_epochs: 30                    # upper bound on passes over the training range
   patience: 3                       # stop after this many epochs without validation PR-AUC gain
+
+xgboost:
+  # [1st] Optional second boosted-tree model, settings after the 1st-place XGB.
+  # Needs the boosting extra (make setup). device: cpu works everywhere (on
+  # Apple Silicon it is the only option); cuda trains on an NVIDIA GPU.
+  enabled: true
+  learning_rate: 0.02
+  max_depth: 12
+  min_child_weight: 1.0
+  subsample: 0.8
+  colsample_bytree: 0.4
+  reg_lambda: 1.0
+  max_rounds: 10000
+  early_stopping_rounds: 200
+  device: cpu
+
+catboost:
+  # [1st] The 1st-place team's best single model. Category codes are used as
+  # categories (ordered target statistics). device: cuda uses the GPU; if
+  # CatBoost reports PRAUC unsupported on GPU, set eval_metric: AUC.
+  enabled: true
+  learning_rate: 0.05
+  depth: 8
+  l2_leaf_reg: 3.0
+  positive_weight: 1.0              # the 1st-place team found 2.5 helped CatBoost
+  max_rounds: 10000
+  early_stopping_rounds: 200
+  eval_metric: PRAUC
+  device: cpu
+
+postprocess:
+  # [1st] Average each transaction's score with the same client key's earlier
+  # scores in the scored range (past-only). Reported as <model>_pp next to
+  # the unprocessed model; gbdt_mean is the equal-weight mean of the trees.
+  enabled: true
+  models: [lightgbm, gbdt_mean]
+
+consistency:
+  # make consistency: [1st] time-consistency check on the training range only.
+  window_days: 30                   # first and last days of the training range
+  rounds: 50                        # trees per single-feature model
+  num_leaves: 15
+  min_valid_auc: 0.48               # late ROC-AUC below this flags a feature (0.5 = chance;
+                                    # the margin keeps sampling noise from flagging columns)
 
 evaluation:
   review_rates: [0.005, 0.01, 0.02, 0.05]  # share of transactions sent to review

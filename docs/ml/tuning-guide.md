@@ -23,8 +23,27 @@ Engineered in `ml/src/fraud_ml/features.py` from the transaction and earlier tra
 |---|---|---|---|
 | `enabled` | Turns all engineered features on or off | `false` reproduces the M2 feature set, for ablation | Validation PR-AUC in `reports/comparison.md` |
 | `group_keys` | Each list defines transactions that share those field values; each adds 4 history features (prior count, prior mean amount, amount ratio, seconds since previous) | More or longer keys: finer groups, more features, fewer earlier transactions per group | Same; also LightGBM feature importance once available |
+| `day_offsets` | `D` columns turned into fixed dates (`fe_<D>_start` = day − D) | More columns: more client-identifying dates; raw `D` values drift by one per day, the dates do not | Validation PR-AUC; time slices |
+| `binary_flags` | `T`/`F` columns as 1/0 (`fe_<col>_flag`), usable in `client_means` | Only list true `T`/`F` columns (`M4` holds `M0`-`M2`) | — |
+| `count_keys` | Past-only count encoding: earlier rows sharing the value (one feature per key, no amount features) | More keys: more features; a key may not also appear in `group_keys` | Validation PR-AUC |
+| `client_key` | Columns that approximate one card (1st place: `card1`, `addr1`, `fe_D1_start`); also the key for post-processing and known/new segments | A longer key splits clients more finely but leaves each with less history | Client segment rows in the evaluation report |
+| `client_means`, `client_nunique` | Past-only mean, or distinct-value count, of each column over the key's earlier transactions | More columns: more features, more memory | Validation PR-AUC |
+| `client_stds` | Past-only standard deviation over the key's earlier transactions (needs two values). 0 means one card; above 0 suggests the key mixes cards | As above | As above |
+
+What each 1st-place technique became, and why: [first-place-adaptation.md](first-place-adaptation.md).
 
 Groups are shared field values, not verified customers (dataset card).
+
+## selection
+
+Columns removed before preprocessing, learned on the training range only (`ml/src/fraud_ml/select.py`; written to `selection.json`).
+
+| Parameter | Effect | Changing it | Watch |
+|---|---|---|---|
+| `drop_columns` | Columns removed outright (missing names are ignored) | Add candidates from `make consistency`, one batch at a time | Validation PR-AUC before and after |
+| `v_reduce` | Groups `V` columns by missing-value count and keeps an uncorrelated subset of each group | `false` keeps all `V` columns | `selection.dropped` in the prepare manifest |
+| `v_corr_threshold` | Largest absolute correlation allowed between kept `V` columns | Higher keeps more columns; lower drops more | Same, and validation PR-AUC |
+| `sample_rows` | Training rows sampled (fixed seed) to measure correlations | More rows: steadier choice, slower | Prepare time |
 
 ## preprocess
 
@@ -59,6 +78,37 @@ Numeric features are mapped to normal quantiles learned on the training range, s
 | `early_stopping_rounds` | Rounds without validation PR-AUC improvement before stopping | Tolerates plateaus; slower | Stops sooner; may stop too early | `best_iteration` |
 
 Tune these against the **validation** range only. The test range is for one final result per configuration.
+
+## xgboost and catboost
+
+Optional models from the 1st-place ensemble; `enabled: false` skips them. They need the `boosting` extra (`make setup`). Both early-stop on validation PR-AUC like LightGBM.
+
+| Parameter | Effect |
+|---|---|
+| `enabled` | Train and report the model; with two or more tree models the report adds `gbdt_mean`, their equal-weight mean |
+| `device` | `cpu` or `cuda` (NVIDIA GPU, CatBoost `task_type: GPU`); GPU is many times faster, results may differ slightly from CPU |
+| `learning_rate`, `max_rounds`, `early_stopping_rounds` | As for LightGBM; a smaller rate needs more rounds. If the best iteration equals `max_rounds`, raise it |
+| `max_depth`, `min_child_weight`, `subsample`, `colsample_bytree`, `reg_lambda` (XGBoost) | Tree depth, minimum leaf weight, row and column sampling, L2 penalty; defaults follow the 1st-place XGB (depth 12, 40% of columns) |
+| `depth`, `l2_leaf_reg` (CatBoost) | Symmetric tree depth and L2 penalty |
+| `positive_weight` (CatBoost) | Weight of fraud rows; the 1st-place team found 2.5 helped CatBoost. Weights above 1 shift probabilities upward, so check calibration |
+| `eval_metric` (CatBoost) | Early-stopping metric; use `AUC` if `PRAUC` is not available on GPU |
+
+## postprocess
+
+| Parameter | Effect |
+|---|---|
+| `enabled` | Adds `<model>_pp` scores: each transaction's score averaged with the same client key's earlier scores in the scored range |
+| `models` | Which scores to post-process; any trained model or `gbdt_mean` |
+
+## consistency
+
+Read only by `make consistency`, which uses the training range only and never edits `params.yaml`.
+
+| Parameter | Effect |
+|---|---|
+| `window_days` | Length of the early (fit) and late (score) windows at the two ends of the training range |
+| `rounds`, `num_leaves` | Size of the single-feature LightGBM |
+| `min_valid_auc` | Late ROC-AUC below which a feature is listed as a candidate; 0.5 is chance, so a small margin below it keeps sampling noise out |
 
 ## mlp
 

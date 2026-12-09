@@ -2,8 +2,8 @@
 
 英文權威來源：[README](README.md)
 類型：完整翻譯
-來源版本：與英文同一次提交（同步 README.md），README.md
-同步狀態：已核對
+來源版本：英文 README 的 PR #2 版本（f7fd31a），已同步 m5-client 量測註記
+同步狀態：待同步（第一名方案改編與 m6 的執行方式及結果，以英文版為準）
 
 把 ML 模型帶進正式環境的詐欺決策服務：版本化評分、依政策輸出放行／送審／拒絕、可稽核的決策紀錄，以及安全的模型上線流程。
 
@@ -62,7 +62,7 @@ Postgres WAL ─> Debezium outbox router (Kafka Connect) ─> Kafka `fraud.decis
 - 故障處理遵循 [ADR-003](docs/decisions/ADR-003-failure-routes-to-review.md)，並已針對錯誤、逾時以及 NaN／越界分數完成測試。
 - 使用同一 `Idempotency-Key` 的併發請求只會儲存一筆決策與一筆事件（由資料庫約束保證並已測試）。
 - 事件遵循版本化 JSON Schema（[decision-made v1](docs/contracts/events/decision-made.v1.schema.json)）；服務本身永不直接呼叫 Kafka，因此事件發布不會拖慢或改變決策。在停止 Kafka Connect 並於 200 筆交易提交後強制終止服務的測試中，重啟後所有事件均成功抵達、無遺失也無幽靈事件，且將整個 topic 重播給 consumer 後計數完全不變（[可靠性報告](docs/operations/reliability-report.md)）。
-- 上線服務模型未包含每張卡的歷史特徵（尚未建置線上 feature store）；在測試區間上，其單一種子 PR-AUC 為 0.583，完整模型為 0.580（[服務模型報告](ml/reports/serving/serving.md)、[評估報告](ml/reports/runs/m5-client/evaluation.md)）。
+- 上線服務模型未包含每張卡的歷史特徵（尚未建置線上 feature store）。m5-client 的舊版量測顯示，在測試區間以單一種子評估，服務模型的 PR-AUC 為 0.583，完整模型為 0.580（[服務模型報告](ml/reports/serving/serving.md)，程式版本 `aa4f024`；[評估報告](ml/reports/runs/m5-client/evaluation.md)）。目前的 m6 特徵尚未重跑服務模型量測，m6 的結果請見 [m6-first-place](ml/reports/runs/m6-first-place/evaluation.md)。
 - Shadow scoring（S-7）完全不碰請求路徑：在筆電上以 5 組交替進行的 200 筆循序請求量測，開啟 shadow consumer 時請求延遲中位差在 p50 為 +0.61 ms、p99 為 +8.58 ms（容差 10 ms；p99 上升源自單機 CPU 競爭，而非請求路徑等待），且 shadow 失敗只會紀錄原因並儲存，不會影響線上決策（[計畫](docs/plans/shadow.md)、[可靠性報告](docs/operations/reliability-report.md)）。
 - CI（[workflow](.github/workflows/ci.yml)）執行 `ml/` 與 `service/` 的 lint 與測試（搭配 Postgres 容器）、建置整套容器並執行 Demo 與 kill-test 腳本。
 

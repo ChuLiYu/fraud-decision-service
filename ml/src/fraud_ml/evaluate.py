@@ -6,6 +6,18 @@ artifacts with the current parameters, then writes:
 * ``reports/runs/<run>/metrics.json``: every number, for later comparison.
 * ``reports/runs/<run>/evaluation.md``: a readable report generated from those numbers.
 
+Besides the trained models, the report scores two derived ones, following
+the IEEE-CIS 1st-place solution (``docs/ml/first-place-adaptation.md``):
+
+* ``gbdt_mean``: the equal-weight mean of the boosted-tree models that were
+  trained (LightGBM, XGBoost, CatBoost), as in the 1st-place final blend.
+  Nothing is fitted, so it cannot leak.
+* ``<model>_pp``: the past-only per-client average of a model's scores
+  (:mod:`fraud_ml.postprocess`), for each model in ``postprocess.models``.
+
+Every model is also scored separately on transactions whose client key was
+seen in the training range (``known``) and on new ones.
+
 Name each run after the change it tests (for example ``m3-features``) so
 :mod:`fraud_ml.compare` can show each step's effect.
 
@@ -20,7 +32,7 @@ import argparse
 import json
 import os
 import platform
-from importlib.metadata import version
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 import joblib
@@ -31,11 +43,23 @@ import pandas as pd
 from fraud_ml import manifest, metrics
 from fraud_ml.config import Params, load_params
 from fraud_ml.data import LABEL, TIME
+from fraud_ml.postprocess import SEGMENTS, client_average, client_segments
 from fraud_ml.preprocess import Preprocessor
-from fraud_ml.train import BASELINE_FILE, LIGHTGBM_FILE, MLP_FILE, load_prepared, models_hash
+from fraud_ml.train import (
+    BASELINE_FILE,
+    CATBOOST_FILE,
+    LIGHTGBM_FILE,
+    MLP_FILE,
+    XGBOOST_FILE,
+    load_prepared,
+    models_hash,
+)
 
 RANGES = ("valid", "test")
 MODELS = ("baseline", "lightgbm", "mlp")
+OPTIONAL_MODELS = ("xgboost", "catboost")
+GBDTS = ("lightgbm", "xgboost", "catboost")
+ENSEMBLE = "gbdt_mean"
 
 
 def load_models(params: Params) -> tuple[dict, dict]:
@@ -59,11 +83,20 @@ def load_models(params: Params) -> tuple[dict, dict]:
         "lightgbm": lgb.Booster(model_file=out / LIGHTGBM_FILE),
         "mlp": joblib.load(out / MLP_FILE),
     }
+    if params.xgboost.enabled:
+        from xgboost import XGBClassifier  # optional dependency (boosting extra)
+
+        models["xgboost"] = XGBClassifier()
+        models["xgboost"].load_model(out / XGBOOST_FILE)
+    if params.catboost.enabled:
+        from catboost import CatBoostClassifier  # optional dependency (boosting extra)
+
+        models["catboost"] = CatBoostClassifier().load_model(str(out / CATBOOST_FILE))
     return models, trained
 
 
 def score(models: dict, frame: pd.DataFrame, pre: Preprocessor) -> dict:
-    """Fraud probabilities from every model for one range."""
+    """Fraud probabilities from every trained model for one range."""
     features = frame[pre.feature_names]
     return {
         name: model.predict(features)
@@ -73,11 +106,32 @@ def score(models: dict, frame: pd.DataFrame, pre: Preprocessor) -> dict:
     }
 
 
-def summarize(frame: pd.DataFrame, scores: dict, params: Params) -> dict:
-    """All metrics for one range, per model."""
+def score_all(models: dict, frame: pd.DataFrame, pre: Preprocessor, params: Params) -> dict:
+    """Trained-model scores plus the derived ``gbdt_mean`` and ``<model>_pp`` scores.
+
+    Raises:
+        KeyError: If ``postprocess.models`` names a model that was not scored.
+    """
+    scores = score(models, frame, pre)
+    gbdts = [scores[name] for name in GBDTS if name in scores]
+    if len(gbdts) >= 2:
+        scores[ENSEMBLE] = np.mean(gbdts, axis=0)
+    if params.postprocess.enabled and params.features.client_key:
+        key = params.features.client_key
+        for name in params.postprocess.models:
+            if name not in scores:
+                raise KeyError(f"postprocess.models names an unscored model: {name}")
+            scores[f"{name}_pp"] = client_average(frame, scores[name], key)
+    return scores
+
+
+def summarize(
+    frame: pd.DataFrame, scores: dict, params: Params, segments: np.ndarray | None = None
+) -> dict:
+    """All metrics for one range, per model; per client segment when ``segments`` is given."""
     y = frame[LABEL].to_numpy()
     settings = params.evaluation
-    return {
+    result = {
         "rows": len(frame),
         "fraud_rate": float(y.mean()),
         "models": {
@@ -92,6 +146,28 @@ def summarize(frame: pd.DataFrame, scores: dict, params: Params) -> dict:
             for name, p in scores.items()
         },
     }
+    if segments is not None:
+        result["segments"] = {
+            segment: {"rows": int(mask.sum()), "fraud_rate": float(y[mask].mean())}
+            for segment in SEGMENTS
+            if (mask := segments == segment).any()
+        }
+        for name, p in scores.items():
+            result["models"][name]["segments"] = {
+                segment: metrics.ranking(y[segments == segment], p[segments == segment])
+                for segment in result["segments"]
+            }
+    return result
+
+
+def segments_for(params: Params, ranges: dict) -> dict:
+    """Known / new client segment per row of each range, or ``None`` without a client key."""
+    key = params.features.client_key
+    available = set(ranges[next(iter(ranges))].columns)
+    if not key or not set(key) <= available:
+        return dict.fromkeys(ranges)
+    train_keys = pd.read_parquet(params.data.processed_dir / "train.parquet", columns=key)
+    return {name: client_segments(train_keys, frame, key) for name, frame in ranges.items()}
 
 
 def environment() -> dict:
@@ -106,8 +182,20 @@ def environment() -> dict:
         "cpu_count": os.cpu_count(),
         "memory_gb": memory_gb,
         "python": platform.python_version(),
-        "libraries": {lib: version(lib) for lib in ("lightgbm", "scikit-learn", "pandas")},
+        "libraries": {
+            lib: version(lib)
+            for lib in ("lightgbm", "scikit-learn", "pandas", "xgboost", "catboost")
+            if _installed(lib)
+        },
     }
+
+
+def _installed(lib: str) -> bool:
+    try:
+        version(lib)
+    except PackageNotFoundError:
+        return False
+    return True
 
 
 def render(result: dict) -> str:
@@ -146,6 +234,27 @@ def render(result: dict) -> str:
                 f"| {name} | {m['roc_auc']:.4f} | {m['pr_auc']:.4f} | "
                 f"{cal['ece']:.4f} | {cal['brier']:.4f} |"
             )
+        if "segments" in data:
+            seg = data["segments"]
+            lines += [
+                "",
+                "Client segments (client key seen in the training range or not; "
+                "1st-place known/unknown analysis):",
+                "",
+                "| Model | "
+                + " | ".join(
+                    f"{s} PR-AUC ({seg[s]['rows']:,} rows, {seg[s]['fraud_rate']:.2%} fraud)"
+                    for s in seg
+                )
+                + " |",
+                "|---|" + "---|" * len(seg),
+            ]
+            for name, m in data["models"].items():
+                lines.append(
+                    f"| {name} | "
+                    + " | ".join(f"{m['segments'][s]['pr_auc']:.4f}" for s in seg)
+                    + " |"
+                )
         lines += ["", "Review rate (share of transactions reviewed):", ""]
         lines += ["| Model | Review rate | Precision | Recall |", "|---|---|---|---|"]
         for name, m in data["models"].items():
@@ -177,14 +286,17 @@ def evaluate(params: Params, run: str) -> Path:
         raise ValueError(f"invalid run name: {run!r}")
     pre, ranges = load_prepared(params, RANGES)
     models, trained = load_models(params)
+    segments = segments_for(params, ranges)
     result = {
         "run": run,
         "code": manifest.code_version(),
         "params_hash": trained["params_hash"],
         "environment": environment(),
-        "training": {name: trained[name] for name in MODELS},
+        "training": {
+            name: trained[name] for name in (*MODELS, *OPTIONAL_MODELS) if name in trained
+        },
         "ranges": {
-            name: summarize(frame, score(models, frame, pre), params)
+            name: summarize(frame, score_all(models, frame, pre, params), params, segments[name])
             for name, frame in ranges.items()
         },
     }

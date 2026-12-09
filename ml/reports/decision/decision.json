@@ -1,9 +1,9 @@
 {
   "code": {
-    "commit": "5a9f3295142f10981ffe52f444236ab8d0de46a4",
+    "commit": "6ed61097613a98f41c68f79c686a78006440208a",
     "dirty": false
   },
-  "models_params_hash": "28d4a5d7e8a03abfd190b30353af43ee38e4109920459d6728dc82ac9ff4c3a0",
+  "models_params_hash": "9f34a00656560146880f6010ec1242d9f2302d350b6d872373f97f706b0b2763",
   "settings": {
     "scenarios": {
       "base": {
@@ -75,65 +75,65 @@
       "scenario": "base",
       "capacity": 0.005,
       "model": "baseline",
-      "t_review": 0.40151813217760535,
-      "t_decline": 0.44707813211904446,
-      "fit_cost_cents": 38641495,
+      "t_review": 0.42373935693963316,
+      "t_decline": 0.4697131278667592,
+      "fit_cost_cents": 35967410,
       "decline_at_bound": false,
       "test": {
         "rows": 88581,
-        "approve_share": 0.9414095573542859,
-        "review_share": 0.0076765897878777615,
-        "decline_share": 0.05091385285783633,
-        "fraud_stopped_share": 0.47810574116120663,
-        "fraud_amount_stopped_share": 0.3745878640410974,
-        "false_declines": 3118,
-        "cost_cents": 40906754,
-        "cost_per_1000_cents": 461801
+        "approve_share": 0.9543920253779027,
+        "review_share": 0.0060848263171560495,
+        "decline_share": 0.03952314830494124,
+        "fraud_stopped_share": 0.4674018812844632,
+        "fraud_amount_stopped_share": 0.3671990904421254,
+        "false_declines": 2150,
+        "cost_cents": 38248568,
+        "cost_per_1000_cents": 431792
       }
     },
     {
       "scenario": "base",
       "capacity": 0.005,
       "model": "lightgbm",
-      "t_review": 0.012026853483073785,
-      "t_decline": 0.01968510298251243,
-      "fit_cost_cents": 21595330,
+      "t_review": 0.004888312581780267,
+      "t_decline": 0.0067090380773646395,
+      "fit_cost_cents": 21489887,
       "decline_at_bound": false,
       "test": {
         "rows": 88581,
-        "approve_share": 0.9605558754134634,
-        "review_share": 0.005994513496122194,
-        "decline_share": 0.03344961109041442,
-        "fraud_stopped_share": 0.5819007460265975,
-        "fraud_amount_stopped_share": 0.5068442986473112,
-        "false_declines": 1287,
-        "cost_cents": 28334887,
-        "cost_per_1000_cents": 319875
+        "approve_share": 0.9492780618868606,
+        "review_share": 0.005655840417245233,
+        "decline_share": 0.045066097695894154,
+        "fraud_stopped_share": 0.6260136230943886,
+        "fraud_amount_stopped_share": 0.5836714625918729,
+        "false_declines": 2123,
+        "cost_cents": 28253777,
+        "cost_per_1000_cents": 318960
       },
       "test_slices": [
         {
           "slice": 1,
-          "review_share": 0.006050754086516752,
-          "decline_share": 0.03156326198862097,
-          "cost_per_1000_cents": 307433
+          "review_share": 0.005102501580420843,
+          "decline_share": 0.04285198229928655,
+          "cost_per_1000_cents": 315094
         },
         {
           "slice": 2,
-          "review_share": 0.00668322420410928,
-          "decline_share": 0.030209979679385865,
-          "cost_per_1000_cents": 250939
+          "review_share": 0.006412282682321066,
+          "decline_share": 0.045473018740121926,
+          "cost_per_1000_cents": 262727
         },
         {
           "slice": 3,
-          "review_share": 0.0051478889139760665,
-          "decline_share": 0.03431925942650711,
-          "cost_per_1000_cents": 353248
+          "review_share": 0.005373673515466245,
+          "decline_share": 0.04362158500790246,
+          "cost_per_1000_cents": 346058
         },
         {
           "slice": 4,
-          "review_share": 0.006096184240234816,
-          "decline_share": 0.037706028448859785,
-          "cost_per_1000_cents": 367883
+          "review_share": 0.00573492887785053,
+          "decline_share": 0.04831790471889817,
+          "cost_per_1000_cents": 351961
         }
       ]
     },
@@ -141,62 +141,162 @@
       "scenario": "base",
       "capacity": 0.005,
       "model": "mlp",
-      "t_review": 0.5053906300958828,
-      "t_decline": 0.5887724817176737,
-      "fit_cost_cents": 33085725,
+      "t_review": 0.35022933945749446,
+      "t_decline": 0.38729803150204334,
+      "fit_cost_cents": 32496600,
       "decline_at_bound": false,
       "test": {
         "rows": 88581,
-        "approve_share": 0.9572933247536153,
-        "review_share": 0.008116864790417809,
-        "decline_share": 0.03458981045596685,
-        "fraud_stopped_share": 0.47486214725916315,
-        "fraud_amount_stopped_share": 0.40812753384000516,
-        "false_declines": 1734,
-        "cost_cents": 35042886,
-        "cost_per_1000_cents": 395603
+        "approve_share": 0.9441302310879308,
+        "review_share": 0.005599394904099073,
+        "decline_share": 0.0502703740079701,
+        "fraud_stopped_share": 0.5329224781057411,
+        "fraud_amount_stopped_share": 0.47428227324222794,
+        "false_declines": 2873,
+        "cost_cents": 36207638,
+        "cost_per_1000_cents": 408752
+      }
+    },
+    {
+      "scenario": "base",
+      "capacity": 0.005,
+      "model": "xgboost",
+      "t_review": 0.007896223105490208,
+      "t_decline": 0.01074483897536993,
+      "fit_cost_cents": 21757870,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.951682640746887,
+        "review_share": 0.005938067982976033,
+        "decline_share": 0.04237929127013694,
+        "fraud_stopped_share": 0.6143366850470321,
+        "fraud_amount_stopped_share": 0.5656861361801082,
+        "false_declines": 1948,
+        "cost_cents": 28407737,
+        "cost_per_1000_cents": 320698
+      }
+    },
+    {
+      "scenario": "base",
+      "capacity": 0.005,
+      "model": "catboost",
+      "t_review": 0.08059694860022373,
+      "t_decline": 0.09891108662456075,
+      "fit_cost_cents": 23116365,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9629265869656021,
+        "review_share": 0.004955916054232849,
+        "decline_share": 0.03211749698016505,
+        "fraud_stopped_share": 0.5361660720077847,
+        "fraud_amount_stopped_share": 0.49797354553170453,
+        "false_declines": 1281,
+        "cost_cents": 28963898,
+        "cost_per_1000_cents": 326976
+      }
+    },
+    {
+      "scenario": "base",
+      "capacity": 0.005,
+      "model": "gbdt_mean",
+      "t_review": 0.03283978013461596,
+      "t_decline": 0.0425152749191084,
+      "fit_cost_cents": 21243085,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9589189555322247,
+        "review_share": 0.005430058364660593,
+        "decline_share": 0.035650986103114665,
+        "fraud_stopped_share": 0.579630230295167,
+        "fraud_amount_stopped_share": 0.5280468376650349,
+        "false_declines": 1465,
+        "cost_cents": 28215757,
+        "cost_per_1000_cents": 318531
+      }
+    },
+    {
+      "scenario": "base",
+      "capacity": 0.005,
+      "model": "lightgbm_pp",
+      "t_review": 0.008262545994207709,
+      "t_decline": 0.011766676045924237,
+      "fit_cost_cents": 21680650,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9556564048723767,
+        "review_share": 0.005001072464749777,
+        "decline_share": 0.039342522662873525,
+        "fraud_stopped_share": 0.5926046059033409,
+        "fraud_amount_stopped_share": 0.5392825187659556,
+        "false_declines": 1743,
+        "cost_cents": 28391183,
+        "cost_per_1000_cents": 320511
+      }
+    },
+    {
+      "scenario": "base",
+      "capacity": 0.005,
+      "model": "gbdt_mean_pp",
+      "t_review": 0.03357666004831934,
+      "t_decline": 0.043943388262832915,
+      "fit_cost_cents": 21702231,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9591673157900679,
+        "review_share": 0.005384901954143665,
+        "decline_share": 0.035447782255788485,
+        "fraud_stopped_share": 0.5682776516380149,
+        "fraud_amount_stopped_share": 0.5102035444938184,
+        "false_declines": 1477,
+        "cost_cents": 28918204,
+        "cost_per_1000_cents": 326461
       }
     },
     {
       "scenario": "base",
       "capacity": 0.005,
       "model": "lightgbm_expected_cost",
-      "min_review_gain_cents": 5084.228187919463,
+      "min_review_gain_cents": 4893.939393939395,
       "test": {
         "rows": 88581,
-        "approve_share": 0.9626443593998713,
-        "review_share": 0.006412210293403778,
-        "decline_share": 0.030943430306724917,
-        "fraud_stopped_share": 0.5306519623743108,
-        "fraud_amount_stopped_share": 0.5958461388614914,
-        "false_declines": 1192,
-        "cost_cents": 23891201,
-        "cost_per_1000_cents": 269710
+        "approve_share": 0.9616734965737573,
+        "review_share": 0.00636705388288685,
+        "decline_share": 0.0319594495433558,
+        "fraud_stopped_share": 0.5257865715212455,
+        "fraud_amount_stopped_share": 0.5870086900919442,
+        "false_declines": 1300,
+        "cost_cents": 24739846,
+        "cost_per_1000_cents": 279291
       },
       "test_slices": [
         {
           "slice": 1,
-          "review_share": 0.006276528492730064,
-          "decline_share": 0.02962160209518649,
-          "cost_per_1000_cents": 263236
+          "review_share": 0.00600559920527409,
+          "decline_share": 0.030479544838797074,
+          "cost_per_1000_cents": 263631
         },
         {
           "slice": 2,
-          "review_share": 0.005238202754572138,
-          "decline_share": 0.027952133664484083,
-          "cost_per_1000_cents": 226469
+          "review_share": 0.005418830435764281,
+          "decline_share": 0.030751862722962296,
+          "cost_per_1000_cents": 238211
         },
         {
           "slice": 3,
           "review_share": 0.006999322646195529,
-          "decline_share": 0.03120343192594265,
-          "cost_per_1000_cents": 287265
+          "decline_share": 0.03034545044027997,
+          "cost_per_1000_cents": 303773
         },
         {
           "slice": 4,
-          "review_share": 0.007134793407089637,
-          "decline_share": 0.03499661323097765,
-          "cost_per_1000_cents": 301872
+          "review_share": 0.007044479566493565,
+          "decline_share": 0.036261006999322644,
+          "cost_per_1000_cents": 311548
         }
       ]
     },
@@ -204,65 +304,65 @@
       "scenario": "base",
       "capacity": 0.01,
       "model": "baseline",
-      "t_review": 0.40119041491759827,
-      "t_decline": 0.499663469998031,
-      "fit_cost_cents": 37531526,
+      "t_review": 0.423843361324039,
+      "t_decline": 0.5251399223018823,
+      "fit_cost_cents": 34920456,
       "decline_at_bound": false,
       "test": {
         "rows": 88581,
-        "approve_share": 0.9413305336358813,
-        "review_share": 0.014833880854810851,
-        "decline_share": 0.04383558550930786,
-        "fraud_stopped_share": 0.47810574116120663,
-        "fraud_amount_stopped_share": 0.3745878640410974,
-        "false_declines": 2592,
-        "cost_cents": 39265366,
-        "cost_per_1000_cents": 443271
+        "approve_share": 0.9543920253779027,
+        "review_share": 0.012564771226335219,
+        "decline_share": 0.03304320339576207,
+        "fraud_stopped_share": 0.4674018812844632,
+        "fraud_amount_stopped_share": 0.3671990904421254,
+        "false_declines": 1688,
+        "cost_cents": 36662280,
+        "cost_per_1000_cents": 413884
       }
     },
     {
       "scenario": "base",
       "capacity": 0.01,
       "model": "lightgbm",
-      "t_review": 0.008786496631761311,
-      "t_decline": 0.021907977452990304,
-      "fit_cost_cents": 20496217,
+      "t_review": 0.004882661055999024,
+      "t_decline": 0.009593947636593896,
+      "fit_cost_cents": 20397426,
       "decline_at_bound": false,
       "test": {
         "rows": 88581,
-        "approve_share": 0.956107968977546,
-        "review_share": 0.011435860963412018,
-        "decline_share": 0.03245617005904201,
-        "fraud_stopped_share": 0.6065520596821278,
-        "fraud_amount_stopped_share": 0.5404621612587067,
-        "false_declines": 1215,
-        "cost_cents": 26685813,
-        "cost_per_1000_cents": 301259
+        "approve_share": 0.9492216163737145,
+        "review_share": 0.011074609679276594,
+        "decline_share": 0.039703773947008955,
+        "fraud_stopped_share": 0.6263379824845929,
+        "fraud_amount_stopped_share": 0.5837136253829202,
+        "false_declines": 1741,
+        "cost_cents": 26832445,
+        "cost_per_1000_cents": 302914
       },
       "test_slices": [
         {
           "slice": 1,
-          "review_share": 0.010882326379481623,
-          "decline_share": 0.0305698546012824,
-          "cost_per_1000_cents": 301525
+          "review_share": 0.010701706854510972,
+          "decline_share": 0.03738824166892441,
+          "cost_per_1000_cents": 297252
         },
         {
           "slice": 2,
-          "review_share": 0.012960036125536239,
-          "decline_share": 0.029487468954617294,
-          "cost_per_1000_cents": 233968
+          "review_share": 0.01201174079927749,
+          "decline_share": 0.0398735606231655,
+          "cost_per_1000_cents": 245988
         },
         {
           "slice": 3,
-          "review_share": 0.010521562429442312,
-          "decline_share": 0.033280650259652295,
-          "cost_per_1000_cents": 323016
+          "review_share": 0.009753894784375706,
+          "decline_share": 0.039331677579589074,
+          "cost_per_1000_cents": 333771
         },
         {
           "slice": 4,
-          "review_share": 0.01137954391510499,
-          "decline_share": 0.03648679160081283,
-          "cost_per_1000_cents": 346526
+          "review_share": 0.011831113118085346,
+          "decline_share": 0.042221720478663356,
+          "cost_per_1000_cents": 334645
         }
       ]
     },
@@ -270,937 +370,2037 @@
       "scenario": "base",
       "capacity": 0.01,
       "model": "mlp",
-      "t_review": 0.5052953610746246,
-      "t_decline": 0.6790746188635732,
-      "fit_cost_cents": 31952174,
+      "t_review": 0.33220265067258287,
+      "t_decline": 0.4167300334202661,
+      "fit_cost_cents": 31181873,
       "decline_at_bound": false,
       "test": {
         "rows": 88581,
-        "approve_share": 0.9572820356509861,
-        "review_share": 0.014777435341664692,
-        "decline_share": 0.027940529007349207,
-        "fraud_stopped_share": 0.47486214725916315,
-        "fraud_amount_stopped_share": 0.40812753384000516,
-        "false_declines": 1241,
-        "cost_cents": 33388398,
-        "cost_per_1000_cents": 376925
+        "approve_share": 0.9409467041464874,
+        "review_share": 0.01302762443413373,
+        "decline_share": 0.046025671419378876,
+        "fraud_stopped_share": 0.544923775543302,
+        "fraud_amount_stopped_share": 0.48344399220473877,
+        "false_declines": 2540,
+        "cost_cents": 34744005,
+        "cost_per_1000_cents": 392229
+      }
+    },
+    {
+      "scenario": "base",
+      "capacity": 0.01,
+      "model": "xgboost",
+      "t_review": 0.0075792246498167515,
+      "t_decline": 0.014143343083560467,
+      "fit_cost_cents": 20690925,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9508924035628408,
+        "review_share": 0.01139070455289509,
+        "decline_share": 0.03771689188426412,
+        "fraud_stopped_share": 0.6195264352903016,
+        "fraud_amount_stopped_share": 0.5714761095191699,
+        "false_declines": 1597,
+        "cost_cents": 26898370,
+        "cost_per_1000_cents": 303658
+      }
+    },
+    {
+      "scenario": "base",
+      "capacity": 0.01,
+      "model": "catboost",
+      "t_review": 0.0801538577758563,
+      "t_decline": 0.1286543866137106,
+      "fit_cost_cents": 21917550,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9627459613235344,
+        "review_share": 0.010160192366308803,
+        "decline_share": 0.027093846310156804,
+        "fraud_stopped_share": 0.5371391501783976,
+        "fraud_amount_stopped_share": 0.5022899080293244,
+        "false_declines": 944,
+        "cost_cents": 27588854,
+        "cost_per_1000_cents": 311453
+      }
+    },
+    {
+      "scenario": "base",
+      "capacity": 0.01,
+      "model": "gbdt_mean",
+      "t_review": 0.03292239613982921,
+      "t_decline": 0.059187872713520585,
+      "fit_cost_cents": 20133134,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9589754010453709,
+        "review_share": 0.010905273139838115,
+        "decline_share": 0.030119325814790984,
+        "fraud_stopped_share": 0.579630230295167,
+        "fraud_amount_stopped_share": 0.5280468376650349,
+        "false_declines": 1085,
+        "cost_cents": 26870305,
+        "cost_per_1000_cents": 303342
+      }
+    },
+    {
+      "scenario": "base",
+      "capacity": 0.01,
+      "model": "lightgbm_pp",
+      "t_review": 0.008304332873377568,
+      "t_decline": 0.018811803334067182,
+      "fit_cost_cents": 20528456,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.955724139488152,
+        "review_share": 0.010227926982084194,
+        "decline_share": 0.03404793352976372,
+        "fraud_stopped_share": 0.5916315277327279,
+        "fraud_amount_stopped_share": 0.537851539191017,
+        "false_declines": 1380,
+        "cost_cents": 27285807,
+        "cost_per_1000_cents": 308032
+      }
+    },
+    {
+      "scenario": "base",
+      "capacity": 0.01,
+      "model": "gbdt_mean_pp",
+      "t_review": 0.03363514269506447,
+      "t_decline": 0.06255785261623872,
+      "fit_cost_cents": 20517359,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9592011830979555,
+        "review_share": 0.011142344295051987,
+        "decline_share": 0.02965647260699247,
+        "fraud_stopped_share": 0.5679532922478105,
+        "fraud_amount_stopped_share": 0.5100576782722659,
+        "false_declines": 1063,
+        "cost_cents": 27542315,
+        "cost_per_1000_cents": 310928
       }
     },
     {
       "scenario": "base",
       "capacity": 0.01,
       "model": "lightgbm_expected_cost",
-      "min_review_gain_cents": 3426.324503311259,
+      "min_review_gain_cents": 3352.459016393443,
       "test": {
         "rows": 88581,
-        "approve_share": 0.959855951050451,
-        "review_share": 0.011435860963412018,
-        "decline_share": 0.02870818798613698,
-        "fraud_stopped_share": 0.536490431397989,
-        "fraud_amount_stopped_share": 0.6196807859348676,
-        "false_declines": 1038,
-        "cost_cents": 21966416,
-        "cost_per_1000_cents": 247981
-      },
-      "test_slices": [
-        {
-          "slice": 1,
-          "review_share": 0.010566242210782985,
-          "decline_share": 0.027950871489207982,
-          "cost_per_1000_cents": 242732
-        },
-        {
-          "slice": 2,
-          "review_share": 0.010115150146759991,
-          "decline_share": 0.025649130729284264,
-          "cost_per_1000_cents": 211410
-        },
-        {
-          "slice": 3,
-          "review_share": 0.012869722284940167,
-          "decline_share": 0.02849401670806051,
-          "cost_per_1000_cents": 257103
-        },
-        {
-          "slice": 4,
-          "review_share": 0.012192368480469631,
-          "decline_share": 0.03273876721607586,
-          "cost_per_1000_cents": 280680
-        }
-      ]
-    },
-    {
-      "scenario": "base",
-      "capacity": 0.02,
-      "model": "baseline",
-      "t_review": 0.33358177197473377,
-      "t_decline": 0.499663469998031,
-      "fit_cost_cents": 35436126,
-      "decline_at_bound": false,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.9277045867623983,
-        "review_share": 0.028459827728293877,
-        "decline_share": 0.04383558550930786,
-        "fraud_stopped_share": 0.5202724618877717,
-        "fraud_amount_stopped_share": 0.4198543688679491,
-        "false_declines": 2592,
-        "cost_cents": 37743113,
-        "cost_per_1000_cents": 426086
-      }
-    },
-    {
-      "scenario": "base",
-      "capacity": 0.02,
-      "model": "lightgbm",
-      "t_review": 0.005910445032019171,
-      "t_decline": 0.036525809915866375,
-      "fit_cost_cents": 18607494,
-      "decline_at_bound": false,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.9495490003499621,
-        "review_share": 0.022341134103250133,
-        "decline_share": 0.028109865546787686,
-        "fraud_stopped_share": 0.6373662017515407,
-        "fraud_amount_stopped_share": 0.5786634386720271,
-        "false_declines": 937,
-        "cost_cents": 24305958,
-        "cost_per_1000_cents": 274392
-      },
-      "test_slices": [
-        {
-          "slice": 1,
-          "review_share": 0.02167434299647792,
-          "decline_share": 0.02614467623950149,
-          "cost_per_1000_cents": 278731
-        },
-        {
-          "slice": 2,
-          "review_share": 0.023888010837660872,
-          "decline_share": 0.02524271844660194,
-          "cost_per_1000_cents": 214317
-        },
-        {
-          "slice": 3,
-          "review_share": 0.021268909460374803,
-          "decline_share": 0.029035899751636937,
-          "cost_per_1000_cents": 299214
-        },
-        {
-          "slice": 4,
-          "review_share": 0.0225333032287198,
-          "decline_share": 0.03201625649130729,
-          "cost_per_1000_cents": 305308
-        }
-      ]
-    },
-    {
-      "scenario": "base",
-      "capacity": 0.02,
-      "model": "mlp",
-      "t_review": 0.3531313693308256,
-      "t_decline": 0.5544712114830104,
-      "fit_cost_cents": 29698924,
-      "decline_at_bound": false,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.9355166457818268,
-        "review_share": 0.026698727718133686,
-        "decline_share": 0.03778462650003951,
-        "fraud_stopped_share": 0.5488160882257541,
-        "fraud_amount_stopped_share": 0.513993851642937,
-        "false_declines": 1958,
-        "cost_cents": 31807610,
-        "cost_per_1000_cents": 359079
-      }
-    },
-    {
-      "scenario": "base",
-      "capacity": 0.02,
-      "model": "lightgbm_expected_cost",
-      "min_review_gain_cents": 2065.789473684211,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.9536582337070026,
-        "review_share": 0.02159605332972082,
-        "decline_share": 0.02474571296327655,
-        "fraud_stopped_share": 0.5517353227375933,
-        "fraud_amount_stopped_share": 0.6778492751769037,
-        "false_declines": 768,
-        "cost_cents": 18448272,
-        "cost_per_1000_cents": 208264
-      },
-      "test_slices": [
-        {
-          "slice": 1,
-          "review_share": 0.019687528221800775,
-          "decline_share": 0.02442879075228032,
-          "cost_per_1000_cents": 214521
-        },
-        {
-          "slice": 2,
-          "review_share": 0.020185143373221946,
-          "decline_share": 0.021855949424249267,
-          "cost_per_1000_cents": 172019
-        },
-        {
-          "slice": 3,
-          "review_share": 0.022307518627229624,
-          "decline_share": 0.024791149243621587,
-          "cost_per_1000_cents": 214411
-        },
-        {
-          "slice": 4,
-          "review_share": 0.024204109279747123,
-          "decline_share": 0.027906976744186046,
-          "cost_per_1000_cents": 232106
-        }
-      ]
-    },
-    {
-      "scenario": "base",
-      "capacity": 0.05,
-      "model": "baseline",
-      "t_review": 0.25077796967962696,
-      "t_decline": 0.694411541246261,
-      "fit_cost_cents": 30133869,
-      "decline_at_bound": false,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.9033878596990326,
-        "review_share": 0.07083911899843082,
-        "decline_share": 0.025773021302536663,
-        "fraud_stopped_share": 0.5799545896853714,
-        "fraud_amount_stopped_share": 0.5111317434326874,
-        "false_declines": 1267,
-        "cost_cents": 30283574,
-        "cost_per_1000_cents": 341874
-      }
-    },
-    {
-      "scenario": "base",
-      "capacity": 0.05,
-      "model": "lightgbm",
-      "t_review": 0.002131805774931369,
-      "t_decline": 0.1867563052724161,
-      "fit_cost_cents": 14737940,
-      "decline_at_bound": false,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.9251984059787087,
-        "review_share": 0.0565471150698231,
-        "decline_share": 0.01825447895146815,
-        "fraud_stopped_share": 0.7087252675964969,
-        "fraud_amount_stopped_share": 0.6667558402599204,
-        "false_declines": 362,
-        "cost_cents": 19372914,
-        "cost_per_1000_cents": 218703
-      },
-      "test_slices": [
-        {
-          "slice": 1,
-          "review_share": 0.05251512688521629,
-          "decline_share": 0.01742978415966766,
-          "cost_per_1000_cents": 216262
-        },
-        {
-          "slice": 2,
-          "review_share": 0.0597426055543012,
-          "decline_share": 0.015714608263716415,
-          "cost_per_1000_cents": 174468
-        },
-        {
-          "slice": 3,
-          "review_share": 0.05454955972002709,
-          "decline_share": 0.018830435764280878,
-          "cost_per_1000_cents": 240113
-        },
-        {
-          "slice": 4,
-          "review_share": 0.05938135019191691,
-          "decline_share": 0.021043124858884623,
-          "cost_per_1000_cents": 243969
-        }
-      ]
-    },
-    {
-      "scenario": "base",
-      "capacity": 0.05,
-      "model": "mlp",
-      "t_review": 0.26495820726045005,
-      "t_decline": 0.7890032796608968,
-      "fit_cost_cents": 24205858,
-      "decline_at_bound": false,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.913390004628532,
-        "review_share": 0.06575902281527642,
-        "decline_share": 0.02085097255619151,
-        "fraud_stopped_share": 0.6104443723645799,
-        "fraud_amount_stopped_share": 0.587162562984928,
-        "false_declines": 778,
-        "cost_cents": 25336722,
-        "cost_per_1000_cents": 286029
-      }
-    },
-    {
-      "scenario": "base",
-      "capacity": 0.05,
-      "model": "lightgbm_expected_cost",
-      "min_review_gain_cents": 682.4701195219126,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.9281109944570506,
-        "review_share": 0.05568914327000147,
-        "decline_share": 0.016199862272947924,
-        "fraud_stopped_share": 0.6133636068764191,
-        "fraud_amount_stopped_share": 0.765531782035065,
-        "false_declines": 280,
-        "cost_cents": 14234208,
-        "cost_per_1000_cents": 160691
-      },
-      "test_slices": [
-        {
-          "slice": 1,
-          "review_share": 0.05423101237243746,
-          "decline_share": 0.01571389867244649,
-          "cost_per_1000_cents": 162746
-        },
-        {
-          "slice": 2,
-          "review_share": 0.053827048995258524,
-          "decline_share": 0.014134116053285167,
-          "cost_per_1000_cents": 148106
-        },
-        {
-          "slice": 3,
-          "review_share": 0.05269812598780763,
-          "decline_share": 0.01693384511176338,
-          "cost_per_1000_cents": 176303
-        },
-        {
-          "slice": 4,
-          "review_share": 0.06200045156920298,
-          "decline_share": 0.018017611198916234,
-          "cost_per_1000_cents": 155611
-        }
-      ]
-    },
-    {
-      "scenario": "fraud_heavy",
-      "capacity": 0.005,
-      "model": "baseline",
-      "t_review": 0.11252370007433571,
-      "t_decline": 0.11729766350543872,
-      "fit_cost_cents": 33195735,
-      "decline_at_bound": false,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.8110317110892855,
-        "review_share": 0.005430058364660593,
-        "decline_share": 0.1835382305460539,
-        "fraud_stopped_share": 0.7100227051573142,
-        "fraud_amount_stopped_share": 0.6880840797602462,
-        "false_declines": 14085,
-        "cost_cents": 37541619,
-        "cost_per_1000_cents": 423811
-      }
-    },
-    {
-      "scenario": "fraud_heavy",
-      "capacity": 0.005,
-      "model": "lightgbm",
-      "t_review": 0.0016217390364998802,
-      "t_decline": 0.0019163123264517065,
-      "fit_cost_cents": 18742636,
-      "decline_at_bound": false,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.9156591142570077,
-        "review_share": 0.0061638500355606736,
-        "decline_share": 0.07817703570743162,
-        "fraud_stopped_share": 0.727538112228349,
-        "fraud_amount_stopped_share": 0.6859338838885286,
-        "false_declines": 4719,
-        "cost_cents": 24952638,
-        "cost_per_1000_cents": 281693
-      }
-    },
-    {
-      "scenario": "fraud_heavy",
-      "capacity": 0.005,
-      "model": "mlp",
-      "t_review": 0.13438661897820353,
-      "t_decline": 0.14004715792742256,
-      "fit_cost_cents": 29058786,
-      "decline_at_bound": false,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.8442668292297445,
-        "review_share": 0.005520371185694449,
-        "decline_share": 0.15021279958456102,
-        "fraud_stopped_share": 0.7278624716185533,
-        "fraud_amount_stopped_share": 0.7348653360913193,
-        "false_declines": 11087,
-        "cost_cents": 32209126,
-        "cost_per_1000_cents": 363612
-      }
-    },
-    {
-      "scenario": "fraud_heavy",
-      "capacity": 0.005,
-      "model": "lightgbm_expected_cost",
-      "min_review_gain_cents": 3196.797736916548,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.9247016854630226,
-        "review_share": 0.006615414140729954,
-        "decline_share": 0.0686829003962475,
-        "fraud_stopped_share": 0.6892637041842361,
-        "fraud_amount_stopped_share": 0.7293739945611704,
-        "false_declines": 4012,
-        "cost_cents": 21250121,
-        "cost_per_1000_cents": 239895
-      }
-    },
-    {
-      "scenario": "fraud_heavy",
-      "capacity": 0.01,
-      "model": "baseline",
-      "t_review": 0.11249877627176992,
-      "t_decline": 0.12260733159476175,
-      "fit_cost_cents": 32870103,
-      "decline_at_bound": false,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.8110204219866562,
-        "review_share": 0.011593908400221266,
-        "decline_share": 0.17738566961312247,
-        "fraud_stopped_share": 0.7100227051573142,
-        "fraud_amount_stopped_share": 0.6880840797602462,
-        "false_declines": 13570,
-        "cost_cents": 37135553,
-        "cost_per_1000_cents": 419227
-      }
-    },
-    {
-      "scenario": "fraud_heavy",
-      "capacity": 0.01,
-      "model": "lightgbm",
-      "t_review": 0.0016217390364998802,
-      "t_decline": 0.0022699263636691185,
-      "fit_cost_cents": 18410002,
-      "decline_at_bound": false,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.9156591142570077,
-        "review_share": 0.011514884681816643,
-        "decline_share": 0.07282600106117565,
-        "fraud_stopped_share": 0.727538112228349,
-        "fraud_amount_stopped_share": 0.6859338838885286,
-        "false_declines": 4279,
-        "cost_cents": 24561184,
-        "cost_per_1000_cents": 277274
-      }
-    },
-    {
-      "scenario": "fraud_heavy",
-      "capacity": 0.01,
-      "model": "mlp",
-      "t_review": 0.13435288680084825,
-      "t_decline": 0.1468264168547011,
-      "fit_cost_cents": 28675087,
-      "decline_at_bound": false,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.8442216728192276,
-        "review_share": 0.011029453268759667,
-        "decline_share": 0.14474887391201274,
-        "fraud_stopped_share": 0.7278624716185533,
-        "fraud_amount_stopped_share": 0.7348653360913193,
-        "false_declines": 10621,
-        "cost_cents": 31710560,
-        "cost_per_1000_cents": 357984
-      }
-    },
-    {
-      "scenario": "fraud_heavy",
-      "capacity": 0.01,
-      "model": "lightgbm_expected_cost",
-      "min_review_gain_cents": 2097.6000000000004,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.9222858175003669,
-        "review_share": 0.012022894300132083,
-        "decline_share": 0.06569128819950103,
-        "fraud_stopped_share": 0.6925072980862796,
-        "fraud_amount_stopped_share": 0.7544713107547186,
-        "false_declines": 3799,
-        "cost_cents": 19299948,
-        "cost_per_1000_cents": 217879
-      }
-    },
-    {
-      "scenario": "fraud_heavy",
-      "capacity": 0.02,
-      "model": "baseline",
-      "t_review": 0.11045544742218318,
-      "t_decline": 0.1316501389263785,
-      "fit_cost_cents": 32233905,
-      "decline_at_bound": false,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.8084126392793037,
-        "review_share": 0.02333457513462255,
-        "decline_share": 0.16825278558607376,
-        "fraud_stopped_share": 0.7126175802789491,
-        "fraud_amount_stopped_share": 0.6901589149665515,
-        "false_declines": 12793,
-        "cost_cents": 36528804,
-        "cost_per_1000_cents": 412377
-      }
-    },
-    {
-      "scenario": "fraud_heavy",
-      "capacity": 0.02,
-      "model": "lightgbm",
-      "t_review": 0.0013187496823837826,
-      "t_decline": 0.0025725494447381893,
-      "fit_cost_cents": 17681038,
-      "decline_at_bound": false,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.9074293584402976,
-        "review_share": 0.023311996929364084,
-        "decline_share": 0.06925864463033833,
-        "fraud_stopped_share": 0.7398637690561142,
-        "fraud_amount_stopped_share": 0.7051527487648325,
-        "false_declines": 3992,
-        "cost_cents": 23582173,
-        "cost_per_1000_cents": 266222
-      }
-    },
-    {
-      "scenario": "fraud_heavy",
-      "capacity": 0.02,
-      "model": "mlp",
-      "t_review": 0.1343392482076761,
-      "t_decline": 0.16357013082054317,
-      "fit_cost_cents": 27805048,
-      "decline_at_bound": false,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.8442216728192276,
-        "review_share": 0.023357153339881014,
-        "decline_share": 0.1324211738408914,
-        "fraud_stopped_share": 0.7278624716185533,
-        "fraud_amount_stopped_share": 0.7348653360913193,
-        "false_declines": 9595,
-        "cost_cents": 30715613,
-        "cost_per_1000_cents": 346752
-      }
-    },
-    {
-      "scenario": "fraud_heavy",
-      "capacity": 0.02,
-      "model": "lightgbm_expected_cost",
-      "min_review_gain_cents": 1241.318982158526,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.9175669726013479,
-        "review_share": 0.0223298450006209,
-        "decline_share": 0.06010318239803118,
-        "fraud_stopped_share": 0.6980214077197535,
-        "fraud_amount_stopped_share": 0.7854256348662262,
-        "false_declines": 3374,
-        "cost_cents": 16913757,
-        "cost_per_1000_cents": 190941
-      }
-    },
-    {
-      "scenario": "fraud_heavy",
-      "capacity": 0.05,
-      "model": "baseline",
-      "t_review": 0.11051403950498889,
-      "t_decline": 0.1756423614863055,
-      "fit_cost_cents": 30294565,
-      "decline_at_bound": false,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.8084803738950791,
-        "review_share": 0.05796954200110633,
-        "decline_share": 0.13355008410381458,
-        "fraud_stopped_share": 0.7122932208887447,
-        "fraud_amount_stopped_share": 0.6900332783669662,
-        "false_declines": 9860,
-        "cost_cents": 33839119,
-        "cost_per_1000_cents": 382013
-      }
-    },
-    {
-      "scenario": "fraud_heavy",
-      "capacity": 0.05,
-      "model": "lightgbm",
-      "t_review": 0.0013095908879464024,
-      "t_decline": 0.015698860657809177,
-      "fit_cost_cents": 15752683,
-      "decline_at_bound": false,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.9071358417719375,
-        "review_share": 0.056953522764475455,
-        "decline_share": 0.035910635463587,
-        "fraud_stopped_share": 0.7408368472267273,
-        "fraud_amount_stopped_share": 0.7089278943446452,
-        "false_declines": 1462,
-        "cost_cents": 20983839,
-        "cost_per_1000_cents": 236889
-      }
-    },
-    {
-      "scenario": "fraud_heavy",
-      "capacity": 0.05,
-      "model": "mlp",
-      "t_review": 0.1343392482076761,
-      "t_decline": 0.23479181163402457,
-      "fit_cost_cents": 25082422,
-      "decline_at_bound": false,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.8442216728192276,
-        "review_share": 0.05844368431153408,
-        "decline_share": 0.09733464286923832,
-        "fraud_stopped_share": 0.7278624716185533,
-        "fraud_amount_stopped_share": 0.7348653360913193,
-        "false_declines": 6674,
-        "cost_cents": 27746585,
-        "cost_per_1000_cents": 313234
-      }
-    },
-    {
-      "scenario": "fraud_heavy",
-      "capacity": 0.05,
-      "model": "lightgbm_expected_cost",
-      "min_review_gain_cents": 454.4736842105264,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.901852541741457,
-        "review_share": 0.05449249839130287,
-        "decline_share": 0.043654959867240155,
-        "fraud_stopped_share": 0.710671423937723,
-        "fraud_amount_stopped_share": 0.8241917233248691,
-        "false_declines": 2098,
-        "cost_cents": 14237615,
-        "cost_per_1000_cents": 160730
-      }
-    },
-    {
-      "scenario": "customer_heavy",
-      "capacity": 0.005,
-      "model": "baseline",
-      "t_review": 0.6551650291081418,
-      "t_decline": 0.7704316958390564,
-      "fit_cost_cents": 42365248,
-      "decline_at_bound": false,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.9713256793217507,
-        "review_share": 0.009121594924419458,
-        "decline_share": 0.01955272575382983,
-        "fraud_stopped_share": 0.34965942264028543,
-        "fraud_amount_stopped_share": 0.2389662850564975,
-        "false_declines": 845,
-        "cost_cents": 42760157,
-        "cost_per_1000_cents": 482724
-      }
-    },
-    {
-      "scenario": "customer_heavy",
-      "capacity": 0.005,
-      "model": "lightgbm",
-      "t_review": 0.03221316240604247,
-      "t_decline": 0.07414850361597004,
-      "fit_cost_cents": 25841286,
-      "decline_at_bound": false,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.9709305607297276,
-        "review_share": 0.005509082083065217,
-        "decline_share": 0.023560357187207188,
-        "fraud_stopped_share": 0.512163477132663,
-        "fraud_amount_stopped_share": 0.4162651228668449,
-        "false_declines": 646,
-        "cost_cents": 33342185,
-        "cost_per_1000_cents": 376403
-      }
-    },
-    {
-      "scenario": "customer_heavy",
-      "capacity": 0.005,
-      "model": "mlp",
-      "t_review": 0.6376208222761194,
-      "t_decline": 0.7442841153621154,
-      "fit_cost_cents": 37023823,
-      "decline_at_bound": false,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.9691694607195674,
-        "review_share": 0.007078267348528466,
-        "decline_share": 0.023752271931904132,
-        "fraud_stopped_share": 0.41453130068115474,
-        "fraud_amount_stopped_share": 0.32680815874708197,
-        "false_declines": 960,
-        "cost_cents": 40820948,
-        "cost_per_1000_cents": 460832
-      }
-    },
-    {
-      "scenario": "customer_heavy",
-      "capacity": 0.005,
-      "model": "lightgbm_expected_cost",
-      "min_review_gain_cents": 6821.029082774051,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.9732561158713494,
-        "review_share": 0.006096115419785281,
-        "decline_share": 0.02064776870886533,
-        "fraud_stopped_share": 0.45053519299383715,
-        "fraud_amount_stopped_share": 0.5216420967615611,
-        "false_declines": 551,
-        "cost_cents": 27540932,
-        "cost_per_1000_cents": 310912
-      }
-    },
-    {
-      "scenario": "customer_heavy",
-      "capacity": 0.01,
-      "model": "baseline",
-      "t_review": 0.5701773572811452,
-      "t_decline": 0.7704316958390564,
-      "fit_cost_cents": 40861901,
-      "decline_at_bound": false,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.9637168241496483,
-        "review_share": 0.016730450096521826,
-        "decline_share": 0.01955272575382983,
-        "fraud_stopped_share": 0.3863120337333766,
-        "fraud_amount_stopped_share": 0.2741333534124753,
-        "false_declines": 845,
-        "cost_cents": 41782682,
-        "cost_per_1000_cents": 471689
-      }
-    },
-    {
-      "scenario": "customer_heavy",
-      "capacity": 0.01,
-      "model": "lightgbm",
-      "t_review": 0.022217824980455898,
-      "t_decline": 0.11339535607926854,
-      "fit_cost_cents": 23854692,
-      "decline_at_bound": false,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.9676567209672503,
-        "review_share": 0.011322969937119698,
-        "decline_share": 0.021020309095629987,
-        "fraud_stopped_share": 0.5381122283490107,
-        "fraud_amount_stopped_share": 0.4469428335158755,
-        "false_declines": 510,
-        "cost_cents": 31130196,
-        "cost_per_1000_cents": 351432
-      }
-    },
-    {
-      "scenario": "customer_heavy",
-      "capacity": 0.01,
-      "model": "mlp",
-      "t_review": 0.5895318987823939,
-      "t_decline": 0.7890032796608968,
-      "fit_cost_cents": 35132552,
-      "decline_at_bound": false,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.9654666350571793,
-        "review_share": 0.013682392386629187,
-        "decline_share": 0.02085097255619151,
-        "fraud_stopped_share": 0.43074927019137205,
-        "fraud_amount_stopped_share": 0.34305691052617077,
-        "false_declines": 778,
-        "cost_cents": 38914655,
-        "cost_per_1000_cents": 439312
-      }
-    },
-    {
-      "scenario": "customer_heavy",
-      "capacity": 0.01,
-      "model": "lightgbm_expected_cost",
-      "min_review_gain_cents": 4270.923418872499,
-      "test": {
-        "rows": 88581,
-        "approve_share": 0.9702306363667152,
+        "approve_share": 0.9592463395084725,
         "review_share": 0.01116492250031045,
-        "decline_share": 0.01860444113297434,
-        "fraud_stopped_share": 0.4609146934803763,
-        "fraud_amount_stopped_share": 0.5587281044686638,
-        "false_declines": 414,
-        "cost_cents": 24742967,
-        "cost_per_1000_cents": 279326
-      }
+        "decline_share": 0.029588737991217078,
+        "fraud_stopped_share": 0.5332468374959455,
+        "fraud_amount_stopped_share": 0.6281020794390424,
+        "false_declines": 1138,
+        "cost_cents": 21982774,
+        "cost_per_1000_cents": 248166
+      },
+      "test_slices": [
+        {
+          "slice": 1,
+          "review_share": 0.010746861735753635,
+          "decline_share": 0.028221800776663957,
+          "cost_per_1000_cents": 240525
+        },
+        {
+          "slice": 2,
+          "review_share": 0.009528110182885527,
+          "decline_share": 0.02849401670806051,
+          "cost_per_1000_cents": 219793
+        },
+        {
+          "slice": 3,
+          "review_share": 0.011785956197787311,
+          "decline_share": 0.02808760442537819,
+          "cost_per_1000_cents": 260602
+        },
+        {
+          "slice": 4,
+          "review_share": 0.012598780763151953,
+          "decline_share": 0.03355159178144051,
+          "cost_per_1000_cents": 271743
+        }
+      ]
     },
     {
-      "scenario": "customer_heavy",
+      "scenario": "base",
       "capacity": 0.02,
       "model": "baseline",
-      "t_review": 0.4906823669369501,
-      "t_decline": 0.8862334361718451,
-      "fit_cost_cents": 38159552,
+      "t_review": 0.4015520680710607,
+      "t_decline": 0.636455030158993,
+      "fit_cost_cents": 32921107,
       "decline_at_bound": false,
       "test": {
         "rows": 88581,
-        "approve_share": 0.9550016369198813,
-        "review_share": 0.034126957248168346,
-        "decline_share": 0.010871405831950419,
-        "fraud_stopped_share": 0.42296464482646773,
-        "fraud_amount_stopped_share": 0.3113139079843507,
-        "false_declines": 293,
-        "cost_cents": 37367130,
-        "cost_per_1000_cents": 421841
+        "approve_share": 0.9508020907418069,
+        "review_share": 0.02560368476309818,
+        "decline_share": 0.023594224495094886,
+        "fraud_stopped_share": 0.4807006162828414,
+        "fraud_amount_stopped_share": 0.3858838294154802,
+        "false_declines": 1017,
+        "cost_cents": 33644574,
+        "cost_per_1000_cents": 379817
       }
     },
     {
-      "scenario": "customer_heavy",
+      "scenario": "base",
       "capacity": 0.02,
       "model": "lightgbm",
-      "t_review": 0.012022683613326634,
-      "t_decline": 0.3112559087400324,
-      "fit_cost_cents": 20785629,
+      "t_review": 0.005880846832973036,
+      "t_decline": 0.03917933932438894,
+      "fit_cost_cents": 18225762,
       "decline_at_bound": false,
       "test": {
         "rows": 88581,
-        "approve_share": 0.9605558754134634,
-        "review_share": 0.02362809180298258,
+        "approve_share": 0.9525293234440795,
+        "review_share": 0.02135898217450695,
+        "decline_share": 0.02611169438141362,
+        "fraud_stopped_share": 0.6146610444372365,
+        "fraud_amount_stopped_share": 0.5718343228883607,
+        "false_declines": 827,
+        "cost_cents": 24084799,
+        "cost_per_1000_cents": 271896
+      },
+      "test_slices": [
+        {
+          "slice": 1,
+          "review_share": 0.020455161202926037,
+          "decline_share": 0.024473945633522984,
+          "cost_per_1000_cents": 269849
+        },
+        {
+          "slice": 2,
+          "review_share": 0.02452020772183337,
+          "decline_share": 0.023842853917362836,
+          "cost_per_1000_cents": 205639
+        },
+        {
+          "slice": 3,
+          "review_share": 0.018920749604876948,
+          "decline_share": 0.02668773989613908,
+          "cost_per_1000_cents": 308912
+        },
+        {
+          "slice": 4,
+          "review_share": 0.021539850982163017,
+          "decline_share": 0.02944231203431926,
+          "cost_per_1000_cents": 303184
+        }
+      ]
+    },
+    {
+      "scenario": "base",
+      "capacity": 0.02,
+      "model": "mlp",
+      "t_review": 0.33237029582889077,
+      "t_decline": 0.5527043492065105,
+      "fit_cost_cents": 28761582,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9409805714543751,
+        "review_share": 0.025953646944604374,
+        "decline_share": 0.033065781601020534,
+        "fraud_stopped_share": 0.544923775543302,
+        "fraud_amount_stopped_share": 0.48344399220473877,
+        "false_declines": 1582,
+        "cost_cents": 31491548,
+        "cost_per_1000_cents": 355511
+      }
+    },
+    {
+      "scenario": "base",
+      "capacity": 0.02,
+      "model": "xgboost",
+      "t_review": 0.007563015446066856,
+      "t_decline": 0.0392073355615139,
+      "fit_cost_cents": 18409074,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9508472471523238,
+        "review_share": 0.022612072566351702,
+        "decline_share": 0.026540680281324436,
+        "fraud_stopped_share": 0.6195264352903016,
+        "fraud_amount_stopped_share": 0.5714761095191699,
+        "false_declines": 846,
+        "cost_cents": 24271726,
+        "cost_per_1000_cents": 274006
+      }
+    },
+    {
+      "scenario": "base",
+      "capacity": 0.02,
+      "model": "catboost",
+      "t_review": 0.06935416434117396,
+      "t_decline": 0.20800270591883865,
+      "fit_cost_cents": 20132269,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9585125478375723,
+        "review_share": 0.02187828089545162,
+        "decline_share": 0.019609171266975988,
+        "fraud_stopped_share": 0.5530327602984106,
+        "fraud_amount_stopped_share": 0.5138196639506305,
+        "false_declines": 483,
+        "cost_cents": 25609533,
+        "cost_per_1000_cents": 289109
+      }
+    },
+    {
+      "scenario": "base",
+      "capacity": 0.02,
+      "model": "gbdt_mean",
+      "t_review": 0.030303036961556607,
+      "t_decline": 0.1321872226769192,
+      "fit_cost_cents": 18220253,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.95693207346948,
+        "review_share": 0.022262110384845508,
+        "decline_share": 0.02080581614567458,
+        "fraud_stopped_share": 0.5893610120012974,
+        "fraud_amount_stopped_share": 0.538656678145309,
+        "false_declines": 488,
+        "cost_cents": 24435540,
+        "cost_per_1000_cents": 275855
+      }
+    },
+    {
+      "scenario": "base",
+      "capacity": 0.02,
+      "model": "lightgbm_pp",
+      "t_review": 0.006021587468736151,
+      "t_decline": 0.03519456944629715,
+      "fit_cost_cents": 18395665,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9499666971472438,
+        "review_share": 0.0217653898691593,
+        "decline_share": 0.028267912983596932,
+        "fraud_stopped_share": 0.618877716509893,
+        "fraud_amount_stopped_share": 0.5753078767461518,
+        "false_declines": 1003,
+        "cost_cents": 24595870,
+        "cost_per_1000_cents": 277665
+      }
+    },
+    {
+      "scenario": "base",
+      "capacity": 0.02,
+      "model": "gbdt_mean_pp",
+      "t_review": 0.0266982230503482,
+      "t_decline": 0.08871280678438052,
+      "fit_cost_cents": 18680640,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9529018638308441,
+        "review_share": 0.022250821282216275,
+        "decline_share": 0.02484731488693964,
+        "fraud_stopped_share": 0.5994161530976322,
+        "fraud_amount_stopped_share": 0.5650367227262852,
+        "false_declines": 726,
+        "cost_cents": 24013646,
+        "cost_per_1000_cents": 271093
+      }
+    },
+    {
+      "scenario": "base",
+      "capacity": 0.02,
+      "model": "lightgbm_expected_cost",
+      "min_review_gain_cents": 2197.6744186046517,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9549677696119936,
+        "review_share": 0.02046714306679762,
+        "decline_share": 0.024565087321208837,
+        "fraud_stopped_share": 0.5429776192020759,
+        "fraud_amount_stopped_share": 0.6794810603677899,
+        "false_declines": 766,
+        "cost_cents": 18358783,
+        "cost_per_1000_cents": 207254
+      },
+      "test_slices": [
+        {
+          "slice": 1,
+          "review_share": 0.01937144405310214,
+          "decline_share": 0.02420301634606701,
+          "cost_per_1000_cents": 210166
+        },
+        {
+          "slice": 2,
+          "review_share": 0.019327161887559268,
+          "decline_share": 0.02275908783020998,
+          "cost_per_1000_cents": 186743
+        },
+        {
+          "slice": 3,
+          "review_share": 0.019688417249943555,
+          "decline_share": 0.023662226236170692,
+          "cost_per_1000_cents": 228730
+        },
+        {
+          "slice": 4,
+          "review_share": 0.023481598554978552,
+          "decline_share": 0.027636035222397833,
+          "cost_per_1000_cents": 203378
+        }
+      ]
+    },
+    {
+      "scenario": "base",
+      "capacity": 0.05,
+      "model": "baseline",
+      "t_review": 0.26988211841471904,
+      "t_decline": 0.7918364749219468,
+      "fit_cost_cents": 27324103,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9208859687743421,
+        "review_share": 0.06540906063377022,
+        "decline_share": 0.01370497059188765,
+        "fraud_stopped_share": 0.5763866363931236,
+        "fraud_amount_stopped_share": 0.5039202452051643,
+        "false_declines": 411,
+        "cost_cents": 27510327,
+        "cost_per_1000_cents": 310567
+      }
+    },
+    {
+      "scenario": "base",
+      "capacity": 0.05,
+      "model": "lightgbm",
+      "t_review": 0.0024950564463843018,
+      "t_decline": 0.5100480789763305,
+      "fit_cost_cents": 14800964,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9331346451270589,
+        "review_share": 0.054052223388762824,
+        "decline_share": 0.012813131484178323,
+        "fraud_stopped_share": 0.6740188128446318,
+        "fraud_amount_stopped_share": 0.6368046711602549,
+        "false_declines": 181,
+        "cost_cents": 19971771,
+        "cost_per_1000_cents": 225463
+      },
+      "test_slices": [
+        {
+          "slice": 1,
+          "review_share": 0.050618621873024475,
+          "decline_share": 0.01295945091664409,
+          "cost_per_1000_cents": 228237
+        },
+        {
+          "slice": 2,
+          "review_share": 0.05703319033641906,
+          "decline_share": 0.011785956197787311,
+          "cost_per_1000_cents": 180868
+        },
+        {
+          "slice": 3,
+          "review_share": 0.05161435990065478,
+          "decline_share": 0.012282682321065703,
+          "cost_per_1000_cents": 250783
+        },
+        {
+          "slice": 4,
+          "review_share": 0.05694287649582298,
+          "decline_share": 0.014224429893881237,
+          "cost_per_1000_cents": 241966
+        }
+      ]
+    },
+    {
+      "scenario": "base",
+      "capacity": 0.05,
+      "model": "mlp",
+      "t_review": 0.26199026522565394,
+      "t_decline": 0.9294004007061342,
+      "fit_cost_cents": 23340378,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.925311297005001,
+        "review_share": 0.06406565742089161,
+        "decline_share": 0.010623045574107315,
+        "fraud_stopped_share": 0.5877392150502757,
+        "fraud_amount_stopped_share": 0.5357472326196564,
+        "false_declines": 250,
+        "cost_cents": 25508077,
+        "cost_per_1000_cents": 287963
+      }
+    },
+    {
+      "scenario": "base",
+      "capacity": 0.05,
+      "model": "xgboost",
+      "t_review": 0.0034814218524843454,
+      "t_decline": 0.372754842042923,
+      "fit_cost_cents": 14903888,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9290592790779061,
+        "review_share": 0.056682584301373885,
+        "decline_share": 0.014258136620720018,
+        "fraud_stopped_share": 0.6860201102821927,
+        "fraud_amount_stopped_share": 0.6674660064626615,
+        "false_declines": 193,
+        "cost_cents": 18724241,
+        "cost_per_1000_cents": 211380
+      }
+    },
+    {
+      "scenario": "base",
+      "capacity": 0.05,
+      "model": "catboost",
+      "t_review": 0.039625565535941196,
+      "t_decline": 0.335396041157411,
+      "fit_cost_cents": 15919691,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9346586739820052,
+        "review_share": 0.05039455413689166,
+        "decline_share": 0.01494677188110317,
+        "fraud_stopped_share": 0.6360687641907233,
+        "fraud_amount_stopped_share": 0.6204076468993164,
+        "false_declines": 275,
+        "cost_cents": 20966766,
+        "cost_per_1000_cents": 236696
+      }
+    },
+    {
+      "scenario": "base",
+      "capacity": 0.05,
+      "model": "gbdt_mean",
+      "t_review": 0.014537288704061088,
+      "t_decline": 0.1321872226769192,
+      "fit_cost_cents": 14824769,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9288222079226922,
+        "review_share": 0.050371975931633194,
+        "decline_share": 0.02080581614567458,
+        "fraud_stopped_share": 0.6756406097956535,
+        "fraud_amount_stopped_share": 0.6608213848313355,
+        "false_declines": 488,
+        "cost_cents": 19943583,
+        "cost_per_1000_cents": 225145
+      }
+    },
+    {
+      "scenario": "base",
+      "capacity": 0.05,
+      "model": "lightgbm_pp",
+      "t_review": 0.002683503134364181,
+      "t_decline": 0.41664147492420756,
+      "fit_cost_cents": 14999427,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9310235829353924,
+        "review_share": 0.055271446472719886,
+        "decline_share": 0.01370497059188765,
+        "fraud_stopped_share": 0.6743431722348362,
+        "fraud_amount_stopped_share": 0.6423216510744548,
+        "false_declines": 217,
+        "cost_cents": 19862000,
+        "cost_per_1000_cents": 224224
+      }
+    },
+    {
+      "scenario": "base",
+      "capacity": 0.05,
+      "model": "gbdt_mean_pp",
+      "t_review": 0.01626565008774032,
+      "t_decline": 0.28535545483265456,
+      "fit_cost_cents": 15234492,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9327959720481819,
+        "review_share": 0.051387995168264075,
         "decline_share": 0.015816032783554035,
-        "fraud_stopped_share": 0.5819007460265975,
-        "fraud_amount_stopped_share": 0.5068442986473112,
-        "false_declines": 261,
-        "cost_cents": 27141520,
-        "cost_per_1000_cents": 306403
+        "fraud_stopped_share": 0.6646123905287058,
+        "fraud_amount_stopped_share": 0.6458531894171053,
+        "false_declines": 267,
+        "cost_cents": 19708435,
+        "cost_per_1000_cents": 222491
+      }
+    },
+    {
+      "scenario": "base",
+      "capacity": 0.05,
+      "model": "lightgbm_expected_cost",
+      "min_review_gain_cents": 679.0557939914164,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9309897156275048,
+        "review_share": 0.05305878235739041,
+        "decline_share": 0.01595150201510482,
+        "fraud_stopped_share": 0.5974699967564061,
+        "fraud_amount_stopped_share": 0.7560906387573407,
+        "false_declines": 276,
+        "cost_cents": 14541588,
+        "cost_per_1000_cents": 164161
+      },
+      "test_slices": [
+        {
+          "slice": 1,
+          "review_share": 0.050979860922965775,
+          "decline_share": 0.01607513772238779,
+          "cost_per_1000_cents": 163958
+        },
+        {
+          "slice": 2,
+          "review_share": 0.052517498306615486,
+          "decline_share": 0.014269586814179273,
+          "cost_per_1000_cents": 150082
+        },
+        {
+          "slice": 3,
+          "review_share": 0.05093700609618424,
+          "decline_share": 0.01594039286520659,
+          "cost_per_1000_cents": 177793
+        },
+        {
+          "slice": 4,
+          "review_share": 0.05780085798148566,
+          "decline_share": 0.017520885075637843,
+          "cost_per_1000_cents": 164813
+        }
+      ]
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.005,
+      "model": "baseline",
+      "t_review": 0.1496088463973544,
+      "t_decline": 0.15608114627930378,
+      "fit_cost_cents": 30691638,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.8567525767376751,
+        "review_share": 0.005170409004188257,
+        "decline_share": 0.13807701425813662,
+        "fraud_stopped_share": 0.6821277975997405,
+        "fraud_amount_stopped_share": 0.6439307577943988,
+        "false_declines": 10150,
+        "cost_cents": 34547211,
+        "cost_per_1000_cents": 390007
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.005,
+      "model": "lightgbm",
+      "t_review": 0.002507107871363969,
+      "t_decline": 0.002975777810407004,
+      "fit_cost_cents": 19337568,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.933236247050722,
+        "review_share": 0.004741423104277441,
+        "decline_share": 0.06202232984500062,
+        "fraud_stopped_share": 0.6740188128446318,
+        "fraud_amount_stopped_share": 0.6368046711602549,
+        "false_declines": 3462,
+        "cost_cents": 25841151,
+        "cost_per_1000_cents": 291723
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.005,
+      "model": "mlp",
+      "t_review": 0.17786919499754414,
+      "t_decline": 0.18979560458151984,
+      "fit_cost_cents": 29008433,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.8944694686219392,
+        "review_share": 0.005960646188234497,
+        "decline_share": 0.09956988518982626,
+        "fraud_stopped_share": 0.6425559519948103,
+        "fraud_amount_stopped_share": 0.6188332073631224,
+        "false_declines": 6872,
+        "cost_cents": 31963848,
+        "cost_per_1000_cents": 360843
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.005,
+      "model": "xgboost",
+      "t_review": 0.0019001476466655731,
+      "t_decline": 0.0021174559369683266,
+      "fit_cost_cents": 18746200,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9031959449543355,
+        "review_share": 0.005317167338368273,
+        "decline_share": 0.09148688770729614,
+        "fraud_stopped_share": 0.7372688939344794,
+        "fraud_amount_stopped_share": 0.7166791827692683,
+        "false_declines": 5849,
+        "cost_cents": 24794578,
+        "cost_per_1000_cents": 279909
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.005,
+      "model": "catboost",
+      "t_review": 0.03561248329928478,
+      "t_decline": 0.03815103865018176,
+      "fit_cost_cents": 20618187,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9280206816360167,
+        "review_share": 0.004335015409625089,
+        "decline_share": 0.06764430295435815,
+        "fraud_stopped_share": 0.651638014920532,
+        "fraud_amount_stopped_share": 0.639675914641898,
+        "false_declines": 4013,
+        "cost_cents": 26769419,
+        "cost_per_1000_cents": 302203
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.005,
+      "model": "gbdt_mean",
+      "t_review": 0.013985089377443341,
+      "t_decline": 0.015270182188741663,
+      "fit_cost_cents": 18974517,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9265418091915874,
+        "review_share": 0.004876892335828225,
+        "decline_share": 0.06858129847258441,
+        "fraud_stopped_share": 0.6805060006487188,
+        "fraud_amount_stopped_share": 0.6684993781414207,
+        "false_declines": 4013,
+        "cost_cents": 25072604,
+        "cost_per_1000_cents": 283047
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.005,
+      "model": "lightgbm_pp",
+      "t_review": 0.0026823808767414653,
+      "t_decline": 0.003303956122995108,
+      "fit_cost_cents": 19432472,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9310235829353924,
+        "review_share": 0.005836466059312945,
+        "decline_share": 0.06313995100529458,
+        "fraud_stopped_share": 0.6743431722348362,
+        "fraud_amount_stopped_share": 0.6423216510744548,
+        "false_declines": 3558,
+        "cost_cents": 25659263,
+        "cost_per_1000_cents": 289670
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.005,
+      "model": "gbdt_mean_pp",
+      "t_review": 0.013984059794032304,
+      "t_decline": 0.015111227106240058,
+      "fit_cost_cents": 19298764,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9243065668709994,
+        "review_share": 0.004718844899018977,
+        "decline_share": 0.0709745882299816,
+        "fraud_stopped_share": 0.6847226727213753,
+        "fraud_amount_stopped_share": 0.6778915657339846,
+        "false_declines": 4214,
+        "cost_cents": 24717848,
+        "cost_per_1000_cents": 279042
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.005,
+      "model": "lightgbm_expected_cost",
+      "min_review_gain_cents": 3391.3953488372094,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.932604057303485,
+        "review_share": 0.006186428240819137,
+        "decline_share": 0.06120951445569592,
+        "fraud_stopped_share": 0.6548816088225754,
+        "fraud_amount_stopped_share": 0.7045635982901327,
+        "false_declines": 3456,
+        "cost_cents": 22061536,
+        "cost_per_1000_cents": 249055
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.01,
+      "model": "baseline",
+      "t_review": 0.1495769102287636,
+      "t_decline": 0.16365469556322249,
+      "fit_cost_cents": 30348194,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.8567299985324166,
+        "review_share": 0.011266524423973539,
+        "decline_share": 0.1320034770436098,
+        "fraud_stopped_share": 0.6821277975997405,
+        "fraud_amount_stopped_share": 0.6439307577943988,
+        "false_declines": 9637,
+        "cost_cents": 34086128,
+        "cost_per_1000_cents": 384802
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.01,
+      "model": "lightgbm",
+      "t_review": 0.0017848414196644043,
+      "t_decline": 0.0025419753079140178,
+      "fit_cost_cents": 18950629,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9224777322450638,
+        "review_share": 0.01105203147401813,
+        "decline_share": 0.06647023628091803,
+        "fraud_stopped_share": 0.6983457671099579,
+        "fraud_amount_stopped_share": 0.6664779917257865,
+        "false_declines": 3814,
+        "cost_cents": 24947751,
+        "cost_per_1000_cents": 281638
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.01,
+      "model": "mlp",
+      "t_review": 0.17786695057756674,
+      "t_decline": 0.20233066578943823,
+      "fit_cost_cents": 28606552,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.8944694686219392,
+        "review_share": 0.01201160519750285,
+        "decline_share": 0.0935189261805579,
+        "fraud_stopped_share": 0.6425559519948103,
+        "fraud_amount_stopped_share": 0.6188332073631224,
+        "false_declines": 6361,
+        "cost_cents": 31384557,
+        "cost_per_1000_cents": 354303
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.01,
+      "model": "xgboost",
+      "t_review": 0.001898562884889543,
+      "t_decline": 0.002408652799203992,
+      "fit_cost_cents": 18316991,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9030943430306725,
+        "review_share": 0.011345548142378162,
+        "decline_share": 0.08556010882694935,
+        "fraud_stopped_share": 0.7372688939344794,
+        "fraud_amount_stopped_share": 0.7166791827692683,
+        "false_declines": 5350,
+        "cost_cents": 24331640,
+        "cost_per_1000_cents": 274682
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.01,
+      "model": "catboost",
+      "t_review": 0.03561248329928478,
+      "t_decline": 0.04181362252184985,
+      "fit_cost_cents": 20217165,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9280206816360167,
+        "review_share": 0.009381244284891795,
+        "decline_share": 0.06259807407909146,
+        "fraud_stopped_share": 0.651638014920532,
+        "fraud_amount_stopped_share": 0.639675914641898,
+        "false_declines": 3612,
+        "cost_cents": 26398313,
+        "cost_per_1000_cents": 298013
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.01,
+      "model": "gbdt_mean",
+      "t_review": 0.013973569664175858,
+      "t_decline": 0.016875544521891505,
+      "fit_cost_cents": 18576861,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9264966527810704,
+        "review_share": 0.009652182747993362,
+        "decline_share": 0.06385116447093621,
+        "fraud_stopped_share": 0.6805060006487188,
+        "fraud_amount_stopped_share": 0.6684993781414207,
+        "false_declines": 3627,
+        "cost_cents": 24738078,
+        "cost_per_1000_cents": 279271
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.01,
+      "model": "lightgbm_pp",
+      "t_review": 0.0026791085998638412,
+      "t_decline": 0.004129094094709691,
+      "fit_cost_cents": 19102547,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.931001004730134,
+        "review_share": 0.011311680834490466,
+        "decline_share": 0.05768731443537553,
+        "fraud_stopped_share": 0.6743431722348362,
+        "fraud_amount_stopped_share": 0.6423216510744548,
+        "false_declines": 3126,
+        "cost_cents": 25216549,
+        "cost_per_1000_cents": 284672
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.01,
+      "model": "gbdt_mean_pp",
+      "t_review": 0.013984059794032304,
+      "t_decline": 0.016467927130677688,
+      "fit_cost_cents": 18926141,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9243065668709994,
+        "review_share": 0.009166751334936387,
+        "decline_share": 0.0665266817940642,
+        "fraud_stopped_share": 0.6847226727213753,
+        "fraud_amount_stopped_share": 0.6778915657339846,
+        "false_declines": 3847,
+        "cost_cents": 24401826,
+        "cost_per_1000_cents": 275475
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.01,
+      "model": "lightgbm_expected_cost",
+      "min_review_gain_cents": 2281.818181818182,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9301656111355708,
+        "review_share": 0.011334259039748931,
+        "decline_share": 0.05850012982468024,
+        "fraud_stopped_share": 0.6597469996756407,
+        "fraud_amount_stopped_share": 0.7411558967495426,
+        "false_declines": 3251,
+        "cost_cents": 19458448,
+        "cost_per_1000_cents": 219668
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.02,
+      "model": "baseline",
+      "t_review": 0.14948594050027691,
+      "t_decline": 0.1814529186981364,
+      "fit_cost_cents": 29575953,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.8566961312245289,
+        "review_share": 0.02344746616091487,
+        "decline_share": 0.11985640261455617,
+        "fraud_stopped_share": 0.6821277975997405,
+        "fraud_amount_stopped_share": 0.6439307577943988,
+        "false_declines": 8619,
+        "cost_cents": 33217763,
+        "cost_per_1000_cents": 374999
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.02,
+      "model": "lightgbm",
+      "t_review": 0.0017835109133391145,
+      "t_decline": 0.0039563716422694175,
+      "fit_cost_cents": 18206703,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9224438649371761,
+        "review_share": 0.022363712308508598,
+        "decline_share": 0.05519242275431526,
+        "fraud_stopped_share": 0.6983457671099579,
+        "fraud_amount_stopped_share": 0.6664779917257865,
+        "false_declines": 2923,
+        "cost_cents": 24169953,
+        "cost_per_1000_cents": 272857
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.02,
+      "model": "mlp",
+      "t_review": 0.1778621562360597,
+      "t_decline": 0.23644776024753578,
+      "fit_cost_cents": 27783863,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.8944694686219392,
+        "review_share": 0.024158679626556486,
+        "decline_share": 0.08137185175150427,
+        "fraud_stopped_share": 0.6425559519948103,
+        "fraud_amount_stopped_share": 0.6188332073631224,
+        "false_declines": 5356,
+        "cost_cents": 30438541,
+        "cost_per_1000_cents": 343624
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.02,
+      "model": "xgboost",
+      "t_review": 0.001897308393381536,
+      "t_decline": 0.0030288139823824167,
+      "fit_cost_cents": 17669321,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9030717648254141,
+        "review_share": 0.020783237940416116,
+        "decline_share": 0.07614499723416986,
+        "fraud_stopped_share": 0.7372688939344794,
+        "fraud_amount_stopped_share": 0.7166791827692683,
+        "false_declines": 4589,
+        "cost_cents": 23643744,
+        "cost_per_1000_cents": 266917
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.02,
+      "model": "catboost",
+      "t_review": 0.03560774859348669,
+      "t_decline": 0.05074500806800579,
+      "fit_cost_cents": 19405041,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9280093925333875,
+        "review_share": 0.018751199467154357,
+        "decline_share": 0.05323940799945812,
+        "fraud_stopped_share": 0.651638014920532,
+        "fraud_amount_stopped_share": 0.639675914641898,
+        "false_declines": 2883,
+        "cost_cents": 25716569,
+        "cost_per_1000_cents": 290317
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.02,
+      "model": "gbdt_mean",
+      "t_review": 0.013963026348467642,
+      "t_decline": 0.020381324426544573,
+      "fit_cost_cents": 17849430,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9264627854731827,
+        "review_share": 0.017915805872591187,
+        "decline_share": 0.05562140865422607,
+        "fraud_stopped_share": 0.6805060006487188,
+        "fraud_amount_stopped_share": 0.6684993781414207,
+        "false_declines": 2979,
+        "cost_cents": 24071508,
+        "cost_per_1000_cents": 271746
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.02,
+      "model": "lightgbm_pp",
+      "t_review": 0.0026764943006138335,
+      "t_decline": 0.00724274726728939,
+      "fit_cost_cents": 18449904,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9309558483196171,
+        "review_share": 0.022250821282216275,
+        "decline_share": 0.046793330398166647,
+        "fraud_stopped_share": 0.6743431722348362,
+        "fraud_amount_stopped_share": 0.6423216510744548,
+        "false_declines": 2271,
+        "cost_cents": 24401853,
+        "cost_per_1000_cents": 275475
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.02,
+      "model": "gbdt_mean_pp",
+      "t_review": 0.013982467329486005,
+      "t_decline": 0.0203581666094587,
+      "fit_cost_cents": 18107128,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9243065668709994,
+        "review_share": 0.018446393696165093,
+        "decline_share": 0.05724703943283548,
+        "fraud_stopped_share": 0.6847226727213753,
+        "fraud_amount_stopped_share": 0.6778915657339846,
+        "false_declines": 3121,
+        "cost_cents": 23694704,
+        "cost_per_1000_cents": 267492
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.02,
+      "model": "lightgbm_expected_cost",
+      "min_review_gain_cents": 1363.636363636364,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9249161784129779,
+        "review_share": 0.021618631534979286,
+        "decline_share": 0.05346519005204276,
+        "fraud_stopped_share": 0.6639636717482971,
+        "fraud_amount_stopped_share": 0.7663152646466829,
+        "false_declines": 2889,
+        "cost_cents": 17492984,
+        "cost_per_1000_cents": 197480
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.05,
+      "model": "baseline",
+      "t_review": 0.14924677147070106,
+      "t_decline": 0.2604436316445582,
+      "fit_cost_cents": 27433085,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.8564816382745736,
+        "review_share": 0.06124338176358361,
+        "decline_share": 0.08227497996184284,
+        "fraud_stopped_share": 0.6821277975997405,
+        "fraud_amount_stopped_share": 0.6439307577943988,
+        "false_declines": 5492,
+        "cost_cents": 30439363,
+        "cost_per_1000_cents": 343633
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.05,
+      "model": "lightgbm",
+      "t_review": 0.000898113816320068,
+      "t_decline": 0.004609957691578901,
+      "fit_cost_cents": 16239501,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.8939388807983654,
+        "review_share": 0.054198981722942845,
+        "decline_share": 0.05186213747869182,
+        "fraud_stopped_share": 0.7408368472267273,
+        "fraud_amount_stopped_share": 0.7201102331265894,
+        "false_declines": 2653,
+        "cost_cents": 22162726,
+        "cost_per_1000_cents": 250197
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.05,
+      "model": "mlp",
+      "t_review": 0.15641584965877833,
+      "t_decline": 0.3254517669431598,
+      "fit_cost_cents": 25535449,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.8814418441878055,
+        "review_share": 0.058308215079983294,
+        "decline_share": 0.060249940732211196,
+        "fraud_stopped_share": 0.6649367499189102,
+        "fraud_amount_stopped_share": 0.6530867059910643,
+        "false_declines": 3647,
+        "cost_cents": 27514285,
+        "cost_per_1000_cents": 310612
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.05,
+      "model": "xgboost",
+      "t_review": 0.0018969200318679214,
+      "t_decline": 0.01146070659160614,
+      "fit_cost_cents": 15396271,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9030717648254141,
+        "review_share": 0.05579074519366455,
+        "decline_share": 0.04113748998092142,
+        "fraud_stopped_share": 0.7372688939344794,
+        "fraud_amount_stopped_share": 0.7166791827692683,
+        "false_declines": 1857,
+        "cost_cents": 21192409,
+        "cost_per_1000_cents": 239243
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.05,
+      "model": "catboost",
+      "t_review": 0.03293175866803215,
+      "t_decline": 0.11489094302532485,
+      "fit_cost_cents": 17378320,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9225115995529516,
+        "review_share": 0.048475406689922215,
+        "decline_share": 0.029012993757126244,
+        "fraud_stopped_share": 0.6646123905287058,
+        "fraud_amount_stopped_share": 0.6571567355761411,
+        "false_declines": 1065,
+        "cost_cents": 23068087,
+        "cost_per_1000_cents": 260418
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.05,
+      "model": "gbdt_mean",
+      "t_review": 0.013962848445496006,
+      "t_decline": 0.0939307249263881,
+      "fit_cost_cents": 15949129,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9264627854731827,
+        "review_share": 0.04961560605547465,
+        "decline_share": 0.023921608471342615,
+        "fraud_stopped_share": 0.6805060006487188,
+        "fraud_amount_stopped_share": 0.6684993781414207,
+        "false_declines": 667,
+        "cost_cents": 21773045,
+        "cost_per_1000_cents": 245798
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.05,
+      "model": "lightgbm_pp",
+      "t_review": 0.0015425535118057526,
+      "t_decline": 0.018811803334067182,
+      "fit_cost_cents": 16743330,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9105677289712241,
+        "review_share": 0.055384337499012205,
+        "decline_share": 0.03404793352976372,
+        "fraud_stopped_share": 0.7194291274732404,
+        "fraud_amount_stopped_share": 0.703547900912671,
+        "false_declines": 1380,
+        "cost_cents": 21033856,
+        "cost_per_1000_cents": 237453
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.05,
+      "model": "gbdt_mean_pp",
+      "t_review": 0.013982467329486005,
+      "t_decline": 0.08871280678438052,
+      "fit_cost_cents": 16094158,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9243065668709994,
+        "review_share": 0.050846118242060936,
+        "decline_share": 0.02484731488693964,
+        "fraud_stopped_share": 0.6847226727213753,
+        "fraud_amount_stopped_share": 0.6778915657339846,
+        "false_declines": 726,
+        "cost_cents": 21341691,
+        "cost_per_1000_cents": 240929
+      }
+    },
+    {
+      "scenario": "fraud_heavy",
+      "capacity": 0.05,
+      "model": "lightgbm_expected_cost",
+      "min_review_gain_cents": 485.44747081712063,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9072713110034883,
+        "review_share": 0.0525959291495919,
+        "decline_share": 0.04013275984691977,
+        "fraud_stopped_share": 0.6753162504054493,
+        "fraud_amount_stopped_share": 0.7943694701529815,
+        "false_declines": 1851,
+        "cost_cents": 15616445,
+        "cost_per_1000_cents": 176296
+      }
+    },
+    {
+      "scenario": "customer_heavy",
+      "capacity": 0.005,
+      "model": "baseline",
+      "t_review": 0.5831014977603576,
+      "t_decline": 0.6743517233178827,
+      "fit_cost_cents": 40729028,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9723755658662693,
+        "review_share": 0.00687506350120229,
+        "decline_share": 0.02074937063252842,
+        "fraud_stopped_share": 0.37236457995458966,
+        "fraud_amount_stopped_share": 0.26771711356598876,
+        "false_declines": 837,
+        "cost_cents": 41744009,
+        "cost_per_1000_cents": 471252
+      }
+    },
+    {
+      "scenario": "customer_heavy",
+      "capacity": 0.005,
+      "model": "lightgbm",
+      "t_review": 0.016019969658214894,
+      "t_decline": 0.02925294641880557,
+      "fit_cost_cents": 26432595,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9663697632675179,
+        "review_share": 0.005418769262031361,
+        "decline_share": 0.028211467470450773,
+        "fraud_stopped_share": 0.5368147907881933,
+        "fraud_amount_stopped_share": 0.4548343238679003,
+        "false_declines": 964,
+        "cost_cents": 34284322,
+        "cost_per_1000_cents": 387039
+      }
+    },
+    {
+      "scenario": "customer_heavy",
+      "capacity": 0.005,
+      "model": "mlp",
+      "t_review": 0.571817752471639,
+      "t_decline": 0.6639797262965368,
+      "fit_cost_cents": 37023892,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9682437543039704,
+        "review_share": 0.006220295548706833,
+        "decline_share": 0.025535950147322788,
+        "fraud_stopped_share": 0.4249108011676938,
+        "fraud_amount_stopped_share": 0.3656207540419104,
+        "false_declines": 1083,
+        "cost_cents": 39546953,
+        "cost_per_1000_cents": 446450
+      }
+    },
+    {
+      "scenario": "customer_heavy",
+      "capacity": 0.005,
+      "model": "xgboost",
+      "t_review": 0.03971266373991966,
+      "t_decline": 0.08750054240226746,
+      "fit_cost_cents": 25853990,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9736060780528556,
+        "review_share": 0.005588105801469841,
+        "decline_share": 0.02080581614567458,
+        "fraud_stopped_share": 0.4865390853065196,
+        "fraud_amount_stopped_share": 0.39532067123674414,
+        "false_declines": 496,
+        "cost_cents": 32843190,
+        "cost_per_1000_cents": 370770
+      }
+    },
+    {
+      "scenario": "customer_heavy",
+      "capacity": 0.005,
+      "model": "catboost",
+      "t_review": 0.12893729892637337,
+      "t_decline": 0.18690179778352828,
+      "fit_cost_cents": 27169550,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9729738883056186,
+        "review_share": 0.005949357085605266,
+        "decline_share": 0.021076754608776147,
+        "fraud_stopped_share": 0.4722672721375284,
+        "fraud_amount_stopped_share": 0.41677286508388117,
+        "false_declines": 576,
+        "cost_cents": 32989883,
+        "cost_per_1000_cents": 372426
+      }
+    },
+    {
+      "scenario": "customer_heavy",
+      "capacity": 0.005,
+      "model": "gbdt_mean",
+      "t_review": 0.06498385724361185,
+      "t_decline": 0.10510559155580468,
+      "fit_cost_cents": 25730728,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9713143902191215,
+        "review_share": 0.005859044264571409,
+        "decline_share": 0.022826565516307108,
+        "fraud_stopped_share": 0.5034057735971457,
+        "fraud_amount_stopped_share": 0.430271176165979,
+        "false_declines": 610,
+        "cost_cents": 32384800,
+        "cost_per_1000_cents": 365595
+      }
+    },
+    {
+      "scenario": "customer_heavy",
+      "capacity": 0.005,
+      "model": "lightgbm_pp",
+      "t_review": 0.03136271857704378,
+      "t_decline": 0.06712510130067745,
+      "fit_cost_cents": 26792203,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9707499350876598,
+        "review_share": 0.005655840417245233,
+        "decline_share": 0.023594224495094886,
+        "fraud_stopped_share": 0.49626986701265,
+        "fraud_amount_stopped_share": 0.40233990287822374,
+        "false_declines": 699,
+        "cost_cents": 34178506,
+        "cost_per_1000_cents": 385845
+      }
+    },
+    {
+      "scenario": "customer_heavy",
+      "capacity": 0.005,
+      "model": "gbdt_mean_pp",
+      "t_review": 0.06929180608325188,
+      "t_decline": 0.11066376032056888,
+      "fit_cost_cents": 25804818,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9720820491979093,
+        "review_share": 0.005260721825222113,
+        "decline_share": 0.02265722897686863,
+        "fraud_stopped_share": 0.49789166396367174,
+        "fraud_amount_stopped_share": 0.4277432613106265,
+        "false_declines": 593,
+        "cost_cents": 32042044,
+        "cost_per_1000_cents": 361726
+      }
+    },
+    {
+      "scenario": "customer_heavy",
+      "capacity": 0.005,
+      "model": "lightgbm_expected_cost",
+      "min_review_gain_cents": 7357.1072319202,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.974746277418408,
+        "review_share": 0.006028380804009889,
+        "decline_share": 0.0192253417775821,
+        "fraud_stopped_share": 0.43593902043464156,
+        "fraud_amount_stopped_share": 0.5074114946585919,
+        "false_declines": 475,
+        "cost_cents": 27581647,
+        "cost_per_1000_cents": 311372
+      }
+    },
+    {
+      "scenario": "customer_heavy",
+      "capacity": 0.01,
+      "model": "baseline",
+      "t_review": 0.5833569698526927,
+      "t_decline": 0.7918364749219468,
+      "fit_cost_cents": 38820784,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9723755658662693,
+        "review_share": 0.013919463541843058,
+        "decline_share": 0.01370497059188765,
+        "fraud_stopped_share": 0.37236457995458966,
+        "fraud_amount_stopped_share": 0.26771711356598876,
+        "false_declines": 411,
+        "cost_cents": 38666641,
+        "cost_per_1000_cents": 436512
+      }
+    },
+    {
+      "scenario": "customer_heavy",
+      "capacity": 0.01,
+      "model": "lightgbm",
+      "t_review": 0.01599792335083057,
+      "t_decline": 0.06520793407141222,
+      "fit_cost_cents": 24074605,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9663697632675179,
+        "review_share": 0.010871405831950419,
+        "decline_share": 0.022758830900531716,
+        "fraud_stopped_share": 0.5368147907881933,
+        "fraud_amount_stopped_share": 0.4548343238679003,
+        "false_declines": 628,
+        "cost_cents": 31633680,
+        "cost_per_1000_cents": 357116
+      }
+    },
+    {
+      "scenario": "customer_heavy",
+      "capacity": 0.01,
+      "model": "mlp",
+      "t_review": 0.5362745500931118,
+      "t_decline": 0.7275859745847039,
+      "fit_cost_cents": 34888631,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9655795260834716,
+        "review_share": 0.012338989173750578,
+        "decline_share": 0.022081484742777796,
+        "fraud_stopped_share": 0.44534544275056764,
+        "fraud_amount_stopped_share": 0.39118256365016313,
+        "false_declines": 859,
+        "cost_cents": 36862887,
+        "cost_per_1000_cents": 416149
+      }
+    },
+    {
+      "scenario": "customer_heavy",
+      "capacity": 0.01,
+      "model": "xgboost",
+      "t_review": 0.022343376651406288,
+      "t_decline": 0.08750054240226746,
+      "fit_cost_cents": 23805529,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9679502376356104,
+        "review_share": 0.011243946218715075,
+        "decline_share": 0.02080581614567458,
+        "fraud_stopped_share": 0.5257865715212455,
+        "fraud_amount_stopped_share": 0.44537239731539713,
+        "false_declines": 496,
+        "cost_cents": 30993719,
+        "cost_per_1000_cents": 349891
+      }
+    },
+    {
+      "scenario": "customer_heavy",
+      "capacity": 0.01,
+      "model": "catboost",
+      "t_review": 0.11523432964734295,
+      "t_decline": 0.24517773152734457,
+      "fit_cost_cents": 25220293,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9710434517560199,
+        "review_share": 0.011142344295051987,
+        "decline_share": 0.0178142039489281,
+        "fraud_stopped_share": 0.48783652286733703,
+        "fraud_amount_stopped_share": 0.4413238537182833,
+        "false_declines": 393,
+        "cost_cents": 30505442,
+        "cost_per_1000_cents": 344379
+      }
+    },
+    {
+      "scenario": "customer_heavy",
+      "capacity": 0.01,
+      "model": "gbdt_mean",
+      "t_review": 0.059865021551174624,
+      "t_decline": 0.17094079099856316,
+      "fit_cost_cents": 23752872,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9700387216220183,
+        "review_share": 0.011085898781905827,
+        "decline_share": 0.01887537959607591,
+        "fraud_stopped_share": 0.5131365553032761,
+        "fraud_amount_stopped_share": 0.4454348749057672,
+        "false_declines": 391,
+        "cost_cents": 30076602,
+        "cost_per_1000_cents": 339538
+      }
+    },
+    {
+      "scenario": "customer_heavy",
+      "capacity": 0.01,
+      "model": "lightgbm_pp",
+      "t_review": 0.01607680295300259,
+      "t_decline": 0.05734031072619,
+      "fit_cost_cents": 24815489,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9643264356916269,
+        "review_share": 0.010961718652984275,
+        "decline_share": 0.024711845655388854,
+        "fraud_stopped_share": 0.5416801816412585,
+        "fraud_amount_stopped_share": 0.46058517950637934,
+        "false_declines": 758,
+        "cost_cents": 32451057,
+        "cost_per_1000_cents": 366343
+      }
+    },
+    {
+      "scenario": "customer_heavy",
+      "capacity": 0.01,
+      "model": "gbdt_mean_pp",
+      "t_review": 0.058466222654490745,
+      "t_decline": 0.15876879721109197,
+      "fit_cost_cents": 23959305,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9693839536695228,
+        "review_share": 0.010690780189882705,
+        "decline_share": 0.019925266140594484,
+        "fraud_stopped_share": 0.5147583522542978,
+        "fraud_amount_stopped_share": 0.45229665620532583,
+        "false_declines": 447,
+        "cost_cents": 30032677,
+        "cost_per_1000_cents": 339042
+      }
+    },
+    {
+      "scenario": "customer_heavy",
+      "capacity": 0.01,
+      "model": "lightgbm_expected_cost",
+      "min_review_gain_cents": 4455.958549222798,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9710660299612783,
+        "review_share": 0.010984296858242738,
+        "decline_share": 0.017949673180478885,
+        "fraud_stopped_share": 0.4485890366526111,
+        "fraud_amount_stopped_share": 0.5441965707681792,
+        "false_declines": 393,
+        "cost_cents": 25303471,
+        "cost_per_1000_cents": 285653
+      }
+    },
+    {
+      "scenario": "customer_heavy",
+      "capacity": 0.02,
+      "model": "baseline",
+      "t_review": 0.45983600879298137,
+      "t_decline": 0.7918364749219468,
+      "fit_cost_cents": 35671000,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9593027850216186,
+        "review_share": 0.026992244386493718,
+        "decline_share": 0.01370497059188765,
+        "fraud_stopped_share": 0.4446967239701589,
+        "fraud_amount_stopped_share": 0.33511243985893097,
+        "false_declines": 411,
+        "cost_cents": 36659700,
+        "cost_per_1000_cents": 413855
+      }
+    },
+    {
+      "scenario": "customer_heavy",
+      "capacity": 0.02,
+      "model": "lightgbm",
+      "t_review": 0.011331770661524946,
+      "t_decline": 0.25318070162179834,
+      "fit_cost_cents": 20908045,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9623169754236236,
+        "review_share": 0.021675077048125446,
+        "decline_share": 0.01600794752825098,
+        "fraud_stopped_share": 0.5640609795653584,
+        "fraud_amount_stopped_share": 0.4948519870961417,
+        "false_declines": 290,
+        "cost_cents": 27753819,
+        "cost_per_1000_cents": 313316
       }
     },
     {
       "scenario": "customer_heavy",
       "capacity": 0.02,
       "model": "mlp",
-      "t_review": 0.5091203066965956,
-      "t_decline": 0.9222839186827748,
-      "fit_cost_cents": 31861652,
+      "t_review": 0.46793388242601064,
+      "t_decline": 0.8595245295232962,
+      "fit_cost_cents": 31801001,
       "decline_at_bound": false,
       "test": {
         "rows": 88581,
-        "approve_share": 0.957564263216717,
-        "review_share": 0.029611316196475543,
-        "decline_share": 0.012824420586807555,
-        "fraud_stopped_share": 0.47324035030814143,
-        "fraud_amount_stopped_share": 0.40332218943793124,
-        "false_declines": 322,
-        "cost_cents": 33150986,
-        "cost_per_1000_cents": 374245
+        "approve_share": 0.9594382542531694,
+        "review_share": 0.025502082839435093,
+        "decline_share": 0.015059662907395492,
+        "fraud_stopped_share": 0.4758352254297762,
+        "fraud_amount_stopped_share": 0.42400676495594053,
+        "false_declines": 455,
+        "cost_cents": 33000098,
+        "cost_per_1000_cents": 372541
+      }
+    },
+    {
+      "scenario": "customer_heavy",
+      "capacity": 0.02,
+      "model": "xgboost",
+      "t_review": 0.012340540066361427,
+      "t_decline": 0.16854430735111237,
+      "fit_cost_cents": 20782588,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9599462638714849,
+        "review_share": 0.02249918154005938,
+        "decline_share": 0.017554554588455763,
+        "fraud_stopped_share": 0.5763866363931236,
+        "fraud_amount_stopped_share": 0.5167639896034223,
+        "false_declines": 316,
+        "cost_cents": 27107798,
+        "cost_per_1000_cents": 306023
+      }
+    },
+    {
+      "scenario": "customer_heavy",
+      "capacity": 0.02,
+      "model": "catboost",
+      "t_review": 0.08386086072722462,
+      "t_decline": 0.335396041157411,
+      "fit_cost_cents": 22398502,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9638974497917161,
+        "review_share": 0.021155778327180772,
+        "decline_share": 0.01494677188110317,
+        "fraud_stopped_share": 0.5325981187155369,
+        "fraud_amount_stopped_share": 0.4931648579184213,
+        "false_declines": 275,
+        "cost_cents": 27767989,
+        "cost_per_1000_cents": 313476
+      }
+    },
+    {
+      "scenario": "customer_heavy",
+      "capacity": 0.02,
+      "model": "gbdt_mean",
+      "t_review": 0.03296376533511685,
+      "t_decline": 0.17094079099856316,
+      "fit_cost_cents": 20491603,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9589979792506294,
+        "review_share": 0.022126641153294723,
+        "decline_share": 0.01887537959607591,
+        "fraud_stopped_share": 0.579630230295167,
+        "fraud_amount_stopped_share": 0.5280468376650349,
+        "false_declines": 391,
+        "cost_cents": 27175075,
+        "cost_per_1000_cents": 306782
+      }
+    },
+    {
+      "scenario": "customer_heavy",
+      "capacity": 0.02,
+      "model": "lightgbm_pp",
+      "t_review": 0.008916214842444052,
+      "t_decline": 0.09851133797954834,
+      "fit_cost_cents": 21494014,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9569094952642214,
+        "review_share": 0.021629920637608515,
+        "decline_share": 0.021460584098170036,
+        "fraud_stopped_share": 0.5867661368796626,
+        "fraud_amount_stopped_share": 0.5305920435235845,
+        "false_declines": 568,
+        "cost_cents": 28355530,
+        "cost_per_1000_cents": 320108
+      }
+    },
+    {
+      "scenario": "customer_heavy",
+      "capacity": 0.02,
+      "model": "gbdt_mean_pp",
+      "t_review": 0.03363469440316403,
+      "t_decline": 0.17818559554828386,
+      "fit_cost_cents": 21082596,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9592011830979555,
+        "review_share": 0.021720233458642373,
+        "decline_share": 0.019078583443402086,
+        "fraud_stopped_share": 0.5679532922478105,
+        "fraud_amount_stopped_share": 0.5100576782722659,
+        "false_declines": 407,
+        "cost_cents": 27964948,
+        "cost_per_1000_cents": 315699
       }
     },
     {
       "scenario": "customer_heavy",
       "capacity": 0.02,
       "model": "lightgbm_expected_cost",
-      "min_review_gain_cents": 2205.7892022008264,
+      "min_review_gain_cents": 2345.73494750375,
       "test": {
         "rows": 88581,
-        "approve_share": 0.9618767004210835,
-        "review_share": 0.0223298450006209,
-        "decline_share": 0.01579345457829557,
-        "fraud_stopped_share": 0.49108011676938046,
-        "fraud_amount_stopped_share": 0.625244315273931,
-        "false_declines": 265,
-        "cost_cents": 21355259,
-        "cost_per_1000_cents": 241082
+        "approve_share": 0.9635587767128391,
+        "review_share": 0.02074937063252842,
+        "decline_share": 0.015691852654632483,
+        "fraud_stopped_share": 0.4768083036003892,
+        "fraud_amount_stopped_share": 0.6150613411115023,
+        "false_declines": 275,
+        "cost_cents": 21766462,
+        "cost_per_1000_cents": 245724
       }
     },
     {
       "scenario": "customer_heavy",
       "capacity": 0.05,
       "model": "baseline",
-      "t_review": 0.2944905674892735,
-      "t_decline": 0.9493708108232655,
-      "fit_cost_cents": 33123072,
+      "t_review": 0.2911544561336108,
+      "t_decline": 0.9243302430263423,
+      "fit_cost_cents": 30174961,
       "decline_at_bound": false,
       "test": {
         "rows": 88581,
-        "approve_share": 0.9176572854223818,
-        "review_share": 0.07537733825538208,
-        "decline_share": 0.0069653763222361454,
-        "fraud_stopped_share": 0.5478430100551411,
-        "fraud_amount_stopped_share": 0.46227935711027984,
-        "false_declines": 149,
-        "cost_cents": 32840485,
-        "cost_per_1000_cents": 370740
+        "approve_share": 0.9270272406046444,
+        "review_share": 0.0662105869204457,
+        "decline_share": 0.006762172474909969,
+        "fraud_stopped_share": 0.5582225105416802,
+        "fraud_amount_stopped_share": 0.47748462239962586,
+        "false_declines": 93,
+        "cost_cents": 31004591,
+        "cost_per_1000_cents": 350014
       }
     },
     {
       "scenario": "customer_heavy",
       "capacity": 0.05,
       "model": "lightgbm",
-      "t_review": 0.0032925709791120266,
-      "t_decline": 0.8512088918768074,
-      "fit_cost_cents": 17441855,
+      "t_review": 0.0024950564463843018,
+      "t_decline": 0.5100480789763305,
+      "fit_cost_cents": 17407402,
       "decline_at_bound": false,
       "test": {
         "rows": 88581,
-        "approve_share": 0.9368487598920762,
-        "review_share": 0.05339745543626737,
-        "decline_share": 0.00975378467165645,
-        "fraud_stopped_share": 0.676938047356471,
-        "fraud_amount_stopped_share": 0.6322111202530074,
-        "false_declines": 93,
-        "cost_cents": 22622496,
-        "cost_per_1000_cents": 255388
+        "approve_share": 0.9331346451270589,
+        "review_share": 0.054052223388762824,
+        "decline_share": 0.012813131484178323,
+        "fraud_stopped_share": 0.6740188128446318,
+        "fraud_amount_stopped_share": 0.6368046711602549,
+        "false_declines": 181,
+        "cost_cents": 23068594,
+        "cost_per_1000_cents": 260424
       }
     },
     {
       "scenario": "customer_heavy",
       "capacity": 0.05,
       "model": "mlp",
-      "t_review": 0.2960955238858099,
-      "t_decline": 0.9593186495611429,
-      "fit_cost_cents": 27046311,
+      "t_review": 0.2721232911301306,
+      "t_decline": 0.9616947490865813,
+      "fit_cost_cents": 25973735,
       "decline_at_bound": false,
       "test": {
         "rows": 88581,
-        "approve_share": 0.9220148790372653,
-        "review_share": 0.06797168693060589,
-        "decline_share": 0.010013434032128786,
-        "fraud_stopped_share": 0.5900097307817062,
-        "fraud_amount_stopped_share": 0.5585851342772035,
-        "false_declines": 215,
-        "cost_cents": 28344830,
-        "cost_per_1000_cents": 319988
+        "approve_share": 0.9279303688149829,
+        "review_share": 0.06443819780765626,
+        "decline_share": 0.0076314333773608335,
+        "fraud_stopped_share": 0.5819007460265975,
+        "fraud_amount_stopped_share": 0.5251253395435576,
+        "false_declines": 149,
+        "cost_cents": 29154446,
+        "cost_per_1000_cents": 329128
+      }
+    },
+    {
+      "scenario": "customer_heavy",
+      "capacity": 0.05,
+      "model": "xgboost",
+      "t_review": 0.0034814218524843454,
+      "t_decline": 0.372754842042923,
+      "fit_cost_cents": 17633680,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9290592790779061,
+        "review_share": 0.056682584301373885,
+        "decline_share": 0.014258136620720018,
+        "fraud_stopped_share": 0.6860201102821927,
+        "fraud_amount_stopped_share": 0.6674660064626615,
+        "false_declines": 193,
+        "cost_cents": 22025410,
+        "cost_per_1000_cents": 248647
+      }
+    },
+    {
+      "scenario": "customer_heavy",
+      "capacity": 0.05,
+      "model": "catboost",
+      "t_review": 0.04349224898399076,
+      "t_decline": 0.5920870390220895,
+      "fit_cost_cents": 18651168,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9393097842652488,
+        "review_share": 0.05007845926327316,
+        "decline_share": 0.010611756471478082,
+        "fraud_stopped_share": 0.621796951021732,
+        "fraud_amount_stopped_share": 0.5947918987305976,
+        "false_declines": 141,
+        "cost_cents": 24419108,
+        "cost_per_1000_cents": 275670
+      }
+    },
+    {
+      "scenario": "customer_heavy",
+      "capacity": 0.05,
+      "model": "gbdt_mean",
+      "t_review": 0.017765839384192194,
+      "t_decline": 0.5555511476024207,
+      "fit_cost_cents": 17404531,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9385647034917195,
+        "review_share": 0.04950271502918233,
+        "decline_share": 0.011932581479098226,
+        "fraud_stopped_share": 0.6513136555303276,
+        "fraud_amount_stopped_share": 0.6250865455169262,
+        "false_declines": 149,
+        "cost_cents": 23001766,
+        "cost_per_1000_cents": 259669
+      }
+    },
+    {
+      "scenario": "customer_heavy",
+      "capacity": 0.05,
+      "model": "lightgbm_pp",
+      "t_review": 0.0029669517106121605,
+      "t_decline": 0.6297491070870732,
+      "fit_cost_cents": 17694177,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.933970038721622,
+        "review_share": 0.05462796762285366,
+        "decline_share": 0.011401993655524323,
+        "fraud_stopped_share": 0.6681803438209536,
+        "fraud_amount_stopped_share": 0.6334666344753047,
+        "false_declines": 148,
+        "cost_cents": 23002300,
+        "cost_per_1000_cents": 259675
+      }
+    },
+    {
+      "scenario": "customer_heavy",
+      "capacity": 0.05,
+      "model": "gbdt_mean_pp",
+      "t_review": 0.017664157390165542,
+      "t_decline": 0.5757606598840324,
+      "fit_cost_cents": 17901504,
+      "decline_at_bound": false,
+      "test": {
+        "rows": 88581,
+        "approve_share": 0.9365665323263453,
+        "review_share": 0.05207663042864723,
+        "decline_share": 0.011356837245007394,
+        "fraud_stopped_share": 0.6561790463833928,
+        "fraud_amount_stopped_share": 0.6327570858083921,
+        "false_declines": 141,
+        "cost_cents": 22762910,
+        "cost_per_1000_cents": 256973
       }
     },
     {
       "scenario": "customer_heavy",
       "capacity": 0.05,
       "model": "lightgbm_expected_cost",
-      "min_review_gain_cents": 309.37500000000006,
+      "min_review_gain_cents": 316.3880597014925,
       "test": {
         "rows": 88581,
-        "approve_share": 0.9335410528217112,
-        "review_share": 0.05537304839638297,
-        "decline_share": 0.011085898781905827,
-        "fraud_stopped_share": 0.5926046059033409,
-        "fraud_amount_stopped_share": 0.7577459541927254,
-        "false_declines": 127,
-        "cost_cents": 17091899,
-        "cost_per_1000_cents": 192952
+        "approve_share": 0.935674693218636,
+        "review_share": 0.05292331312583963,
+        "decline_share": 0.011401993655524323,
+        "fraud_stopped_share": 0.5770353551735323,
+        "fraud_amount_stopped_share": 0.7483010205226747,
+        "false_declines": 139,
+        "cost_cents": 17375187,
+        "cost_per_1000_cents": 196150
       }
     }
   ],
@@ -1209,97 +2409,257 @@
       "capacity": 0.005,
       "better": "lightgbm_expected_cost",
       "than": "lightgbm",
-      "mean_cents_per_1000": 50165.22730608144,
-      "low_cents_per_1000": 36719.865998351794,
-      "high_cents_per_1000": 64952.480498075194
+      "mean_cents_per_1000": 39669.12769103984,
+      "low_cents_per_1000": 29142.34598841738,
+      "high_cents_per_1000": 52296.71938677595
     },
     {
       "capacity": 0.005,
       "better": "lightgbm",
       "than": "baseline",
-      "mean_cents_per_1000": 141925.09680405504,
-      "low_cents_per_1000": 120738.20514557297,
-      "high_cents_per_1000": 164477.41445682483
+      "mean_cents_per_1000": 112832.22135672435,
+      "low_cents_per_1000": 92768.40377733373,
+      "high_cents_per_1000": 132586.72429753558
+    },
+    {
+      "capacity": 0.005,
+      "better": "lightgbm",
+      "than": "catboost",
+      "mean_cents_per_1000": 8016.628848172859,
+      "low_cents_per_1000": -4147.156557275262,
+      "high_cents_per_1000": 19978.107043271128
+    },
+    {
+      "capacity": 0.005,
+      "better": "lightgbm",
+      "than": "gbdt_mean",
+      "mean_cents_per_1000": -429.21168196340074,
+      "low_cents_per_1000": -12006.143811878395,
+      "high_cents_per_1000": 11044.375769070117
+    },
+    {
+      "capacity": 0.005,
+      "better": "lightgbm",
+      "than": "gbdt_mean_pp",
+      "mean_cents_per_1000": 7500.784592632732,
+      "low_cents_per_1000": -5621.782323523103,
+      "high_cents_per_1000": 23617.327925853173
+    },
+    {
+      "capacity": 0.005,
+      "better": "lightgbm",
+      "than": "lightgbm_pp",
+      "mean_cents_per_1000": 1551.1904358722525,
+      "low_cents_per_1000": -9659.16844470033,
+      "high_cents_per_1000": 15166.54587326853
     },
     {
       "capacity": 0.005,
       "better": "lightgbm",
       "than": "mlp",
-      "mean_cents_per_1000": 75727.28914778565,
-      "low_cents_per_1000": 57969.588286427104,
-      "high_cents_per_1000": 94296.07252119528
+      "mean_cents_per_1000": 89791.95312764589,
+      "low_cents_per_1000": 74573.26994502207,
+      "high_cents_per_1000": 105883.36494282068
+    },
+    {
+      "capacity": 0.005,
+      "better": "lightgbm",
+      "than": "xgboost",
+      "mean_cents_per_1000": 1738.0702407965591,
+      "low_cents_per_1000": -8568.990810670459,
+      "high_cents_per_1000": 13075.093699551822
     },
     {
       "capacity": 0.01,
       "better": "lightgbm_expected_cost",
       "than": "lightgbm",
-      "mean_cents_per_1000": 53277.75708108962,
-      "low_cents_per_1000": 38845.71014100089,
-      "high_cents_per_1000": 68328.9621927953
+      "mean_cents_per_1000": 54748.433637010196,
+      "low_cents_per_1000": 40513.29686953184,
+      "high_cents_per_1000": 70272.17574874971
     },
     {
       "capacity": 0.01,
       "better": "lightgbm",
       "than": "baseline",
-      "mean_cents_per_1000": 142011.86484686332,
-      "low_cents_per_1000": 120648.80476625913,
-      "high_cents_per_1000": 161674.76970230637
+      "mean_cents_per_1000": 110970.01614341675,
+      "low_cents_per_1000": 91242.82577527913,
+      "high_cents_per_1000": 130733.04771903681
+    },
+    {
+      "capacity": 0.01,
+      "better": "lightgbm",
+      "than": "catboost",
+      "mean_cents_per_1000": 8539.17883067475,
+      "low_cents_per_1000": -3560.161039049006,
+      "high_cents_per_1000": 20733.978787776156
+    },
+    {
+      "capacity": 0.01,
+      "better": "lightgbm",
+      "than": "gbdt_mean",
+      "mean_cents_per_1000": 427.4054255427236,
+      "low_cents_per_1000": -10925.18175455233,
+      "high_cents_per_1000": 11016.084995653691
+    },
+    {
+      "capacity": 0.01,
+      "better": "lightgbm",
+      "than": "gbdt_mean_pp",
+      "mean_cents_per_1000": 8013.795283412921,
+      "low_cents_per_1000": -5844.884625371129,
+      "high_cents_per_1000": 24165.497397861825
+    },
+    {
+      "capacity": 0.01,
+      "better": "lightgbm",
+      "than": "lightgbm_pp",
+      "mean_cents_per_1000": 5118.050146193879,
+      "low_cents_per_1000": -6799.335071855137,
+      "high_cents_per_1000": 18708.35534708346
     },
     {
       "capacity": 0.01,
       "better": "lightgbm",
       "than": "mlp",
-      "mean_cents_per_1000": 75666.16994615099,
-      "low_cents_per_1000": 57189.131134216135,
-      "high_cents_per_1000": 93956.98964789289
+      "mean_cents_per_1000": 89314.41279732673,
+      "low_cents_per_1000": 74751.60474593875,
+      "high_cents_per_1000": 105630.72131721248
+    },
+    {
+      "capacity": 0.01,
+      "better": "lightgbm",
+      "than": "xgboost",
+      "mean_cents_per_1000": 744.2340908321197,
+      "low_cents_per_1000": -8908.872387983878,
+      "high_cents_per_1000": 12725.497849425949
     },
     {
       "capacity": 0.02,
       "better": "lightgbm_expected_cost",
       "than": "lightgbm",
-      "mean_cents_per_1000": 66128.01842381549,
-      "low_cents_per_1000": 49666.120274099405,
-      "high_cents_per_1000": 83672.57397184498
+      "mean_cents_per_1000": 64641.58228062451,
+      "low_cents_per_1000": 47562.23541165713,
+      "high_cents_per_1000": 85126.33437193076
     },
     {
       "capacity": 0.02,
       "better": "lightgbm",
       "than": "baseline",
-      "mean_cents_per_1000": 151693.42183989796,
-      "low_cents_per_1000": 131117.7509849742,
-      "high_cents_per_1000": 172699.93536988745
+      "mean_cents_per_1000": 107921.28108736637,
+      "low_cents_per_1000": 89376.56100066606,
+      "high_cents_per_1000": 128310.3422291462
+    },
+    {
+      "capacity": 0.02,
+      "better": "lightgbm",
+      "than": "catboost",
+      "mean_cents_per_1000": 17212.87860827943,
+      "low_cents_per_1000": 5582.320983055057,
+      "high_cents_per_1000": 29793.486470010495
+    },
+    {
+      "capacity": 0.02,
+      "better": "lightgbm",
+      "than": "gbdt_mean",
+      "mean_cents_per_1000": 3959.5511452794617,
+      "low_cents_per_1000": -7203.969248484438,
+      "high_cents_per_1000": 15523.780776916039
+    },
+    {
+      "capacity": 0.02,
+      "better": "lightgbm",
+      "than": "gbdt_mean_pp",
+      "mean_cents_per_1000": -803.2535193777446,
+      "low_cents_per_1000": -14457.572447816125,
+      "high_cents_per_1000": 13808.978787776156
+    },
+    {
+      "capacity": 0.02,
+      "better": "lightgbm",
+      "than": "lightgbm_pp",
+      "mean_cents_per_1000": 5769.5329698242285,
+      "low_cents_per_1000": -4875.545263656992,
+      "high_cents_per_1000": 15825.644889987694
     },
     {
       "capacity": 0.02,
       "better": "lightgbm",
       "than": "mlp",
-      "mean_cents_per_1000": 84686.9193167835,
-      "low_cents_per_1000": 68120.92858513676,
-      "high_cents_per_1000": 102174.41155552541
+      "mean_cents_per_1000": 83615.5496099615,
+      "low_cents_per_1000": 68694.24876666554,
+      "high_cents_per_1000": 99123.30635237804
+    },
+    {
+      "capacity": 0.02,
+      "better": "lightgbm",
+      "than": "xgboost",
+      "mean_cents_per_1000": 2110.2380871744504,
+      "low_cents_per_1000": -8072.993079780087,
+      "high_cents_per_1000": 13115.653751933258
     },
     {
       "capacity": 0.05,
       "better": "lightgbm_expected_cost",
       "than": "lightgbm",
-      "mean_cents_per_1000": 58011.37941545026,
-      "low_cents_per_1000": 40774.826147819505,
-      "high_cents_per_1000": 75981.23045574107
+      "mean_cents_per_1000": 61301.89318251092,
+      "low_cents_per_1000": 43921.194161276115,
+      "high_cents_per_1000": 79921.75720526975
     },
     {
       "capacity": 0.05,
       "better": "lightgbm",
       "than": "baseline",
-      "mean_cents_per_1000": 123171.56049265644,
-      "low_cents_per_1000": 103776.99421997946,
-      "high_cents_per_1000": 143622.12184328467
+      "mean_cents_per_1000": 85103.53236021269,
+      "low_cents_per_1000": 66571.70781544576,
+      "high_cents_per_1000": 104362.22525146474
+    },
+    {
+      "capacity": 0.05,
+      "better": "lightgbm",
+      "than": "catboost",
+      "mean_cents_per_1000": 11232.600670572696,
+      "low_cents_per_1000": -2873.651234463372,
+      "high_cents_per_1000": 24530.8974272135
+    },
+    {
+      "capacity": 0.05,
+      "better": "lightgbm",
+      "than": "gbdt_mean",
+      "mean_cents_per_1000": -318.21722491279166,
+      "low_cents_per_1000": -14030.492712884252,
+      "high_cents_per_1000": 12688.955588670256
+    },
+    {
+      "capacity": 0.05,
+      "better": "lightgbm",
+      "than": "gbdt_mean_pp",
+      "mean_cents_per_1000": -2972.8271299714384,
+      "low_cents_per_1000": -17099.031677221978,
+      "high_cents_per_1000": 11406.758221288987
+    },
+    {
+      "capacity": 0.05,
+      "better": "lightgbm",
+      "than": "lightgbm_pp",
+      "mean_cents_per_1000": -1239.2160847134262,
+      "low_cents_per_1000": -10860.44100879421,
+      "high_cents_per_1000": 8320.58426750657
     },
     {
       "capacity": 0.05,
       "better": "lightgbm",
       "than": "mlp",
-      "mean_cents_per_1000": 67326.04057303484,
-      "low_cents_per_1000": 50673.531852203065,
-      "high_cents_per_1000": 85945.81089624186
+      "mean_cents_per_1000": 62499.926620832906,
+      "low_cents_per_1000": 47551.37444824511,
+      "high_cents_per_1000": 77239.07327756516
+    },
+    {
+      "capacity": 0.05,
+      "better": "lightgbm",
+      "than": "xgboost",
+      "mean_cents_per_1000": -14083.494203045799,
+      "low_cents_per_1000": -24896.802643907835,
+      "high_cents_per_1000": -4028.143168399551
     }
   ]
 }

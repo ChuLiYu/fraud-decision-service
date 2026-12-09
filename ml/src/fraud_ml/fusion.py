@@ -45,6 +45,7 @@ from sklearn.linear_model import LogisticRegression
 from fraud_ml import manifest, metrics
 from fraud_ml.config import Params, load_params
 from fraud_ml.data import ID, LABEL, TIME
+from fraud_ml.evaluate import MODELS as BASE_MODELS
 from fraud_ml.evaluate import load_models, score
 from fraud_ml.split import time_boundary
 from fraud_ml.train import load_prepared
@@ -290,6 +291,9 @@ def fuse(params: Params) -> Path:
     """Run the fusion ablation and return the report path."""
     pre, ranges = load_prepared(params, ("valid", "test"))
     models, trained = load_models(params)
+    # The ablation question is fixed (LightGBM with the MLP and the baseline); the
+    # optional XGBoost and CatBoost models are compared in the evaluation report instead.
+    models = {name: models[name] for name in BASE_MODELS}
     valid, test = ranges["valid"], ranges["test"]
     result = {
         "code": manifest.code_version(),
