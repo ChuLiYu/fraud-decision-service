@@ -18,6 +18,11 @@ Models:
   inputs as the baseline. It learns smooth functions of normalized
   features instead of axis-aligned splits, so its errors may differ from
   LightGBM's; :mod:`fraud_ml.fusion` tests whether combining them helps.
+* **XGBoost and CatBoost (optional, ``enabled: true``):** the other two
+  models of the IEEE-CIS 1st-place ensemble. Like LightGBM they early-stop
+  on validation PR-AUC. Category codes go to XGBoost as numbers (as in the
+  1st-place XGB) and to CatBoost as categories. ``device: cuda`` trains on
+  an NVIDIA GPU. They need the ``boosting`` extra (``make setup``).
 
 Outputs go to ``data/models`` (local only; dataset card) with a manifest
 that records the parameters and the exact data files used.
@@ -48,10 +53,12 @@ from fraud_ml.data import LABEL
 from fraud_ml.prepare import PARAM_SECTIONS as DATA_SECTIONS
 from fraud_ml.preprocess import Preprocessor
 
-MODEL_SECTIONS = (*DATA_SECTIONS, "seed", "baseline", "lightgbm", "mlp")
+MODEL_SECTIONS = (*DATA_SECTIONS, "baseline", "lightgbm", "mlp", "xgboost", "catboost")
 BASELINE_FILE = "baseline.joblib"
 LIGHTGBM_FILE = "lightgbm.txt"
 MLP_FILE = "mlp.joblib"
+XGBOOST_FILE = "xgboost.json"
+CATBOOST_FILE = "catboost.cbm"
 
 
 def models_hash(params: Params) -> str:
@@ -211,6 +218,71 @@ def fit_lightgbm(
     )
 
 
+def fit_xgboost(train: pd.DataFrame, valid: pd.DataFrame, pre: Preprocessor, params: Params):
+    """Fit XGBoost with early stopping on validation PR-AUC (``aucpr``).
+
+    Settings follow the 1st-place XGB notebook (deep trees, small learning
+    rate, 40% of columns per tree). Returns an ``xgboost.XGBClassifier``.
+    """
+    from xgboost import XGBClassifier  # optional dependency (boosting extra)
+
+    settings = params.xgboost
+    model = XGBClassifier(
+        n_estimators=settings.max_rounds,
+        learning_rate=settings.learning_rate,
+        max_depth=settings.max_depth,
+        min_child_weight=settings.min_child_weight,
+        subsample=settings.subsample,
+        colsample_bytree=settings.colsample_bytree,
+        reg_lambda=settings.reg_lambda,
+        tree_method="hist",
+        device=settings.device,
+        eval_metric="aucpr",
+        early_stopping_rounds=settings.early_stopping_rounds,
+        random_state=params.seed,
+    )
+    model.fit(
+        train[pre.feature_names],
+        train[LABEL],
+        eval_set=[(valid[pre.feature_names], valid[LABEL])],
+        verbose=False,
+    )
+    return model
+
+
+def fit_catboost(train: pd.DataFrame, valid: pd.DataFrame, pre: Preprocessor, params: Params):
+    """Fit CatBoost with early stopping on validation; keeps the best iteration.
+
+    Category codes are passed as categorical features, which CatBoost encodes
+    with ordered target statistics (no target leakage within the training
+    range). Returns a ``catboost.CatBoostClassifier``.
+    """
+    from catboost import CatBoostClassifier, Pool  # optional dependency (boosting extra)
+
+    settings = params.catboost
+    categorical = list(pre.categorical)
+    model = CatBoostClassifier(
+        iterations=settings.max_rounds,
+        learning_rate=settings.learning_rate,
+        depth=settings.depth,
+        l2_leaf_reg=settings.l2_leaf_reg,
+        class_weights=[1.0, settings.positive_weight],
+        eval_metric=settings.eval_metric,
+        od_type="Iter",
+        od_wait=settings.early_stopping_rounds,
+        use_best_model=True,
+        task_type="GPU" if settings.device == "cuda" else "CPU",
+        random_seed=params.seed,
+        allow_writing_files=False,
+        verbose=False,
+    )
+    model.fit(
+        Pool(train[pre.feature_names], train[LABEL], cat_features=categorical),
+        eval_set=Pool(valid[pre.feature_names], valid[LABEL], cat_features=categorical),
+    )
+    return model
+
+
 def train(params: Params) -> Path:
     """Run the training stage end to end and return the models manifest path."""
     pre, ranges = load_prepared(params, ("train", "valid"))
@@ -232,12 +304,33 @@ def train(params: Params) -> Path:
     mlp_seconds = time.perf_counter() - started
     joblib.dump(mlp, out / MLP_FILE)
 
+    outputs = [out / BASELINE_FILE, out / LIGHTGBM_FILE, out / MLP_FILE]
+    optional = {}
+    if params.xgboost.enabled:
+        started = time.perf_counter()
+        xgb_model = fit_xgboost(ranges["train"], ranges["valid"], pre, params)
+        optional["xgboost"] = {
+            "train_seconds": round(time.perf_counter() - started, 1),
+            "best_iteration": int(xgb_model.best_iteration),
+        }
+        xgb_model.save_model(out / XGBOOST_FILE)
+        outputs.append(out / XGBOOST_FILE)
+    if params.catboost.enabled:
+        started = time.perf_counter()
+        cat_model = fit_catboost(ranges["train"], ranges["valid"], pre, params)
+        optional["catboost"] = {
+            "train_seconds": round(time.perf_counter() - started, 1),
+            "best_iteration": int(cat_model.get_best_iteration()),
+        }
+        cat_model.save_model(str(out / CATBOOST_FILE))
+        outputs.append(out / CATBOOST_FILE)
+
     processed = params.data.processed_dir
     return manifest.write(
         out,
         params_hash=models_hash(params),
         inputs=[processed / "train.parquet", processed / "valid.parquet"],
-        outputs=[out / BASELINE_FILE, out / LIGHTGBM_FILE, out / MLP_FILE],
+        outputs=outputs,
         details={
             "baseline": {
                 "train_seconds": round(baseline_seconds, 1),
@@ -248,6 +341,7 @@ def train(params: Params) -> Path:
                 "best_iteration": booster.best_iteration,
             },
             "mlp": {"train_seconds": round(mlp_seconds, 1), **mlp_summary},
+            **optional,
         },
     )
 

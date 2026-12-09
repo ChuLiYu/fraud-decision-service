@@ -1,10 +1,12 @@
 """Stage 2: turn raw tables into the artifacts that training reads.
 
-Steps: load and validate, add time-safe features, split by time, fit
-preprocessing on the training range only, transform all three ranges, and write:
+Steps: load and validate, add time-safe features, split by time, select
+columns and fit preprocessing on the training range only, transform all three
+ranges, and write:
 
 * ``train.parquet``, ``valid.parquet``, ``test.parquet``: transformed rows.
 * ``preprocessor.json``: the fitted preprocessing, reused by serving later.
+* ``selection.json``: columns removed before preprocessing (:mod:`fraud_ml.select`).
 * ``manifest.json``: hashes, parameters, split boundaries, and code version.
 
 Training reads only these files and calls :func:`fraud_ml.manifest.verify`
@@ -22,9 +24,13 @@ from fraud_ml.data import LABEL, load_raw, validate
 from fraud_ml.features import add_features
 from fraud_ml.fetch import REQUIRED_FILES
 from fraud_ml.preprocess import Preprocessor
+from fraud_ml.select import apply_selection, fit_selection
+from fraud_ml.select import save as save_selection
 from fraud_ml.split import time_split
 
-PARAM_SECTIONS = ("features", "split", "preprocess")
+# "seed" is included because fit_selection samples training rows with it to decide
+# which V columns to keep, so a different seed can change the prepared columns.
+PARAM_SECTIONS = ("features", "split", "preprocess", "selection", "seed")
 
 
 def params_hash(params: Params) -> str:
@@ -48,12 +54,18 @@ def prepare(params: Params) -> Path:
     df = add_features(df, params.features)
     split = time_split(df, params.split)
 
-    preprocessor = Preprocessor(params.preprocess.min_category_count).fit(split.train)
+    # Selection and preprocessing learn from the training range only (leakage rule 1).
+    selection = fit_selection(split.train, params.selection, params.seed)
+    frames = {
+        name: apply_selection(frame, selection)
+        for name, frame in (("train", split.train), ("valid", split.valid), ("test", split.test))
+    }
+    preprocessor = Preprocessor(params.preprocess.min_category_count).fit(frames["train"])
 
     out_dir.mkdir(parents=True, exist_ok=True)
     outputs: list[Path] = []
     ranges = {}
-    for name, frame in (("train", split.train), ("valid", split.valid), ("test", split.test)):
+    for name, frame in frames.items():
         path = out_dir / f"{name}.parquet"
         preprocessor.transform(frame).to_parquet(path, index=False)
         outputs.append(path)
@@ -61,6 +73,9 @@ def prepare(params: Params) -> Path:
     preprocessor_path = out_dir / "preprocessor.json"
     preprocessor.save(preprocessor_path)
     outputs.append(preprocessor_path)
+    selection_path = out_dir / "selection.json"
+    save_selection(selection, selection_path)
+    outputs.append(selection_path)
 
     return manifest.write(
         out_dir,
@@ -76,6 +91,10 @@ def prepare(params: Params) -> Path:
             "features": {
                 "numeric": len(preprocessor.numeric),
                 "categorical": len(preprocessor.categorical),
+            },
+            "selection": {
+                "dropped": len(selection["dropped"]),
+                "explicit": len(selection["explicit"]),
             },
         },
     )

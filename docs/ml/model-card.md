@@ -1,6 +1,6 @@
 # Model card: LightGBM fraud score
 
-Status: current as of code `47642fa` (models, run `m5-client`) and the decision, fusion, and error reports regenerated from those models. Numbers below are copied from the linked generated reports for reading convenience; the reports are authoritative, and this card must be updated when they are regenerated. Structure follows Mitchell et al., "Model Cards for Model Reporting" (2019).
+Status: current as of run `m6-first-place` (code `6ed6109`, models params hash `9f34a0065656`) and the decision, fusion, error, and explanation reports regenerated from those models on an Apple M5 Pro. Numbers below are copied from the linked generated reports for reading convenience; the reports are authoritative, and this card must be updated when they are regenerated. The pipeline follows [ADR-007](../decisions/ADR-007-first-place-adaptation.md) (more 1st-place features, column selection, XGBoost, CatBoost); the earlier run `m5-client` scored slightly higher, see Results. Structure follows Mitchell et al., "Model Cards for Model Reporting" (2019).
 
 ## Model details
 
@@ -8,11 +8,11 @@ Status: current as of code `47642fa` (models, run `m5-client`) and the decision,
 |---|---|
 | Purpose | Score card-not-present transactions for fraud risk, as input to an approve / review / decline policy |
 | Type | Gradient-boosted decision trees (LightGBM 4.7.0), binary objective |
-| Main settings | 127 leaves, at least 50 rows per leaf, learning rate 0.05, 3,037 trees chosen by early stopping on validation PR-AUC; full list in [`ml/params.yaml`](../../ml/params.yaml) |
-| Inputs | 438 numeric and 31 categorical columns after preprocessing: raw transaction and identity fields plus time-safe history features per card and per client key (card, address, and card start day, after the IEEE-CIS 1st-place solution) ([features](../../ml/src/fraud_ml/features.py)) |
+| Main settings | 127 leaves, at least 50 rows per leaf, learning rate 0.05, 2,683 trees chosen by early stopping on validation PR-AUC; full list in [`ml/params.yaml`](../../ml/params.yaml) |
+| Inputs | 274 numeric and 31 categorical columns after column selection and preprocessing: raw transaction and identity fields (203 of 339 V columns removed) plus time-safe history features per card and per client key (card, address, and card start day, after the IEEE-CIS 1st-place solution) ([features](../../ml/src/fraud_ml/features.py), [selection](../../ml/src/fraud_ml/select.py)) |
 | Output | A score in [0, 1]. Not a calibrated probability as is; the expected-cost policy recalibrates it on validation (isotonic regression) |
 | Compared with | Logistic regression (baseline) and an MLP; both weaker on every reported metric ([comparison](../../ml/reports/comparison.md)) |
-| Version identity | Models manifest params hash `28d4a5d7e8a0` with input file hashes and commit ([manifest](../../ml/src/fraud_ml/manifest.py)) |
+| Version identity | Models manifest params hash `9f34a0065656` with input file hashes and commit ([manifest](../../ml/src/fraud_ml/manifest.py)) |
 | Owner and context | Course project (AI course, primary) and job portfolio ([ADR-004](../decisions/ADR-004-course-first-priority.md)) |
 
 ## Intended use
@@ -43,26 +43,28 @@ Status: current as of code `47642fa` (models, run `m5-client`) and the decision,
 
 ## Results on the test range
 
-Single seed (42), run `m5-client` ([evaluation](../../ml/reports/runs/m5-client/evaluation.md)):
+Single seed (42), run `m6-first-place` ([evaluation](../../ml/reports/runs/m6-first-place/evaluation.md)):
 
-| Metric | LightGBM | Logistic regression | MLP |
-|---|---|---|---|
-| PR-AUC | 0.580 | 0.363 | 0.432 |
-| ROC-AUC | 0.909 | 0.841 | 0.876 |
-| Recall when reviewing 1% (precision) | 0.256 (0.889) | 0.204 (0.711) | 0.218 (0.757) |
-| Recall when reviewing 5% (precision) | 0.635 (0.442) | 0.446 (0.310) | 0.506 (0.352) |
+| Metric | LightGBM | XGBoost | Logistic regression | MLP |
+|---|---|---|---|---|
+| PR-AUC | 0.565 | 0.573 | 0.407 | 0.427 |
+| ROC-AUC | 0.902 | 0.911 | 0.854 | 0.868 |
+| Recall when reviewing 1% (precision) | 0.252 (0.878) | 0.255 (0.888) | 0.213 (0.740) | 0.212 (0.739) |
+| Recall when reviewing 5% (precision) | 0.623 (0.434) | 0.622 (0.433) | 0.482 (0.335) | 0.512 (0.356) |
 
-LightGBM calibration on test: ECE 0.020, Brier 0.023.
+LightGBM calibration on test: ECE 0.021, Brier 0.024. CatBoost scored 0.535 and the equal-weight tree mean 0.567.
+
+Against the earlier run `m5-client` (LightGBM validation 0.676, test 0.580), the 1st-place adaptation did not improve the model; the [ablation](first-place-adaptation.md#results-on-the-real-data) shows each step within about one seed standard deviation on validation. Test PR-AUC is 0.740 on transactions whose client key appears in the training range and 0.361 on new ones.
 
 Decision level, base cost scenario, 2% review capacity ([decision report](../../ml/reports/decision/decision.md)):
 
 | Policy | Cost per 1,000 transactions | Saving vs approving everything |
 |---|---|---|
 | Approve everything | $5,301 | — |
-| LightGBM score thresholds | $2,744 | 48% |
-| LightGBM expected cost (calibrated probability × amount) | $2,083 | 61% |
+| LightGBM score thresholds | $2,719 | 49% |
+| LightGBM expected cost (calibrated probability × amount) | $2,073 | 61% |
 
-The expected-cost policy is the cheapest in all three cost scenarios and four review capacities evaluated.
+The expected-cost policy is the cheapest in all three cost scenarios and four review capacities evaluated; at 2% capacity it saves $646 per 1,000 over thresholds (95% bootstrap interval $476–$851). XGBoost and the tree mean are not significantly cheaper than LightGBM (intervals include zero).
 
 ## Uncertainty
 
@@ -72,7 +74,7 @@ The expected-cost policy is the cheapest in all three cost scenarios and four re
 
 ## Limitations
 
-- **Drift.** PR-AUC falls from 0.81 to 0.56 across the four validation slices after training, and fixed policies send more transactions to review than planned on later test slices (for example up to 2.39% instead of 2% at a 2% capacity) ([figures](../../ml/reports/figures/)). Thresholds and calibration need scheduled refits.
+- **Drift.** PR-AUC falls from 0.80 to 0.55 across the four validation slices after training, and fixed policies send more transactions to review than planned on later test slices (for example up to 2.45% instead of 2% at a 2% capacity) ([figures](../../ml/reports/figures/)). Thresholds and calibration need scheduled refits.
 - **Assumed costs.** Review, chargeback, and false-decline costs are scenario parameters, not measurements. Conclusions were checked under three scenarios only.
 - **Confounded comparison.** The expected-cost policy differs from score thresholds in two ways (calibration and use of the amount); their separate effects were not measured.
 - **Anonymized features.** Most columns are masked, so the model cannot be explained in business terms; no feature meanings are invented.

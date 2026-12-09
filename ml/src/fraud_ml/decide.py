@@ -50,7 +50,7 @@ from sklearn.isotonic import IsotonicRegression
 from fraud_ml import manifest
 from fraud_ml.config import CostScenario, Params, load_params
 from fraud_ml.data import LABEL, TIME
-from fraud_ml.evaluate import load_models, score
+from fraud_ml.evaluate import load_models, score_all
 from fraud_ml.train import load_prepared
 
 AMOUNT = "TransactionAmt"
@@ -479,7 +479,13 @@ def decide(params: Params) -> Path:
         "code": manifest.code_version(),
         "models_params_hash": trained["params_hash"],
         "settings": dataclasses.asdict(params.decision),
-        **run_decisions(valid, score(models, valid, pre), test, score(models, test, pre), params),
+        **run_decisions(
+            valid,
+            score_all(models, valid, pre, params),
+            test,
+            score_all(models, test, pre, params),
+            params,
+        ),
     }
     out = params.data.reports_dir / "decision"
     out.mkdir(parents=True, exist_ok=True)
