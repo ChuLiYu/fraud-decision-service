@@ -53,7 +53,7 @@ from fraud_ml.data import LABEL
 from fraud_ml.prepare import PARAM_SECTIONS as DATA_SECTIONS
 from fraud_ml.preprocess import Preprocessor
 
-MODEL_SECTIONS = (*DATA_SECTIONS, "seed", "baseline", "lightgbm", "mlp", "xgboost", "catboost")
+MODEL_SECTIONS = (*DATA_SECTIONS, "baseline", "lightgbm", "mlp", "xgboost", "catboost")
 BASELINE_FILE = "baseline.joblib"
 LIGHTGBM_FILE = "lightgbm.txt"
 MLP_FILE = "mlp.joblib"

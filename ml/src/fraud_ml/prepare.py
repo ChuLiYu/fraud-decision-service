@@ -28,7 +28,9 @@ from fraud_ml.select import apply_selection, fit_selection
 from fraud_ml.select import save as save_selection
 from fraud_ml.split import time_split
 
-PARAM_SECTIONS = ("features", "split", "preprocess", "selection")
+# "seed" is included because fit_selection samples training rows with it to decide
+# which V columns to keep, so a different seed can change the prepared columns.
+PARAM_SECTIONS = ("features", "split", "preprocess", "selection", "seed")
 
 
 def params_hash(params: Params) -> str:
