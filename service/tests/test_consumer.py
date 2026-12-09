@@ -6,7 +6,7 @@ import uuid
 import psycopg
 import pytest
 
-from fraud_service.consumer import SCHEMA, InvalidEvent, Record, apply
+from fraud_service.consumer import SCHEMA, InvalidEvent, Record, apply, parse
 from fraud_service.store import create_schema
 
 
@@ -66,16 +66,29 @@ def test_restart_with_a_new_connection_keeps_dedupe(conn, database_url):
     assert counts(conn) == {("demo-1", "approve"): 1}
 
 
-@pytest.mark.parametrize(
-    "bad",
-    [
-        b"not json",
-        b"null",  # tombstone-like value
-        {**event(), "schema_version": 2},
-        {**event(), "event_type": "decision.deleted"},
-        {k: v for k, v in event().items() if k != "event_id"},
-    ],
-)
+INVALID_EVENTS = [
+    b"not json",
+    b"null",  # tombstone-like value
+    {**event(), "schema_version": 2},
+    {**event(), "schema_version": True},
+    {**event(), "event_type": "decision.deleted"},
+    {k: v for k, v in event().items() if k != "event_id"},
+    {**event(), "event_id": "not-a-uuid"},
+    {**event(), "decision_id": "not-a-uuid"},
+    {**event(), "outcome": "unknown"},
+    {**event(), "model_version": ""},
+    {**event(), "model_version": "   "},
+    {**event(), "model_version": 123},
+]
+
+
+@pytest.mark.parametrize("bad", INVALID_EVENTS)
+def test_parse_rejects_invalid_events(bad):
+    with pytest.raises(InvalidEvent):
+        parse(record(bad).value)
+
+
+@pytest.mark.parametrize("bad", INVALID_EVENTS)
 def test_invalid_events_fail_loudly_and_write_nothing(conn, bad):
     with pytest.raises(InvalidEvent):
         apply(conn, record(bad))

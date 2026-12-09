@@ -59,6 +59,24 @@ class Bundle:
         """Optional raw fields a request may carry (time and amount are separate)."""
         return [f for f in self.raw_fields if f not in (TIME, AMOUNT)]
 
+    def invalid_field_types(self, fields: dict[str, object]) -> list[str]:
+        """Return names of fields whose values do not match their expected type."""
+        categorical = self.preprocessor.categorical
+        invalid: list[str] = []
+        for name, value in sorted(fields.items()):
+            if value is None:
+                continue
+            if name in categorical:
+                if not isinstance(value, str):
+                    invalid.append(name)
+            elif (
+                not isinstance(value, (int, float))
+                or isinstance(value, bool)
+                or not math.isfinite(value)
+            ):
+                invalid.append(name)
+        return invalid
+
     def score(self, transaction_id: int, seconds: int, amount: float, fields: dict) -> float:
         """Fraud score in [0, 1] for one transaction.
 

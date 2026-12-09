@@ -132,6 +132,11 @@ class Store:
         with self.pool.connection() as conn:
             create_schema(conn, SCHEMA)
 
+    def ping(self, timeout: float = 1.5) -> None:
+        """Verify that PostgreSQL accepts a trivial query."""
+        with self.pool.connection(timeout=timeout) as conn:
+            conn.execute("SELECT 1")
+
     def close(self) -> None:
         """Close all pooled connections."""
         self.pool.close()
