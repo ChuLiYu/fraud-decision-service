@@ -148,7 +148,7 @@ def create_app(
         return JSONResponse(status_code=422, content={"detail": detail})
 
     @app.get("/health")
-    def health() -> dict | JSONResponse:
+    def health() -> JSONResponse:
         """Liveness and database connectivity plus which model and policy are loaded."""
         info = {
             "model_kind": bundle.kind,
@@ -163,7 +163,7 @@ def create_app(
                 status_code=503,
                 content={"status": "unhealthy", "database": "unavailable", **info},
             )
-        return {"status": "ok", **info}
+        return JSONResponse({"status": "ok", **info})
 
     @app.post("/v1/decisions", response_model=DecisionResponse)
     async def decide(

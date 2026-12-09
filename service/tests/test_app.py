@@ -5,8 +5,10 @@ from pathlib import Path
 
 import jsonschema
 import pytest
+from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
+from fraud_service import app as app_module
 from fraud_service import model
 from fraud_service.app import DecisionRequest, create_app
 from fraud_service.model import Policy
@@ -235,3 +237,31 @@ def test_is_finite_number():
     assert not model.is_finite_number("1")
     assert not model.is_finite_number(float("nan"))
     assert not model.is_finite_number(float("inf"))
+
+
+def test_create_app_registers_health_and_handles_ping_states(bundle_dir, monkeypatch):
+    class FakeStore:
+        def __init__(self, _: str) -> None:
+            self.healthy = True
+
+        def ping(self) -> None:
+            if not self.healthy:
+                raise RuntimeError("db down")
+
+        def close(self) -> None:
+            pass
+
+    monkeypatch.setattr(app_module, "Store", FakeStore)
+    app = create_app(bundle_dir, "postgresql://unused")
+
+    with TestClient(app) as client:
+        ok = client.get("/health")
+        assert ok.status_code == 200
+        assert ok.json()["status"] == "ok"
+        assert ok.json()["model_kind"] == "demo"
+
+        app.state.store.healthy = False
+        degraded = client.get("/health")
+        assert degraded.status_code == 503
+        assert degraded.json()["status"] == "unhealthy"
+        assert degraded.json()["database"] == "unavailable"
