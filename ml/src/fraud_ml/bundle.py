@@ -117,8 +117,20 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def build(raw: pd.DataFrame, params: Params, out: Path, kind: str) -> Path:
+def build(
+    raw: pd.DataFrame,
+    params: Params,
+    out: Path,
+    kind: str,
+    *,
+    review_capacity: float = REVIEW_CAPACITY,
+    scenario: str = BASE,
+) -> Path:
     """Train the serving model on ``raw`` and write a bundle to ``out``."""
+    if not (0 < review_capacity < 1):
+        raise ValueError("review_capacity must be between 0 and 1")
+    if scenario not in params.decision.scenarios:
+        raise ValueError(f"unknown decision scenario: {scenario!r}")
     params = serving_params(params)
     validate(raw)
     raw_fields = [c for c in raw.columns if c not in (ID, LABEL)]
@@ -132,12 +144,12 @@ def build(raw: pd.DataFrame, params: Params, out: Path, kind: str) -> Path:
         return booster.predict(frame[pre.feature_names], num_iteration=booster.best_iteration)
 
     p_valid, p_test = scores(valid), scores(test)
-    costs = params.decision.scenarios[BASE]
+    costs = params.decision.scenarios[scenario]
     fitted = fit_thresholds(
         p_valid,
         valid[LABEL].to_numpy(),
         amount_cents(split.valid),
-        REVIEW_CAPACITY,
+        review_capacity,
         costs,
         params.decision.max_decline_rate,
         params.decision.threshold_grid,
@@ -147,11 +159,11 @@ def build(raw: pd.DataFrame, params: Params, out: Path, kind: str) -> Path:
     booster.save_model(out / MODEL_FILE, num_iteration=booster.best_iteration)
     pre.save(out / PREPROCESSOR_FILE)
     policy = {
-        "name": f"thresholds-{BASE}-review{REVIEW_CAPACITY:g}",
+        "name": f"thresholds-{scenario}-review{review_capacity:g}",
         "t_review": fitted["t_review"],
         "t_decline": fitted["t_decline"],
-        "review_capacity": REVIEW_CAPACITY,
-        "scenario": BASE,
+        "review_capacity": review_capacity,
+        "scenario": scenario,
     }
     (out / POLICY_FILE).write_text(_dumps(policy))
     model_hash = _sha256(out / MODEL_FILE)
@@ -232,14 +244,42 @@ def main() -> None:
     parser.add_argument("--params", type=Path, default=Path("params.yaml"))
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--demo", action="store_true", help="train on synthetic rows")
-    parser.add_argument("--seed", type=int, default=0, help="synthetic-data seed for --demo")
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=None,
+        help="random seed (synthetic rows in --demo mode, and model training seed when set)",
+    )
+    parser.add_argument(
+        "--review-capacity",
+        type=float,
+        default=REVIEW_CAPACITY,
+        help="target validation review rate in (0, 1)",
+    )
+    parser.add_argument(
+        "--scenario",
+        type=str,
+        default=BASE,
+        help="cost scenario name from params.yaml decision.scenarios",
+    )
     args = parser.parse_args()
     params = load_params(args.params)
+    if args.seed is not None:
+        params = dataclasses.replace(params, seed=args.seed)
     if args.demo:
-        raw, kind, params = synthetic_transactions(seed=args.seed), "demo", demo_params(params)
+        synthetic_seed = 0 if args.seed is None else args.seed
+        raw, kind, params = synthetic_transactions(seed=synthetic_seed), "demo", demo_params(params)
     else:
         raw, kind = load_raw(params.data.raw_dir), "real"
-    print(f"wrote {build(raw, params, args.out, kind)}")
+    built = build(
+        raw,
+        params,
+        args.out,
+        kind,
+        review_capacity=args.review_capacity,
+        scenario=args.scenario,
+    )
+    print(f"wrote {built}")
 
 
 if __name__ == "__main__":

@@ -5,6 +5,8 @@ Run: ``python -m fraud_service.shadow_report`` with ``DATABASE_URL`` set.
 
 from __future__ import annotations
 
+import argparse
+import json
 import os
 
 from psycopg import Connection
@@ -56,6 +58,15 @@ def summary(conn: Connection) -> dict:
             "AND active_score IS NOT NULL AND shadow_score IS NOT NULL",
             (active_model, shadow_model),
         ).fetchone()
+        latency_rows, p50_ms, p95_ms = conn.execute(
+            "SELECT COUNT(*), "
+            "percentile_cont(0.5) WITHIN GROUP (ORDER BY shadow_latency_ms), "
+            "percentile_cont(0.95) WITHIN GROUP (ORDER BY shadow_latency_ms) "
+            "FROM shadow_scores "
+            "WHERE active_model_version = %s AND shadow_model_version = %s "
+            "AND status = 'scored'",
+            (active_model, shadow_model),
+        ).fetchone()
         report_pairs.append(
             {
                 "active_model_version": active_model,
@@ -73,6 +84,11 @@ def summary(conn: Connection) -> dict:
                     "mean_abs": float(mean_abs) if mean_abs is not None else None,
                     "max_abs": float(max_abs) if max_abs is not None else None,
                 },
+                "shadow_latency_ms": {
+                    "rows": latency_rows,
+                    "p50_ms": float(p50_ms) if p50_ms is not None else None,
+                    "p95_ms": float(p95_ms) if p95_ms is not None else None,
+                },
             }
         )
     return {"pairs": report_pairs}
@@ -80,6 +96,8 @@ def summary(conn: Connection) -> dict:
 
 def markdown(report: dict) -> str:
     """Render a summary returned by :func:`summary` as Markdown."""
+    if not report["pairs"]:
+        return "# Shadow scoring summary\n\nNo shadow scoring rows recorded yet.\n"
     lines = ["# Shadow scoring summary"]
     for pair in report["pairs"]:
         lines.extend(
@@ -122,13 +140,35 @@ def markdown(report: dict) -> str:
             f"Mean / max |shadow score − active score|: {mean_abs} / {max_abs} "
             f"over {difference['rows']} rows"
         )
+        if "shadow_latency_ms" in pair:
+            latency = pair["shadow_latency_ms"]
+            if latency["rows"] and latency["p50_ms"] is not None and latency["p95_ms"] is not None:
+                lines.append(
+                    f"Shadow scoring latency (scored rows): p50 {latency['p50_ms']:.2f} ms, "
+                    f"p95 {latency['p95_ms']:.2f} ms over {latency['rows']} rows"
+                )
+            else:
+                lines.append(
+                    f"Shadow scoring latency (scored rows): n/a over {latency['rows']} rows"
+                )
     return "\n".join(lines) + "\n"
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     """Entry point for ``python -m fraud_service.shadow_report``."""
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="print the summary as JSON instead of Markdown",
+    )
+    args = parser.parse_args(argv)
     with Connection.connect(os.environ["DATABASE_URL"], autocommit=True) as conn:
-        print(markdown(summary(conn)), end="")
+        report = summary(conn)
+    if args.json:
+        print(json.dumps(report, indent=2))
+    else:
+        print(markdown(report), end="")
 
 
 if __name__ == "__main__":

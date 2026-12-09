@@ -2,6 +2,7 @@ import json
 import sys
 
 import lightgbm as lgb
+import pytest
 
 from fraud_ml import bundle
 from fraud_ml.bundle import build, demo_params, serving_params, synthetic_transactions
@@ -54,9 +55,20 @@ def test_demo_cli_passes_seed_to_synthetic_rows(workspace, tmp_path, monkeypatch
         observed["seed"] = seed
         return synthetic_transactions(n=100, seed=seed)
 
-    def fake_build(raw, params, out, kind):
+    def fake_build(
+        raw,
+        params,
+        out,
+        kind,
+        *,
+        review_capacity=bundle.REVIEW_CAPACITY,
+        scenario=bundle.BASE,
+    ):
         observed["rows"] = len(raw)
         observed["kind"] = kind
+        observed["param_seed"] = params.seed
+        observed["review_capacity"] = review_capacity
+        observed["scenario"] = scenario
         return out / "bundle.json"
 
     monkeypatch.setattr(bundle, "synthetic_transactions", synthetic)
@@ -78,4 +90,94 @@ def test_demo_cli_passes_seed_to_synthetic_rows(workspace, tmp_path, monkeypatch
 
     bundle.main()
 
-    assert observed == {"seed": 1, "rows": 100, "kind": "demo"}
+    assert observed == {
+        "seed": 1,
+        "rows": 100,
+        "kind": "demo",
+        "param_seed": 1,
+        "review_capacity": bundle.REVIEW_CAPACITY,
+        "scenario": bundle.BASE,
+    }
+
+
+def test_build_supports_custom_scenario_and_review_capacity(workspace, tmp_path):
+    params = demo_params(load_params(workspace / "params.yaml"))
+    out = tmp_path / "bundle-custom"
+    build(
+        synthetic_transactions(n=3_000),
+        params,
+        out,
+        "demo",
+        review_capacity=0.05,
+        scenario="costly_declines",
+    )
+
+    policy = json.loads((out / "policy.json").read_text())
+    assert policy["name"] == "thresholds-costly_declines-review0.05"
+    assert policy["review_capacity"] == 0.05
+    assert policy["scenario"] == "costly_declines"
+
+
+@pytest.mark.parametrize(
+    ("kwargs", "match"),
+    [
+        ({"review_capacity": 0.0}, "review_capacity"),
+        ({"review_capacity": 1.0}, "review_capacity"),
+        ({"scenario": "missing"}, "unknown decision scenario"),
+    ],
+)
+def test_build_rejects_invalid_capacity_or_scenario(workspace, tmp_path, kwargs, match):
+    params = demo_params(load_params(workspace / "params.yaml"))
+    with pytest.raises(ValueError, match=match):
+        build(synthetic_transactions(n=100), params, tmp_path / "bad", "demo", **kwargs)
+
+
+def test_real_cli_forwards_seed_scenario_and_review_capacity(workspace, tmp_path, monkeypatch):
+    observed = {}
+
+    def fake_load_raw(_raw_dir):
+        return synthetic_transactions(n=100)
+
+    def fake_build(
+        raw,
+        params,
+        out,
+        kind,
+        *,
+        review_capacity=bundle.REVIEW_CAPACITY,
+        scenario=bundle.BASE,
+    ):
+        observed["kind"] = kind
+        observed["param_seed"] = params.seed
+        observed["review_capacity"] = review_capacity
+        observed["scenario"] = scenario
+        return out / "bundle.json"
+
+    monkeypatch.setattr(bundle, "load_raw", fake_load_raw)
+    monkeypatch.setattr(bundle, "build", fake_build)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "fraud_ml.bundle",
+            "--seed",
+            "7",
+            "--review-capacity",
+            "0.05",
+            "--scenario",
+            "customer_heavy",
+            "--params",
+            str(workspace / "params.yaml"),
+            "--out",
+            str(tmp_path / "real"),
+        ],
+    )
+
+    bundle.main()
+
+    assert observed == {
+        "kind": "real",
+        "param_seed": 7,
+        "review_capacity": 0.05,
+        "scenario": "customer_heavy",
+    }
